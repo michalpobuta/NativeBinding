@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationId>dev.nbexp.floatingpanelapp.generated</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Check.cs" />
+    <ProjectReference Include="$(NBLibs)FloatingPanel/out/binding/FloatingPanel.Binding.csproj" />
+  </ItemGroup>
+</Project>

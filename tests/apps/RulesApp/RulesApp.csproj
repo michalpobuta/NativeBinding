@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationId>dev.nbexp.rulesapp.generated</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Check.cs" />
+    <ProjectReference Include="$(NBLibs)Rules/out/binding/Rules.Binding.csproj" />
+  </ItemGroup>
+</Project>

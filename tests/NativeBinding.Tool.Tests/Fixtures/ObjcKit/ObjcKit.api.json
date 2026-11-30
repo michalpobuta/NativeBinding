@@ -1,0 +1,4838 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "ObjcKit",
+    "printedName": "ObjcKit",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "Exported"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "Exported"
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "OKAdd",
+        "printedName": "OKAdd(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "c:@F@OKAdd",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:31:29",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "DiscardableResult"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKBox",
+        "printedName": "OKBox",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(value:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKBox",
+                "printedName": "ObjcKit.OKBox<ObjectType>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "ObjectType"
+                  }
+                ],
+                "usr": "c:objc(cs)OKBox"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "ObjectType"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)OKBox(im)initWithValue:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGenerics.h:7:1",
+            "moduleName": "ObjcKit",
+            "genericSig": "<ObjectType where ObjectType : AnyObject>",
+            "objc_name": "initWithValue:",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "value",
+            "printedName": "value",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "ObjectType"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)OKBox(py)value",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGenerics.h:8:44",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "value",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "ObjectType"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKBox(im)value",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGenerics.h:8:44",
+                "moduleName": "ObjcKit",
+                "genericSig": "<ObjectType where ObjectType : AnyObject>",
+                "isOpen": true,
+                "objc_name": "value",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKBox",
+                "printedName": "ObjcKit.OKBox<ObjectType>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "ObjectType"
+                  }
+                ],
+                "usr": "c:objc(cs)OKBox"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)NSObject(im)init",
+            "location": "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk\/usr\/include\/objc\/NSObject.h:66:1",
+            "moduleName": "ObjcKit",
+            "genericSig": "<ObjectType where ObjectType : AnyObject>",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)OKBox",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGenerics.h:6:12",
+        "moduleName": "ObjcKit",
+        "genericSig": "<ObjectType where ObjectType : AnyObject>",
+        "isOpen": true,
+        "objc_name": "OKBox",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKBoxes",
+        "printedName": "OKBoxes",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "stringBox",
+            "printedName": "stringBox(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKBox",
+                "printedName": "ObjcKit.OKBox<Foundation.NSString>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSString",
+                    "printedName": "Foundation.NSString",
+                    "usr": "c:objc(cs)NSString"
+                  }
+                ],
+                "usr": "c:objc(cs)OKBox"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKBoxes(cm)stringBox:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGenerics.h:12:1",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "isOpen": true,
+            "objc_name": "stringBox:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "words",
+            "printedName": "words(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKBoxes(cm)words:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGenerics.h:13:1",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "isOpen": true,
+            "objc_name": "words:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKBoxes",
+                "printedName": "ObjcKit.OKBoxes",
+                "usr": "c:objc(cs)OKBoxes"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)NSObject(im)init",
+            "location": "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk\/usr\/include\/objc\/NSObject.h:66:1",
+            "moduleName": "ObjcKit",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)OKBoxes",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGenerics.h:11:12",
+        "moduleName": "ObjcKit",
+        "isOpen": true,
+        "objc_name": "OKBoxes",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKColor",
+        "printedName": "OKColor",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "ObjcKit.OKColor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKColor",
+                    "printedName": "ObjcKit.OKColor",
+                    "usr": "c:@E@OKColor"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So7OKColorV8rawValueABSgSi_tcfc",
+            "mangledName": "$sSo7OKColorV8rawValueABSgSi_tcfc",
+            "moduleName": "ObjcKit",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So7OKColorV8rawValueSivp",
+            "mangledName": "$sSo7OKColorV8rawValueSivp",
+            "moduleName": "ObjcKit",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So7OKColorV8rawValueSivg",
+                "mangledName": "$sSo7OKColorV8rawValueSivg",
+                "moduleName": "ObjcKit",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "RawValue",
+            "printedName": "RawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:So7OKColorV8RawValuea",
+            "mangledName": "$sSo7OKColorV8RawValuea",
+            "moduleName": "ObjcKit",
+            "implicit": true
+          },
+          {
+            "kind": "Var",
+            "name": "red",
+            "printedName": "red",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(ObjcKit.OKColor.Type) -> ObjcKit.OKColor",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKColor",
+                    "printedName": "ObjcKit.OKColor",
+                    "usr": "c:@E@OKColor"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "ObjcKit.OKColor.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OKColor",
+                        "printedName": "ObjcKit.OKColor",
+                        "usr": "c:@E@OKColor"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@E@OKColor@OKColorRed",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:13:5",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "ObjC"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "green",
+            "printedName": "green",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(ObjcKit.OKColor.Type) -> ObjcKit.OKColor",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKColor",
+                    "printedName": "ObjcKit.OKColor",
+                    "usr": "c:@E@OKColor"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "ObjcKit.OKColor.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OKColor",
+                        "printedName": "ObjcKit.OKColor",
+                        "usr": "c:@E@OKColor"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@E@OKColor@OKColorGreen",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:14:5",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "ObjC"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "blue",
+            "printedName": "blue",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(ObjcKit.OKColor.Type) -> ObjcKit.OKColor",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKColor",
+                    "printedName": "ObjcKit.OKColor",
+                    "usr": "c:@E@OKColor"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "ObjcKit.OKColor.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OKColor",
+                        "printedName": "ObjcKit.OKColor",
+                        "usr": "c:@E@OKColor"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@E@OKColor@OKColorBlue",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:15:5",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "ObjC"
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "c:@E@OKColor",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:12:28",
+        "moduleName": "ObjcKit",
+        "objc_name": "OKColor",
+        "declAttributes": [
+          "SynthesizedProtocol",
+          "ObjC",
+          "SynthesizedProtocol",
+          "Sendable",
+          "Dynamic"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "RawValue",
+                    "printedName": "ObjcKit.OKColor.RawValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKCounterView",
+        "printedName": "OKCounterView",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "count",
+            "printedName": "count",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)OKCounterView(py)count",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKCounterView.h:7:33",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "count",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKCounterView(im)count",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKCounterView.h:7:33",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "count",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKCounterView(im)setCount:",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKCounterView.h:7:33",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "setCount:",
+                "declAttributes": [
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "label",
+            "printedName": "label",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UILabel",
+                "printedName": "UIKit.UILabel",
+                "usr": "c:objc(cs)UILabel"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)OKCounterView(py)label",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKCounterView.h:8:42",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "label",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UILabel",
+                    "printedName": "UIKit.UILabel",
+                    "usr": "c:objc(cs)UILabel"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKCounterView(im)label",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKCounterView.h:8:42",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "label",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "increment",
+            "printedName": "increment()",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "Void",
+                "printedName": "Swift.Void",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKCounterView(im)increment",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKCounterView.h:9:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "increment",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(frame:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKCounterView",
+                "printedName": "ObjcKit.OKCounterView",
+                "usr": "c:objc(cs)OKCounterView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)UIView(im)initWithFrame:",
+            "location": "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk\/System\/Library\/Frameworks\/UIKit.framework\/Headers\/UIView.h:152:1",
+            "moduleName": "ObjcKit",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithFrame:",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "ObjcKit.OKCounterView?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKCounterView",
+                    "printedName": "ObjcKit.OKCounterView",
+                    "usr": "c:objc(cs)OKCounterView"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)UIView(im)initWithCoder:",
+            "location": "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk\/System\/Library\/Frameworks\/UIKit.framework\/Headers\/UIView.h:153:1",
+            "moduleName": "ObjcKit",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithCoder:",
+            "declAttributes": [
+              "Override",
+              "Required",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKCounterView",
+                "printedName": "ObjcKit.OKCounterView",
+                "usr": "c:objc(cs)OKCounterView"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)UIView(im)init",
+            "location": "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk\/System\/Library\/Frameworks\/UIKit.framework\/Headers\/UIView.h:154:1",
+            "moduleName": "ObjcKit",
+            "overriding": true,
+            "implicit": true,
+            "intro_iOS": "2.0",
+            "objc_name": "init",
+            "declAttributes": [
+              "Available",
+              "Available",
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Convenience"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)OKCounterView",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKCounterView.h:6:12",
+        "moduleName": "ObjcKit",
+        "isOpen": true,
+        "objc_name": "OKCounterView",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)UIView",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "UIKit.UIView",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "NSCoding",
+            "printedName": "NSCoding",
+            "usr": "c:objc(pl)NSCoding"
+          },
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CALayerDelegate",
+            "printedName": "CALayerDelegate",
+            "usr": "c:objc(pl)CALayerDelegate"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIAccessibilityIdentification",
+            "printedName": "UIAccessibilityIdentification",
+            "usr": "c:objc(pl)UIAccessibilityIdentification"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIActivityItemsConfigurationProviding",
+            "printedName": "UIActivityItemsConfigurationProviding",
+            "usr": "c:objc(pl)UIActivityItemsConfigurationProviding"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIAppearance",
+            "printedName": "UIAppearance",
+            "usr": "c:objc(pl)UIAppearance"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIAppearanceContainer",
+            "printedName": "UIAppearanceContainer",
+            "usr": "c:objc(pl)UIAppearanceContainer"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIDynamicItem",
+            "printedName": "UIDynamicItem",
+            "usr": "c:objc(pl)UIDynamicItem"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIFocusEnvironment",
+            "printedName": "UIFocusEnvironment",
+            "usr": "c:objc(pl)UIFocusEnvironment"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIFocusItem",
+            "printedName": "UIFocusItem",
+            "usr": "c:objc(pl)UIFocusItem"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIFocusItemContainer",
+            "printedName": "UIFocusItemContainer",
+            "usr": "c:objc(pl)UIFocusItemContainer"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UILargeContentViewerItem",
+            "printedName": "UILargeContentViewerItem",
+            "usr": "c:objc(pl)UILargeContentViewerItem"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIPasteConfigurationSupporting",
+            "printedName": "UIPasteConfigurationSupporting",
+            "usr": "c:objc(pl)UIPasteConfigurationSupporting"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIPopoverPresentationControllerSourceItem",
+            "printedName": "UIPopoverPresentationControllerSourceItem",
+            "usr": "c:objc(pl)UIPopoverPresentationControllerSourceItem"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIResponderStandardEditActions",
+            "printedName": "UIResponderStandardEditActions",
+            "usr": "c:objc(pl)UIResponderStandardEditActions"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UITraitChangeObservable",
+            "printedName": "UITraitChangeObservable",
+            "usr": "s:5UIKit23UITraitChangeObservableP",
+            "mangledName": "$s5UIKit23UITraitChangeObservableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UITraitEnvironment",
+            "printedName": "UITraitEnvironment",
+            "usr": "c:objc(pl)UITraitEnvironment"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UIUserActivityRestoring",
+            "printedName": "UIUserActivityRestoring",
+            "usr": "c:objc(pl)UIUserActivityRestoring"
+          },
+          {
+            "kind": "Conformance",
+            "name": "UICoordinateSpace",
+            "printedName": "UICoordinateSpace",
+            "usr": "c:objc(pl)UICoordinateSpace"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKDefaultService",
+        "printedName": "OKDefaultService",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKDefaultService",
+                "printedName": "ObjcKit.OKDefaultService",
+                "usr": "c:objc(cs)OKDefaultService"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)NSObject(im)init",
+            "location": "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk\/usr\/include\/objc\/NSObject.h:66:1",
+            "moduleName": "ObjcKit",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)OKDefaultService",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKService.h:11:12",
+        "moduleName": "ObjcKit",
+        "isOpen": true,
+        "objc_name": "OKDefaultService",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "OKService",
+            "printedName": "OKService",
+            "usr": "c:objc(pl)OKService"
+          },
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "Var",
+        "name": "OKErrorDomain",
+        "printedName": "OKErrorDomain",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Var",
+        "usr": "c:@OKErrorDomain",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:10:39",
+        "moduleName": "ObjcKit",
+        "isLet": true,
+        "hasStorage": true
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKFlags",
+        "printedName": "OKFlags",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKFlags",
+                "printedName": "ObjcKit.OKFlags",
+                "usr": "c:@E@OKFlags"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So7OKFlagsV8rawValueABSu_tcfc",
+            "mangledName": "$sSo7OKFlagsV8rawValueABSu_tcfc",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "Transparent"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So7OKFlagsV8rawValueSuvp",
+            "mangledName": "$sSo7OKFlagsV8rawValueSuvp",
+            "moduleName": "ObjcKit",
+            "implicit": true,
+            "isLet": true,
+            "hasStorage": true
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "RawValue",
+            "printedName": "RawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:So7OKFlagsV8RawValuea",
+            "mangledName": "$sSo7OKFlagsV8RawValuea",
+            "moduleName": "ObjcKit",
+            "implicit": true
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "Element",
+            "printedName": "Element",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKFlags",
+                "printedName": "ObjcKit.OKFlags",
+                "usr": "c:@E@OKFlags"
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:So7OKFlagsV7Elementa",
+            "mangledName": "$sSo7OKFlagsV7Elementa",
+            "moduleName": "ObjcKit",
+            "implicit": true
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "ArrayLiteralElement",
+            "printedName": "ArrayLiteralElement",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKFlags",
+                "printedName": "ObjcKit.OKFlags",
+                "usr": "c:@E@OKFlags"
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:So7OKFlagsV19ArrayLiteralElementa",
+            "mangledName": "$sSo7OKFlagsV19ArrayLiteralElementa",
+            "moduleName": "ObjcKit",
+            "implicit": true
+          },
+          {
+            "kind": "Var",
+            "name": "bold",
+            "printedName": "bold",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKFlags",
+                "printedName": "ObjcKit.OKFlags",
+                "usr": "c:@E@OKFlags"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@E@OKFlags@OKFlagsBold",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:20:5",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "declAttributes": [
+              "Nonisolated"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKFlags",
+                    "printedName": "ObjcKit.OKFlags",
+                    "usr": "c:@E@OKFlags"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So7OKFlagsV4boldABvgZ",
+                "mangledName": "$sSo7OKFlagsV4boldABvgZ",
+                "moduleName": "ObjcKit",
+                "static": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "italic",
+            "printedName": "italic",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKFlags",
+                "printedName": "ObjcKit.OKFlags",
+                "usr": "c:@E@OKFlags"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@E@OKFlags@OKFlagsItalic",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:21:5",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "declAttributes": [
+              "Nonisolated"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKFlags",
+                    "printedName": "ObjcKit.OKFlags",
+                    "usr": "c:@E@OKFlags"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So7OKFlagsV6italicABvgZ",
+                "mangledName": "$sSo7OKFlagsV6italicABvgZ",
+                "moduleName": "ObjcKit",
+                "static": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "c:@E@OKFlags",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:18:32",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "Sendable"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "RawValue",
+                    "printedName": "ObjcKit.OKFlags.RawValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UInt",
+                        "printedName": "Swift.UInt",
+                        "usr": "s:Su"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SetAlgebra",
+            "printedName": "SetAlgebra",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Element",
+                    "printedName": "ObjcKit.OKFlags.Element",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OKFlags",
+                        "printedName": "ObjcKit.OKFlags",
+                        "usr": "c:@E@OKFlags"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s10SetAlgebraP",
+            "mangledName": "$ss10SetAlgebraP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ExpressibleByArrayLiteral",
+            "printedName": "ExpressibleByArrayLiteral",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "ArrayLiteralElement",
+                "printedName": "ArrayLiteralElement",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "ArrayLiteralElement",
+                    "printedName": "ObjcKit.OKFlags.ArrayLiteralElement",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OKFlags",
+                        "printedName": "ObjcKit.OKFlags",
+                        "usr": "c:@E@OKFlags"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s25ExpressibleByArrayLiteralP",
+            "mangledName": "$ss25ExpressibleByArrayLiteralP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "OptionSet",
+            "printedName": "OptionSet",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Element",
+                    "printedName": "ObjcKit.OKFlags.Element",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OKFlags",
+                        "printedName": "ObjcKit.OKFlags",
+                        "usr": "c:@E@OKFlags"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s9OptionSetP",
+            "mangledName": "$ss9OptionSetP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKGreeter",
+        "printedName": "OKGreeter",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "delegate",
+            "printedName": "delegate",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "WeakStorage",
+                "printedName": "(any ObjcKit.OKGreeterDelegate)?"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)OKGreeter(py)delegate",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:17:61",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "delegate",
+            "declAttributes": [
+              "ReferenceOwnership",
+              "ObjC",
+              "Dynamic"
+            ],
+            "ownership": 1,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(any ObjcKit.OKGreeterDelegate)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OKGreeterDelegate",
+                        "printedName": "any ObjcKit.OKGreeterDelegate",
+                        "usr": "c:objc(pl)OKGreeterDelegate"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)delegate",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:17:61",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "delegate",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(any ObjcKit.OKGreeterDelegate)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OKGreeterDelegate",
+                        "printedName": "any ObjcKit.OKGreeterDelegate",
+                        "usr": "c:objc(pl)OKGreeterDelegate"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)setDelegate:",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:17:61",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "setDelegate:",
+                "declAttributes": [
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "prefix",
+            "printedName": "prefix",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)OKGreeter(py)prefix",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:18:39",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "prefix",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)prefix",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:18:39",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "prefix",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)setPrefix:",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:18:39",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "setPrefix:",
+                "declAttributes": [
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "color",
+            "printedName": "color",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKColor",
+                "printedName": "ObjcKit.OKColor",
+                "usr": "c:@E@OKColor"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)OKGreeter(py)color",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:19:31",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "color",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKColor",
+                    "printedName": "ObjcKit.OKColor",
+                    "usr": "c:@E@OKColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)color",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:19:31",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "color",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKColor",
+                    "printedName": "ObjcKit.OKColor",
+                    "usr": "c:@E@OKColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)setColor:",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:19:31",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "setColor:",
+                "declAttributes": [
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "flags",
+            "printedName": "flags",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKFlags",
+                "printedName": "ObjcKit.OKFlags",
+                "usr": "c:@E@OKFlags"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)OKGreeter(py)flags",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:20:31",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "flags",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKFlags",
+                    "printedName": "ObjcKit.OKFlags",
+                    "usr": "c:@E@OKFlags"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)flags",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:20:31",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "flags",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKFlags",
+                    "printedName": "ObjcKit.OKFlags",
+                    "usr": "c:@E@OKFlags"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)setFlags:",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:20:31",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "setFlags:",
+                "declAttributes": [
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "finishCount",
+            "printedName": "finishCount",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)OKGreeter(py)finishCount",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:21:43",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "finishCount",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)OKGreeter(im)finishCount",
+                "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:21:43",
+                "moduleName": "ObjcKit",
+                "isOpen": true,
+                "objc_name": "finishCount",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(prefix:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKGreeter",
+                "printedName": "ObjcKit.OKGreeter",
+                "usr": "c:objc(cs)OKGreeter"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)OKGreeter(im)initWithPrefix:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:22:1",
+            "moduleName": "ObjcKit",
+            "objc_name": "initWithPrefix:",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "greet",
+            "printedName": "greet(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)greetIndex:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:24:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "greetIndex:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "lookup",
+            "printedName": "lookup(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)lookup:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:26:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "lookup:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "loadName",
+            "printedName": "loadName(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)loadName:error:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:28:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "loadName:error:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transform",
+            "printedName": "transform(_:with:completion:)",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "Void",
+                "printedName": "Swift.Void",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNameAlias",
+                "name": "OKTransform",
+                "printedName": "ObjcKit.OKTransform",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> Swift.String",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.String) -> Swift.Void",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)transform:with:completion:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:30:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "transform:with:completion:",
+            "declAttributes": [
+              "Available",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "transform",
+            "printedName": "transform(_:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNameAlias",
+                "name": "OKTransform",
+                "printedName": "ObjcKit.OKTransform",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> Swift.String",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)transform:with:completion:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:30:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "transform:with:completion:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "makeUppercaser",
+            "printedName": "makeUppercaser()",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "OKTransform",
+                "printedName": "ObjcKit.OKTransform",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> Swift.String",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)makeUppercaser",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:32:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "makeUppercaser",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "fetchValue",
+            "printedName": "fetchValue(completion:)",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "Void",
+                "printedName": "Swift.Void",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.String?, (any Swift.Error)?) -> Swift.Void",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Swift.String?, (any Swift.Error)?)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "Swift.String?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Optional",
+                        "printedName": "(any Swift.Error)?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Error",
+                            "printedName": "any Swift.Error",
+                            "usr": "s:s5ErrorP"
+                          }
+                        ],
+                        "usr": "s:Sq"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)fetchValueWithCompletion:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:34:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "fetchValueWithCompletion:",
+            "declAttributes": [
+              "Available",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "fetchValue",
+            "printedName": "fetchValue()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)fetchValueWithCompletion:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:34:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "fetchValueWithCompletion:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "describeColor",
+            "printedName": "describeColor(_:flags:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OKColor",
+                "printedName": "ObjcKit.OKColor",
+                "usr": "c:@E@OKColor"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OKFlags",
+                "printedName": "ObjcKit.OKFlags",
+                "usr": "c:@E@OKFlags"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)describeColor:flags:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:35:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "describeColor:flags:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "length",
+            "printedName": "length(of:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OKPoint",
+                "printedName": "ObjcKit.OKPoint",
+                "usr": "c:@S@OKPoint"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)lengthOf:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:36:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "lengthOf:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "describeParams",
+            "printedName": "describeParams(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[ObjcKit.OKParam : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKParam",
+                    "printedName": "ObjcKit.OKParam",
+                    "usr": "c:OKTypes.h@T@OKParam"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)describeParams:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:38:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "describeParams:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "echoStatuses",
+            "printedName": "echoStatuses(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[ObjcKit.OKParam : ObjcKit.OKStatus]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKParam",
+                    "printedName": "ObjcKit.OKParam",
+                    "usr": "c:OKTypes.h@T@OKParam"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKStatus",
+                    "printedName": "ObjcKit.OKStatus",
+                    "usr": "c:OKTypes.h@T@OKStatus"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[ObjcKit.OKParam : ObjcKit.OKStatus]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKParam",
+                    "printedName": "ObjcKit.OKParam",
+                    "usr": "c:OKTypes.h@T@OKParam"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKStatus",
+                    "printedName": "ObjcKit.OKStatus",
+                    "usr": "c:OKTypes.h@T@OKStatus"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)echoStatuses:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:39:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "echoStatuses:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "open",
+            "printedName": "open(_:options:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[UIKit.UIApplication.OpenURLOptionsKey : Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpenURLOptionsKey",
+                    "printedName": "UIKit.UIApplication.OpenURLOptionsKey",
+                    "usr": "c:@T@UIApplicationOpenURLOptionsKey"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)openURL:options:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:40:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "openURL:options:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "countWords",
+            "printedName": "countWords(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.String) -> [Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.String]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)countWords:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:42:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "countWords:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKGreeter",
+                "printedName": "ObjcKit.OKGreeter",
+                "usr": "c:objc(cs)OKGreeter"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)NSObject(im)init",
+            "location": "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk\/usr\/include\/objc\/NSObject.h:66:1",
+            "moduleName": "ObjcKit",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "shout",
+            "printedName": "shout(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKGreeter(im)shout:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:47:1",
+            "moduleName": "ObjcKit",
+            "isOpen": true,
+            "objc_name": "shout:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)OKGreeter",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:16:12",
+        "moduleName": "ObjcKit",
+        "isOpen": true,
+        "objc_name": "OKGreeter",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKGreeterDelegate",
+        "printedName": "OKGreeterDelegate",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "greeter",
+            "printedName": "greeter(_:nameFor:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OKGreeter",
+                "printedName": "ObjcKit.OKGreeter",
+                "usr": "c:objc(cs)OKGreeter"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(pl)OKGreeterDelegate(im)greeter:nameForIndex:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:11:1",
+            "moduleName": "ObjcKit",
+            "genericSig": "<Self where Self : ObjcKit.OKGreeterDelegate>",
+            "protocolReq": true,
+            "objc_name": "greeter:nameForIndex:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "greeterDidFinish",
+            "printedName": "greeterDidFinish(_:)",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "Void",
+                "printedName": "Swift.Void",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "OKGreeter",
+                "printedName": "ObjcKit.OKGreeter",
+                "usr": "c:objc(cs)OKGreeter"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(pl)OKGreeterDelegate(im)greeterDidFinish:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:13:1",
+            "moduleName": "ObjcKit",
+            "genericSig": "<Self where Self : ObjcKit.OKGreeterDelegate>",
+            "protocolReq": true,
+            "objc_name": "greeterDidFinish:",
+            "declAttributes": [
+              "ObjC",
+              "Optional",
+              "Dynamic"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "c:objc(pl)OKGreeterDelegate",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKGreeter.h:10:11",
+        "moduleName": "ObjcKit",
+        "genericSig": "<Self : ObjectiveC.NSObjectProtocol>",
+        "objc_name": "OKGreeterDelegate",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKParam",
+        "printedName": "OKParam",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKParam",
+                "printedName": "ObjcKit.OKParam",
+                "usr": "c:OKTypes.h@T@OKParam"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So7OKParamayABSScfc",
+            "mangledName": "$sSo7OKParamayABSScfc",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "Transparent"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKParam",
+                "printedName": "ObjcKit.OKParam",
+                "usr": "c:OKTypes.h@T@OKParam"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So7OKParama8rawValueABSS_tcfc",
+            "mangledName": "$sSo7OKParama8rawValueABSS_tcfc",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "Transparent"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So7OKParama8rawValueSSvp",
+            "mangledName": "$sSo7OKParama8rawValueSSvp",
+            "moduleName": "ObjcKit",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So7OKParama8rawValueSSvg",
+                "mangledName": "$sSo7OKParama8rawValueSSvg",
+                "moduleName": "ObjcKit",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "RawValue",
+            "printedName": "RawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:So7OKParama8RawValuea",
+            "mangledName": "$sSo7OKParama8RawValuea",
+            "moduleName": "ObjcKit",
+            "implicit": true
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "_ObjectiveCType",
+            "printedName": "_ObjectiveCType",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:objc(cs)NSString"
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:So7OKParama15_ObjectiveCTypea",
+            "mangledName": "$sSo7OKParama15_ObjectiveCTypea",
+            "moduleName": "ObjcKit",
+            "implicit": true
+          },
+          {
+            "kind": "Var",
+            "name": "name",
+            "printedName": "name",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKParam",
+                "printedName": "ObjcKit.OKParam",
+                "usr": "c:OKTypes.h@T@OKParam"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@OKParamName",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:35:33",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "isFromExtension": true,
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKParam",
+                    "printedName": "ObjcKit.OKParam",
+                    "usr": "c:OKTypes.h@T@OKParam"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So7OKParama4nameABvgZ",
+                "mangledName": "$sSo7OKParama4nameABvgZ",
+                "moduleName": "ObjcKit",
+                "static": true,
+                "implicit": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "level",
+            "printedName": "level",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKParam",
+                "printedName": "ObjcKit.OKParam",
+                "usr": "c:OKTypes.h@T@OKParam"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@OKParamLevel",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:36:33",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "isFromExtension": true,
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKParam",
+                    "printedName": "ObjcKit.OKParam",
+                    "usr": "c:OKTypes.h@T@OKParam"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So7OKParama5levelABvgZ",
+                "mangledName": "$sSo7OKParama5levelABvgZ",
+                "moduleName": "ObjcKit",
+                "static": true,
+                "implicit": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "c:OKTypes.h@T@OKParam",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:34:19",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "Sendable"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "RawValue",
+                    "printedName": "ObjcKit.OKParam.RawValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKPoint",
+        "printedName": "OKPoint",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKPoint",
+                "printedName": "ObjcKit.OKPoint",
+                "usr": "c:@S@OKPoint"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So7OKPointVABycfc",
+            "mangledName": "$sSo7OKPointVABycfc",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "Transparent"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(x:y:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKPoint",
+                "printedName": "ObjcKit.OKPoint",
+                "usr": "c:@S@OKPoint"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So7OKPointV1x1yABSd_Sdtcfc",
+            "mangledName": "$sSo7OKPointV1x1yABSd_Sdtcfc",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "Transparent"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "c:@S@OKPoint",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:24:16",
+        "moduleName": "ObjcKit",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "OKPointLength",
+        "printedName": "OKPointLength(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "OKPoint",
+            "printedName": "ObjcKit.OKPoint",
+            "usr": "c:@S@OKPoint"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "c:@F@OKPointLength",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:30:26",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "DiscardableResult"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "OKPointMake",
+        "printedName": "OKPointMake(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "OKPoint",
+            "printedName": "ObjcKit.OKPoint",
+            "usr": "c:@S@OKPoint"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Double",
+            "printedName": "Swift.Double",
+            "usr": "s:Sd"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "c:@F@OKPointMake",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:29:27",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "DiscardableResult"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKRegistry",
+        "printedName": "OKRegistry",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "service",
+            "printedName": "service()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ExistentialMetatype",
+                "printedName": "any ObjcKit.OKService.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKService",
+                    "printedName": "ObjcKit.OKService",
+                    "usr": "c:objc(pl)OKService"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)OKRegistry(cm)service",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKService.h:15:1",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "isOpen": true,
+            "objc_name": "service",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKRegistry",
+                "printedName": "ObjcKit.OKRegistry",
+                "usr": "c:objc(cs)OKRegistry"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)NSObject(im)init",
+            "location": "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk\/usr\/include\/objc\/NSObject.h:66:1",
+            "moduleName": "ObjcKit",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)OKRegistry",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKService.h:14:12",
+        "moduleName": "ObjcKit",
+        "isOpen": true,
+        "objc_name": "OKRegistry",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKService",
+        "printedName": "OKService",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "serviceName",
+            "printedName": "serviceName()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(pl)OKService(cm)serviceName",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKService.h:7:1",
+            "moduleName": "ObjcKit",
+            "genericSig": "<Self where Self : ObjcKit.OKService>",
+            "static": true,
+            "protocolReq": true,
+            "objc_name": "serviceName",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "twice",
+            "printedName": "twice(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(pl)OKService(cm)twice:",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKService.h:8:1",
+            "moduleName": "ObjcKit",
+            "genericSig": "<Self where Self : ObjcKit.OKService>",
+            "static": true,
+            "protocolReq": true,
+            "objc_name": "twice:",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "c:objc(pl)OKService",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKService.h:6:11",
+        "moduleName": "ObjcKit",
+        "genericSig": "<Self : ObjectiveC.NSObjectProtocol>",
+        "objc_name": "OKService",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OKStatus",
+        "printedName": "OKStatus",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKStatus",
+                "printedName": "ObjcKit.OKStatus",
+                "usr": "c:OKTypes.h@T@OKStatus"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:So8OKStatusa8rawValueABSS_tcfc",
+            "mangledName": "$sSo8OKStatusa8rawValueABSS_tcfc",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "Transparent"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So8OKStatusa8rawValueSSvp",
+            "mangledName": "$sSo8OKStatusa8rawValueSSvp",
+            "moduleName": "ObjcKit",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So8OKStatusa8rawValueSSvg",
+                "mangledName": "$sSo8OKStatusa8rawValueSSvg",
+                "moduleName": "ObjcKit",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "RawValue",
+            "printedName": "RawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:So8OKStatusa8RawValuea",
+            "mangledName": "$sSo8OKStatusa8RawValuea",
+            "moduleName": "ObjcKit",
+            "implicit": true
+          },
+          {
+            "kind": "TypeAlias",
+            "name": "_ObjectiveCType",
+            "printedName": "_ObjectiveCType",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSString",
+                "printedName": "Foundation.NSString",
+                "usr": "c:objc(cs)NSString"
+              }
+            ],
+            "declKind": "TypeAlias",
+            "usr": "s:So8OKStatusa15_ObjectiveCTypea",
+            "mangledName": "$sSo8OKStatusa15_ObjectiveCTypea",
+            "moduleName": "ObjcKit",
+            "implicit": true
+          },
+          {
+            "kind": "Var",
+            "name": "granted",
+            "printedName": "granted",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKStatus",
+                "printedName": "ObjcKit.OKStatus",
+                "usr": "c:OKTypes.h@T@OKStatus"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@OKStatusGranted",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:38:34",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "isFromExtension": true,
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKStatus",
+                    "printedName": "ObjcKit.OKStatus",
+                    "usr": "c:OKTypes.h@T@OKStatus"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So8OKStatusa7grantedABvgZ",
+                "mangledName": "$sSo8OKStatusa7grantedABvgZ",
+                "moduleName": "ObjcKit",
+                "static": true,
+                "implicit": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "denied",
+            "printedName": "denied",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OKStatus",
+                "printedName": "ObjcKit.OKStatus",
+                "usr": "c:OKTypes.h@T@OKStatus"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@OKStatusDenied",
+            "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:39:34",
+            "moduleName": "ObjcKit",
+            "static": true,
+            "isFromExtension": true,
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OKStatus",
+                    "printedName": "ObjcKit.OKStatus",
+                    "usr": "c:OKTypes.h@T@OKStatus"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So8OKStatusa6deniedABvgZ",
+                "mangledName": "$sSo8OKStatusa6deniedABvgZ",
+                "moduleName": "ObjcKit",
+                "static": true,
+                "implicit": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "c:OKTypes.h@T@OKStatus",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:37:19",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "SynthesizedProtocol",
+          "Sendable"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "RawValue",
+                    "printedName": "ObjcKit.OKStatus.RawValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "OKTransform",
+        "printedName": "OKTransform",
+        "children": [
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(Swift.String) -> Swift.String",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ]
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:OKTypes.h@T@OKTransform",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:42:31",
+        "moduleName": "ObjcKit"
+      },
+      {
+        "kind": "Var",
+        "name": "OKVersion",
+        "printedName": "OKVersion",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Var",
+        "usr": "c:@OKVersion",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:9:36",
+        "moduleName": "ObjcKit",
+        "isLet": true,
+        "hasStorage": true
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float16x4_t",
+        "printedName": "__Float16x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4<Swift.Float16>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float16",
+                "printedName": "Swift.Float16",
+                "usr": "s:s7Float16V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float16x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float16x8_t",
+        "printedName": "__Float16x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8<Swift.Float16>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float16",
+                "printedName": "Swift.Float16",
+                "usr": "s:s7Float16V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float16x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float32x2_t",
+        "printedName": "__Float32x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2<Swift.Float>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float32x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float32x4_t",
+        "printedName": "__Float32x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4<Swift.Float>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float32x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float64x2_t",
+        "printedName": "__Float64x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2<Swift.Double>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float64x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int16x4_t",
+        "printedName": "__Int16x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4<Swift.Int16>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int16",
+                "printedName": "Swift.Int16",
+                "usr": "s:s5Int16V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int16x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int16x8_t",
+        "printedName": "__Int16x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8<Swift.Int16>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int16",
+                "printedName": "Swift.Int16",
+                "usr": "s:s5Int16V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int16x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int32x2_t",
+        "printedName": "__Int32x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2<Swift.Int32>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int32x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int32x4_t",
+        "printedName": "__Int32x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4<Swift.Int32>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int32x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int64x2_t",
+        "printedName": "__Int64x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2<Swift.Int>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int64x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int8x16_t",
+        "printedName": "__Int8x16_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD16",
+            "printedName": "Swift.SIMD16<Swift.Int8>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int8",
+                "printedName": "Swift.Int8",
+                "usr": "s:s4Int8V"
+              }
+            ],
+            "usr": "s:s6SIMD16V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int8x16_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int8x8_t",
+        "printedName": "__Int8x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8<Swift.Int8>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int8",
+                "printedName": "Swift.Int8",
+                "usr": "s:s4Int8V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int8x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__NSConstantString",
+        "printedName": "__NSConstantString",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "__NSConstantString_tag",
+            "printedName": "__ObjC.__NSConstantString_tag",
+            "usr": "c:@S@__NSConstantString_tag"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__NSConstantString",
+        "moduleName": "__ObjC",
+        "declAttributes": [
+          "Unsafe"
+        ]
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly16x4_t",
+        "printedName": "__Poly16x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4<Swift.UInt16>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt16",
+                "printedName": "Swift.UInt16",
+                "usr": "s:s6UInt16V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly16x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly16x8_t",
+        "printedName": "__Poly16x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8<Swift.UInt16>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt16",
+                "printedName": "Swift.UInt16",
+                "usr": "s:s6UInt16V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly16x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly64x2_t",
+        "printedName": "__Poly64x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2<Swift.UInt>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly64x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly8x16_t",
+        "printedName": "__Poly8x16_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD16",
+            "printedName": "Swift.SIMD16<Swift.UInt8>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt8",
+                "printedName": "Swift.UInt8",
+                "usr": "s:s5UInt8V"
+              }
+            ],
+            "usr": "s:s6SIMD16V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly8x16_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly8x8_t",
+        "printedName": "__Poly8x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8<Swift.UInt8>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt8",
+                "printedName": "Swift.UInt8",
+                "usr": "s:s5UInt8V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly8x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint16x4_t",
+        "printedName": "__Uint16x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4<Swift.UInt16>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt16",
+                "printedName": "Swift.UInt16",
+                "usr": "s:s6UInt16V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint16x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint16x8_t",
+        "printedName": "__Uint16x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8<Swift.UInt16>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt16",
+                "printedName": "Swift.UInt16",
+                "usr": "s:s6UInt16V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint16x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint32x2_t",
+        "printedName": "__Uint32x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2<Swift.UInt32>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint32x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint32x4_t",
+        "printedName": "__Uint32x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4<Swift.UInt32>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint32x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint64x2_t",
+        "printedName": "__Uint64x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2<Swift.UInt>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint64x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint8x16_t",
+        "printedName": "__Uint8x16_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD16",
+            "printedName": "Swift.SIMD16<Swift.UInt8>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt8",
+                "printedName": "Swift.UInt8",
+                "usr": "s:s5UInt8V"
+              }
+            ],
+            "usr": "s:s6SIMD16V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint8x16_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint8x8_t",
+        "printedName": "__Uint8x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8<Swift.UInt8>",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt8",
+                "printedName": "Swift.UInt8",
+                "usr": "s:s5UInt8V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint8x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__builtin_ms_va_list",
+        "printedName": "__builtin_ms_va_list",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UnsafeMutablePointer",
+            "printedName": "Swift.UnsafeMutablePointer<Swift.CChar>",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "CChar",
+                "printedName": "Swift.CChar",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int8",
+                    "printedName": "Swift.Int8",
+                    "usr": "s:s4Int8V"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sp"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__builtin_ms_va_list",
+        "moduleName": "__ObjC",
+        "declAttributes": [
+          "Unsafe"
+        ]
+      },
+      {
+        "kind": "Var",
+        "name": "OK_MAGIC",
+        "printedName": "OK_MAGIC",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int32",
+            "printedName": "Swift.Int32",
+            "usr": "s:s5Int32V"
+          }
+        ],
+        "declKind": "Var",
+        "usr": "c:OKTypes.h@68@macro@OK_MAGIC",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:5:9",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "Nonisolated"
+        ],
+        "accessors": [
+          {
+            "kind": "Accessor",
+            "name": "Get",
+            "printedName": "Get()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "declKind": "Accessor",
+            "usr": "s:SC8OK_MAGICs5Int32Vvg",
+            "mangledName": "$sSC8OK_MAGICs5Int32Vvg",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "Transparent"
+            ],
+            "accessorKind": "get"
+          }
+        ]
+      },
+      {
+        "kind": "Var",
+        "name": "OK_NAME",
+        "printedName": "OK_NAME",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Var",
+        "usr": "c:OKTypes.h@88@macro@OK_NAME",
+        "location": "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include\/OKTypes.h:6:9",
+        "moduleName": "ObjcKit",
+        "declAttributes": [
+          "Nonisolated"
+        ],
+        "accessors": [
+          {
+            "kind": "Accessor",
+            "name": "Get",
+            "printedName": "Get()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Accessor",
+            "usr": "s:SC7OK_NAMESSvg",
+            "mangledName": "$sSC7OK_NAMESSvg",
+            "moduleName": "ObjcKit",
+            "declAttributes": [
+              "Transparent"
+            ],
+            "accessorKind": "get"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8,
+    "tool_arguments": [
+      "-dump-sdk",
+      "-module",
+      "ObjcKit",
+      "-o",
+      "<repo>\/.work\/libs\/ObjcKit\/out\/api\/ObjcKit.api.json",
+      "-sdk",
+      "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk",
+      "-target",
+      "arm64-apple-ios17.0-simulator",
+      "-I",
+      "<repo>\/.work\/libs\/ObjcKit\/work\/dd\/Build\/Products\/Debug-iphonesimulator",
+      "-I",
+      "<repo>\/.work\/libs\/ObjcKit\/work\/dd\/Build\/Intermediates.noindex\/GeneratedModuleMaps-iphonesimulator",
+      "-F",
+      "<repo>\/.work\/libs\/ObjcKit\/work\/dd\/Build\/Products\/Debug-iphonesimulator",
+      "-F",
+      "<repo>\/.work\/libs\/ObjcKit\/work\/dd\/Build\/Products\/Debug-iphonesimulator\/PackageFrameworks",
+      "-Xcc",
+      "-fmodule-map-file=<repo>\/.work\/libs\/ObjcKit\/work\/dd\/Build\/Intermediates.noindex\/GeneratedModuleMaps-iphonesimulator\/ObjcKit.modulemap",
+      "-I",
+      "<repo>\/.work\/libs\/ObjcKit\/work\/src\/ObjcPkg\/Sources\/ObjcKit\/include",
+      "-sdk-version",
+      "23E237"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+<Project>
+  <!--
+    This Mac's overrides for the samples in tests/declared; an app that uses NativeBinding.Build needs none of this.
+    - all build output under .work/ (disk rule of this repository)
+    - the binding cache under .work/nbcache instead of the per-user ~/Library/Caches/NativeBinding
+    - NuGet extracts NativeBinding.Build under .work/ (re-packed often with the same version); every other package is
+      read from the user's existing packages folder, which is only used as a read-only fallback here
+  -->
+  <PropertyGroup>
+    <_NBRepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../'))</_NBRepoRoot>
+    <BaseOutputPath>$(_NBRepoRoot).work/declared/$(MSBuildProjectName)/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(_NBRepoRoot).work/declared/$(MSBuildProjectName)/obj/</BaseIntermediateOutputPath>
+    <NativeBindingCacheDir Condition="'$(NativeBindingCacheDir)' == ''">$(_NBRepoRoot).work/nbcache</NativeBindingCacheDir>
+    <RestorePackagesPath>$(_NBRepoRoot).work/declared/packages</RestorePackagesPath>
+    <RestoreAdditionalProjectFallbackFolders>$(HOME)/.nuget/packages</RestoreAdditionalProjectFallbackFolders>
+  </PropertyGroup>
+</Project>

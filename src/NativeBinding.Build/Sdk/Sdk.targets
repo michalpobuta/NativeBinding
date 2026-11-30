@@ -1,0 +1,3 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)../build/NativeBinding.Build.targets" Condition="'$(_NativeBindingTargetsImported)' != 'true'" />
+</Project>

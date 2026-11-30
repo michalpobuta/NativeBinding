@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- NativeBinding.Build as an MSBuild SDK: required for NativeBindingMavenDependency (the restore must see the
+       Microsoft packages the Maven closure needs; see src/NativeBinding.Build/Sdk/Sdk.props) -->
+  <Sdk Name="NativeBinding.Build" Version="0.1.0" />
+  <!-- One library that multi-targets iOS and Android and declares a Swift package and a Maven library: the iOS build
+       gets the Swift binding, the Android build the Maven binding, net11.0 neither. -->
+  <PropertyGroup>
+    <TargetFrameworks>net11.0;net11.0-ios;net11.0-android</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-ios'">17.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier Condition="'$(TargetFramework)' == 'net11.0-ios'">iossimulator-arm64</RuntimeIdentifier>
+    <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-android'">24</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <NativeBindingSwiftPackage Include="https://github.com/kishikawakatsumi/KeychainAccess" Version="4.2.2" Products="KeychainAccess" />
+    <NativeBindingMavenDependency Include="dev.nbexp.fixture:greeter" Version="1.0.0" Repository="../../../.work/android/m2-fixture" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationId>dev.nbexp.mixpanelapp.generated</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Check.cs" />
+    <ProjectReference Include="$(NBLibs)Mixpanel/out/binding/Mixpanel.Binding.csproj" />
+  </ItemGroup>
+</Project>

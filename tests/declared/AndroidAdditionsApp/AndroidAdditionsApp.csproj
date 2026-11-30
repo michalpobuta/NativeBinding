@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="NativeBinding.Build" Version="0.1.0" />
+  <!-- A Maven library of our own (tests/fixtures/MavenRepo, dev.nbexp.fixture:greeter) declared with JavaAdditions: Java
+       written next to the app (Native/GreeterAdditions), compiled by NativeBinding against the library's closure and bound
+       into the same binding. The companion facade is switched off here (NativeBindingAndroidFacades without "companion"),
+       so the binding itself has no way to call Greeter's companion members (report.json: "dropped", BG8401); the
+       additions call them from Java. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <ApplicationId>dev.nbexp.androidadditions</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <!-- installed with plain adb by the test run: assemblies inside the APK -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <NativeBindingAndroidFacades>suspend;flow;defaults</NativeBindingAndroidFacades>
+  </PropertyGroup>
+  <ItemGroup>
+    <NativeBindingMavenDependency Include="dev.nbexp.fixture:greeter" Version="1.0.0" Repository="../../../.work/android/m2-fixture"
+                                  JavaAdditions="Native/GreeterAdditions" />
+  </ItemGroup>
+</Project>

@@ -17,3 +17,38 @@ Thumbs.db
 
 # .NET tools
 *.dotnet/
+
+# NativeBinding v2 (generated wrappers) build output
+.work/
+__pycache__/
+*.pyc
+.build/
+.swiftpm/
+DerivedData/
+*.xcresult
+
+# parallel agent work kept across reboots (see .parallel-work/README.md)
+.parallel-work/
+
+# local agent instructions and settings of the maintainer's machine (not part of the published tree)
+CLAUDE.md
+.claude/
+
+# measurement data and experiments (kept locally). Only what scripts/verify.py reads is published:
+# the corpus definitions, the Android entry-point lists and the toy package.
+/reference/*
+!/reference/toy/
+/reference/toy/*
+!/reference/toy/ToyLib/
+!/reference/measurement/
+/reference/measurement/*
+!/reference/measurement/tools/
+/reference/measurement/tools/*
+!/reference/measurement/tools/corpus.json
+!/reference/measurement/tools/corpus-binary.json
+!/reference/measurement/tools/corpus-android.json
+!/reference/measurement/tools/corpus-extra.json
+!/reference/measurement/android/
+/reference/measurement/android/*
+!/reference/measurement/android/entry-points.json
+!/reference/measurement/android/entry-points-extra.json

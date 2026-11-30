@@ -1,0 +1,2301 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "Mini",
+    "printedName": "Mini",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "Mini"
+      },
+      {
+        "kind": "Import",
+        "name": "SwiftOnoneSupport",
+        "printedName": "SwiftOnoneSupport",
+        "declKind": "Import",
+        "moduleName": "Mini"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "Mini"
+      },
+      {
+        "kind": "Import",
+        "name": "_Concurrency",
+        "printedName": "_Concurrency",
+        "declKind": "Import",
+        "moduleName": "Mini"
+      },
+      {
+        "kind": "Import",
+        "name": "_StringProcessing",
+        "printedName": "_StringProcessing",
+        "declKind": "Import",
+        "moduleName": "Mini"
+      },
+      {
+        "kind": "Import",
+        "name": "_SwiftConcurrencyShims",
+        "printedName": "_SwiftConcurrencyShims",
+        "declKind": "Import",
+        "moduleName": "Mini"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Colors",
+        "printedName": "Colors",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "primary",
+            "printedName": "primary",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UIColor",
+                "printedName": "UIKit.UIColor",
+                "usr": "c:objc(cs)UIColor"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini6ColorsV7primarySo7UIColorCvp",
+            "mangledName": "$s4Mini6ColorsV7primarySo7UIColorCvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIColor",
+                    "printedName": "UIKit.UIColor",
+                    "usr": "c:objc(cs)UIColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ColorsV7primarySo7UIColorCvg",
+                "mangledName": "$s4Mini6ColorsV7primarySo7UIColorCvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIColor",
+                    "printedName": "UIKit.UIColor",
+                    "usr": "c:objc(cs)UIColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ColorsV7primarySo7UIColorCvs",
+                "mangledName": "$s4Mini6ColorsV7primarySo7UIColorCvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "opacity",
+            "printedName": "opacity",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini6ColorsV7opacitySdvp",
+            "mangledName": "$s4Mini6ColorsV7opacitySdvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ColorsV7opacitySdvg",
+                "mangledName": "$s4Mini6ColorsV7opacitySdvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ColorsV7opacitySdvs",
+                "mangledName": "$s4Mini6ColorsV7opacitySdvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Colors",
+                "printedName": "Mini.Colors",
+                "usr": "s:4Mini6ColorsV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:4Mini6ColorsVACycfc",
+            "mangledName": "$s4Mini6ColorsVACycfc",
+            "moduleName": "Mini",
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:4Mini6ColorsV",
+        "mangledName": "$s4Mini6ColorsV",
+        "moduleName": "Mini",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Appearance",
+        "printedName": "Appearance",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "colors",
+            "printedName": "colors",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Colors",
+                "printedName": "Mini.Colors",
+                "usr": "s:4Mini6ColorsV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini10AppearanceV6colorsAA6ColorsVvp",
+            "mangledName": "$s4Mini10AppearanceV6colorsAA6ColorsVvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Colors",
+                    "printedName": "Mini.Colors",
+                    "usr": "s:4Mini6ColorsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini10AppearanceV6colorsAA6ColorsVvg",
+                "mangledName": "$s4Mini10AppearanceV6colorsAA6ColorsVvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Colors",
+                    "printedName": "Mini.Colors",
+                    "usr": "s:4Mini6ColorsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini10AppearanceV6colorsAA6ColorsVvs",
+                "mangledName": "$s4Mini10AppearanceV6colorsAA6ColorsVvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "cornerRadius",
+            "printedName": "cornerRadius",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoreGraphics.CGFloat?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini10AppearanceV12cornerRadius14CoreFoundation7CGFloatVSgvp",
+            "mangledName": "$s4Mini10AppearanceV12cornerRadius12CoreGraphics7CGFloatVSgvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini10AppearanceV12cornerRadius14CoreFoundation7CGFloatVSgvg",
+                "mangledName": "$s4Mini10AppearanceV12cornerRadius12CoreGraphics7CGFloatVSgvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "CoreGraphics.CGFloat?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CGFloat",
+                        "printedName": "CoreGraphics.CGFloat",
+                        "usr": "s:14CoreFoundation7CGFloatV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini10AppearanceV12cornerRadius14CoreFoundation7CGFloatVSgvs",
+                "mangledName": "$s4Mini10AppearanceV12cornerRadius12CoreGraphics7CGFloatVSgvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Appearance",
+                "printedName": "Mini.Appearance",
+                "usr": "s:4Mini10AppearanceV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:4Mini10AppearanceVACycfc",
+            "mangledName": "$s4Mini10AppearanceVACycfc",
+            "moduleName": "Mini",
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:4Mini10AppearanceV",
+        "mangledName": "$s4Mini10AppearanceV",
+        "moduleName": "Mini",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Config",
+        "printedName": "Config",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "appearance",
+            "printedName": "appearance",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Appearance",
+                "printedName": "Mini.Appearance",
+                "usr": "s:4Mini10AppearanceV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini6ConfigV10appearanceAA10AppearanceVvp",
+            "mangledName": "$s4Mini6ConfigV10appearanceAA10AppearanceVvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Appearance",
+                    "printedName": "Mini.Appearance",
+                    "usr": "s:4Mini10AppearanceV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ConfigV10appearanceAA10AppearanceVvg",
+                "mangledName": "$s4Mini6ConfigV10appearanceAA10AppearanceVvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Appearance",
+                    "printedName": "Mini.Appearance",
+                    "usr": "s:4Mini10AppearanceV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ConfigV10appearanceAA10AppearanceVvs",
+                "mangledName": "$s4Mini6ConfigV10appearanceAA10AppearanceVvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "name",
+            "printedName": "name",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini6ConfigV4nameSSvp",
+            "mangledName": "$s4Mini6ConfigV4nameSSvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ConfigV4nameSSvg",
+                "mangledName": "$s4Mini6ConfigV4nameSSvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ConfigV4nameSSvs",
+                "mangledName": "$s4Mini6ConfigV4nameSSvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "id",
+            "printedName": "id",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini6ConfigV2idSivp",
+            "mangledName": "$s4Mini6ConfigV2idSivp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6ConfigV2idSivg",
+                "mangledName": "$s4Mini6ConfigV2idSivg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Config",
+                "printedName": "Mini.Config",
+                "usr": "s:4Mini6ConfigV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:4Mini6ConfigVACycfc",
+            "mangledName": "$s4Mini6ConfigVACycfc",
+            "moduleName": "Mini",
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(code:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Mini.Config?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Config",
+                    "printedName": "Mini.Config",
+                    "usr": "s:4Mini6ConfigV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:4Mini6ConfigV4codeACSgSi_tcfc",
+            "mangledName": "$s4Mini6ConfigV4codeACSgSi_tcfc",
+            "moduleName": "Mini",
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:4Mini6ConfigV",
+        "mangledName": "$s4Mini6ConfigV",
+        "moduleName": "Mini",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Failure",
+        "printedName": "Failure",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "bad",
+            "printedName": "bad",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Mini.Failure.Type) -> Mini.Failure",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Failure",
+                    "printedName": "Mini.Failure",
+                    "usr": "s:4Mini7FailureO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Mini.Failure.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Failure",
+                        "printedName": "Mini.Failure",
+                        "usr": "s:4Mini7FailureO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:4Mini7FailureO3badyA2CmF",
+            "mangledName": "$s4Mini7FailureO3badyA2CmF",
+            "moduleName": "Mini"
+          },
+          {
+            "kind": "Function",
+            "name": "__derived_enum_equals",
+            "printedName": "__derived_enum_equals(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Failure",
+                "printedName": "Mini.Failure",
+                "usr": "s:4Mini7FailureO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Failure",
+                "printedName": "Mini.Failure",
+                "usr": "s:4Mini7FailureO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini7FailureO21__derived_enum_equalsySbAC_ACtFZ",
+            "mangledName": "$s4Mini7FailureO21__derived_enum_equalsySbAC_ACtFZ",
+            "moduleName": "Mini",
+            "static": true,
+            "implicit": true,
+            "declAttributes": [
+              "Implements",
+              "Semantics"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini7FailureO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s4Mini7FailureO4hash4intoys6HasherVz_tF",
+            "moduleName": "Mini",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini7FailureO9hashValueSivp",
+            "mangledName": "$s4Mini7FailureO9hashValueSivp",
+            "moduleName": "Mini",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini7FailureO9hashValueSivg",
+                "mangledName": "$s4Mini7FailureO9hashValueSivg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:4Mini7FailureO",
+        "mangledName": "$s4Mini7FailureO",
+        "moduleName": "Mini",
+        "isEnumExhaustive": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Shade",
+        "printedName": "Shade",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "light",
+            "printedName": "light",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Mini.Shade.Type) -> Mini.Shade",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Shade",
+                    "printedName": "Mini.Shade",
+                    "usr": "s:4Mini5ShadeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Mini.Shade.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Shade",
+                        "printedName": "Mini.Shade",
+                        "usr": "s:4Mini5ShadeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:4Mini5ShadeO5lightyA2CmF",
+            "mangledName": "$s4Mini5ShadeO5lightyA2CmF",
+            "moduleName": "Mini"
+          },
+          {
+            "kind": "Var",
+            "name": "dark",
+            "printedName": "dark",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Mini.Shade.Type) -> Mini.Shade",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Shade",
+                    "printedName": "Mini.Shade",
+                    "usr": "s:4Mini5ShadeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "Mini.Shade.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Shade",
+                        "printedName": "Mini.Shade",
+                        "usr": "s:4Mini5ShadeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:4Mini5ShadeO4darkyA2CmF",
+            "mangledName": "$s4Mini5ShadeO4darkyA2CmF",
+            "moduleName": "Mini"
+          },
+          {
+            "kind": "Function",
+            "name": "__derived_enum_equals",
+            "printedName": "__derived_enum_equals(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Shade",
+                "printedName": "Mini.Shade",
+                "usr": "s:4Mini5ShadeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Shade",
+                "printedName": "Mini.Shade",
+                "usr": "s:4Mini5ShadeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini5ShadeO21__derived_enum_equalsySbAC_ACtFZ",
+            "mangledName": "$s4Mini5ShadeO21__derived_enum_equalsySbAC_ACtFZ",
+            "moduleName": "Mini",
+            "static": true,
+            "implicit": true,
+            "declAttributes": [
+              "Implements",
+              "Semantics"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini5ShadeO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s4Mini5ShadeO4hash4intoys6HasherVz_tF",
+            "moduleName": "Mini",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini5ShadeO9hashValueSivp",
+            "mangledName": "$s4Mini5ShadeO9hashValueSivp",
+            "moduleName": "Mini",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini5ShadeO9hashValueSivg",
+                "mangledName": "$s4Mini5ShadeO9hashValueSivg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:4Mini5ShadeO",
+        "mangledName": "$s4Mini5ShadeO",
+        "moduleName": "Mini",
+        "isEnumExhaustive": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Engine",
+        "printedName": "Engine",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Engine",
+                "printedName": "Mini.Engine",
+                "usr": "s:4Mini6EngineC"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:4Mini6EngineCACycfc",
+            "mangledName": "$s4Mini6EngineCACycfc",
+            "moduleName": "Mini",
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "config",
+            "printedName": "config",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Config",
+                "printedName": "Mini.Config",
+                "usr": "s:4Mini6ConfigV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini6EngineC6configAA6ConfigVvp",
+            "mangledName": "$s4Mini6EngineC6configAA6ConfigVvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Config",
+                    "printedName": "Mini.Config",
+                    "usr": "s:4Mini6ConfigV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6EngineC6configAA6ConfigVvg",
+                "mangledName": "$s4Mini6EngineC6configAA6ConfigVvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Config",
+                    "printedName": "Mini.Config",
+                    "usr": "s:4Mini6ConfigV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6EngineC6configAA6ConfigVvs",
+                "mangledName": "$s4Mini6EngineC6configAA6ConfigVvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "observer",
+            "printedName": "observer",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "WeakStorage",
+                "printedName": "(any Mini.EngineObserver)?"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini6EngineC8observerAA0B8Observer_pSgvp",
+            "mangledName": "$s4Mini6EngineC8observerAA0B8Observer_pSgvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "ReferenceOwnership",
+              "HasStorage"
+            ],
+            "ownership": 1,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(any Mini.EngineObserver)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "EngineObserver",
+                        "printedName": "any Mini.EngineObserver",
+                        "usr": "s:4Mini14EngineObserverP"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6EngineC8observerAA0B8Observer_pSgvg",
+                "mangledName": "$s4Mini6EngineC8observerAA0B8Observer_pSgvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "(any Mini.EngineObserver)?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "EngineObserver",
+                        "printedName": "any Mini.EngineObserver",
+                        "usr": "s:4Mini14EngineObserverP"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6EngineC8observerAA0B8Observer_pSgvs",
+                "mangledName": "$s4Mini6EngineC8observerAA0B8Observer_pSgvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "shade",
+            "printedName": "shade",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Shade",
+                "printedName": "Mini.Shade",
+                "usr": "s:4Mini5ShadeO"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini6EngineC5shadeAA5ShadeOvp",
+            "mangledName": "$s4Mini6EngineC5shadeAA5ShadeOvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Shade",
+                    "printedName": "Mini.Shade",
+                    "usr": "s:4Mini5ShadeO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6EngineC5shadeAA5ShadeOvg",
+                "mangledName": "$s4Mini6EngineC5shadeAA5ShadeOvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Shade",
+                    "printedName": "Mini.Shade",
+                    "usr": "s:4Mini5ShadeO"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini6EngineC5shadeAA5ShadeOvs",
+                "mangledName": "$s4Mini6EngineC5shadeAA5ShadeOvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "run",
+            "printedName": "run(times:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini6EngineC3run5timesS2i_tKF",
+            "mangledName": "$s4Mini6EngineC3run5timesS2i_tKF",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "Final"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "fetch",
+            "printedName": "fetch(id:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.Result<Swift.String, any Swift.Error>) -> Swift.Void",
+                "children": [
+                  {
+                    "kind": "TypeNameAlias",
+                    "name": "Void",
+                    "printedName": "Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Result",
+                    "printedName": "Swift.Result<Swift.String, any Swift.Error>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Error",
+                        "printedName": "any Swift.Error",
+                        "usr": "s:s5ErrorP"
+                      }
+                    ],
+                    "usr": "s:s6ResultO"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini6EngineC5fetch2id10completionySi_ys6ResultOySSs5Error_pGctF",
+            "mangledName": "$s4Mini6EngineC5fetch2id10completionySi_ys6ResultOySSs5Error_pGctF",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "Final"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "maybe",
+            "printedName": "maybe(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini6EngineC5maybeySdSgSiSgF",
+            "mangledName": "$s4Mini6EngineC5maybeySdSgSiSgF",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "Final"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "present",
+            "printedName": "present(from:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "((Swift.Bool) -> Swift.Void)?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.Bool) -> Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNameAlias",
+                        "name": "Void",
+                        "printedName": "Swift.Void",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini6EngineC7present4from10completionySo16UIViewControllerC_ySbcSgtF",
+            "mangledName": "$s4Mini6EngineC7present4from10completionySo16UIViewControllerC_ySbcSgtF",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "Final"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "present",
+            "printedName": "present(from:completion:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(() -> Swift.Void)?",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "() -> Swift.Void",
+                    "children": [
+                      {
+                        "kind": "TypeNameAlias",
+                        "name": "Void",
+                        "printedName": "Swift.Void",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Void",
+                            "printedName": "()"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      }
+                    ]
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini6EngineC7present4from10completionySo16UIViewControllerC_yycSgtF",
+            "mangledName": "$s4Mini6EngineC7present4from10completionySo16UIViewControllerC_yycSgtF",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "Final"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "shades",
+            "printedName": "shades()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Mini.Shade]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Shade",
+                    "printedName": "Mini.Shade",
+                    "usr": "s:4Mini5ShadeO"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini6EngineC6shadesSayAA5ShadeOGyF",
+            "mangledName": "$s4Mini6EngineC6shadesSayAA5ShadeOGyF",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "Final"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "observers",
+            "printedName": "observers()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[any Mini.EngineObserver]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "EngineObserver",
+                    "printedName": "any Mini.EngineObserver",
+                    "usr": "s:4Mini14EngineObserverP"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini6EngineC9observersSayAA0B8Observer_pGyF",
+            "mangledName": "$s4Mini6EngineC9observersSayAA0B8Observer_pGyF",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "Final"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "make",
+            "printedName": "make(name:retries:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Engine",
+                "printedName": "Mini.Engine",
+                "usr": "s:4Mini6EngineC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "hasDefaultArg": true,
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "hasDefaultArg": true,
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini6EngineC4make4name7retriesACSS_SitFZ",
+            "mangledName": "$s4Mini6EngineC4make4name7retriesACSS_SitFZ",
+            "moduleName": "Mini",
+            "static": true,
+            "declAttributes": [
+              "Final"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:4Mini6EngineC",
+        "mangledName": "$s4Mini6EngineC",
+        "moduleName": "Mini",
+        "declAttributes": [
+          "Final"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "EngineObserver",
+        "printedName": "EngineObserver",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "engineDidStart",
+            "printedName": "engineDidStart(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Engine",
+                "printedName": "Mini.Engine",
+                "usr": "s:4Mini6EngineC"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini14EngineObserverP14engineDidStartyyAA0B0CF",
+            "mangledName": "$s4Mini14EngineObserverP14engineDidStartyyAA0B0CF",
+            "moduleName": "Mini",
+            "genericSig": "<Self where Self : Mini.EngineObserver>",
+            "protocolReq": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "engine",
+            "printedName": "engine(_:didProduce:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Engine",
+                "printedName": "Mini.Engine",
+                "usr": "s:4Mini6EngineC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini14EngineObserverP6engine_10didProduceSbAA0B0C_SitF",
+            "mangledName": "$s4Mini14EngineObserverP6engine_10didProduceSbAA0B0C_SitF",
+            "moduleName": "Mini",
+            "genericSig": "<Self where Self : Mini.EngineObserver>",
+            "protocolReq": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "label",
+            "printedName": "label",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini14EngineObserverP5labelSSvp",
+            "mangledName": "$s4Mini14EngineObserverP5labelSSvp",
+            "moduleName": "Mini",
+            "protocolReq": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini14EngineObserverP5labelSSvg",
+                "mangledName": "$s4Mini14EngineObserverP5labelSSvg",
+                "moduleName": "Mini",
+                "genericSig": "<Self where Self : Mini.EngineObserver>",
+                "protocolReq": true,
+                "reqNewWitnessTableEntry": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "engineDidStart",
+            "printedName": "engineDidStart(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Engine",
+                "printedName": "Mini.Engine",
+                "usr": "s:4Mini6EngineC"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:4Mini14EngineObserverPAAE14engineDidStartyyAA0B0CF",
+            "mangledName": "$s4Mini14EngineObserverPAAE14engineDidStartyyAA0B0CF",
+            "moduleName": "Mini",
+            "genericSig": "<Self where Self : Mini.EngineObserver>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:4Mini14EngineObserverP",
+        "mangledName": "$s4Mini14EngineObserverP",
+        "moduleName": "Mini",
+        "genericSig": "<Self : AnyObject>",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Theme",
+        "printedName": "Theme",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "shared",
+            "printedName": "shared",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Theme",
+                "printedName": "Mini.Theme",
+                "usr": "s:4Mini5ThemeV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini5ThemeV6sharedACvpZ",
+            "mangledName": "$s4Mini5ThemeV6sharedACvpZ",
+            "moduleName": "Mini",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Theme",
+                    "printedName": "Mini.Theme",
+                    "usr": "s:4Mini5ThemeV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini5ThemeV6sharedACvgZ",
+                "mangledName": "$s4Mini5ThemeV6sharedACvgZ",
+                "moduleName": "Mini",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Theme",
+                    "printedName": "Mini.Theme",
+                    "usr": "s:4Mini5ThemeV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini5ThemeV6sharedACvsZ",
+                "mangledName": "$s4Mini5ThemeV6sharedACvsZ",
+                "moduleName": "Mini",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "tint",
+            "printedName": "tint",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Colors",
+                "printedName": "Mini.Colors",
+                "usr": "s:4Mini6ColorsV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:4Mini5ThemeV4tintAA6ColorsVvp",
+            "mangledName": "$s4Mini5ThemeV4tintAA6ColorsVvp",
+            "moduleName": "Mini",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Colors",
+                    "printedName": "Mini.Colors",
+                    "usr": "s:4Mini6ColorsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini5ThemeV4tintAA6ColorsVvg",
+                "mangledName": "$s4Mini5ThemeV4tintAA6ColorsVvg",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Colors",
+                    "printedName": "Mini.Colors",
+                    "usr": "s:4Mini6ColorsV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:4Mini5ThemeV4tintAA6ColorsVvs",
+                "mangledName": "$s4Mini5ThemeV4tintAA6ColorsVvs",
+                "moduleName": "Mini",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Theme",
+                "printedName": "Mini.Theme",
+                "usr": "s:4Mini5ThemeV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:4Mini5ThemeVACycfc",
+            "mangledName": "$s4Mini5ThemeVACycfc",
+            "moduleName": "Mini",
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:4Mini5ThemeV",
+        "mangledName": "$s4Mini5ThemeV",
+        "moduleName": "Mini",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Loader",
+        "printedName": "Loader",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Loader",
+                "printedName": "Mini.Loader",
+                "usr": "s:4Mini6LoaderV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:4Mini6LoaderVACyKcfc",
+            "mangledName": "$s4Mini6LoaderVACyKcfc",
+            "moduleName": "Mini",
+            "throwing": true,
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:4Mini6LoaderV",
+        "mangledName": "$s4Mini6LoaderV",
+        "moduleName": "Mini",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "log",
+        "printedName": "log(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "() -> Swift.String",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "typeAttributes": [
+              "noescape"
+            ]
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:4Mini3logyySSyXKF",
+        "mangledName": "$s4Mini3logyySSyXKF",
+        "moduleName": "Mini",
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "pick",
+        "printedName": "pick(_:flag:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "hasDefaultArg": true,
+            "usr": "s:Sb"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:4Mini4pick_4flagS2i_SbtF",
+        "mangledName": "$s4Mini4pick_4flagS2i_SbtF",
+        "moduleName": "Mini",
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "pick",
+        "printedName": "pick(_:flag:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "GenericTypeParam",
+            "printedName": "T"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "GenericTypeParam",
+            "printedName": "T"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "hasDefaultArg": true,
+            "usr": "s:Sb"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:4Mini4pick_4flagxx_SbtlF",
+        "mangledName": "$s4Mini4pick_4flagxx_SbtlF",
+        "moduleName": "Mini",
+        "genericSig": "<T>",
+        "funcSelfKind": "NonMutating"
+      }
+    ],
+    "json_format_version": 8,
+    "tool_arguments": [
+      "-dump-sdk",
+      "-module",
+      "Mini",
+      "-o",
+      "<repo>\/.work\/libs\/Mini\/out\/api\/Mini.api.json",
+      "-sdk",
+      "\/Applications\/Xcode.app\/Contents\/Developer\/Platforms\/iPhoneSimulator.platform\/Developer\/SDKs\/iPhoneSimulator26.4.sdk",
+      "-target",
+      "arm64-apple-ios17.0-simulator",
+      "-I",
+      "<repo>\/.work\/libs\/Mini\/work\/dd\/Build\/Products\/Debug-iphonesimulator",
+      "-I",
+      "<repo>\/.work\/libs\/Mini\/work\/dd\/Build\/Intermediates.noindex\/GeneratedModuleMaps-iphonesimulator",
+      "-F",
+      "<repo>\/.work\/libs\/Mini\/work\/dd\/Build\/Products\/Debug-iphonesimulator",
+      "-F",
+      "<repo>\/.work\/libs\/Mini\/work\/dd\/Build\/Products\/Debug-iphonesimulator\/PackageFrameworks",
+      "-Xcc",
+      "-fmodule-map-file=<repo>\/.work\/libs\/Mini\/work\/dd\/Build\/Intermediates.noindex\/GeneratedModuleMaps-iphonesimulator\/Mini.modulemap",
+      "-sdk-version",
+      "23E237"
+    ]
+  }
+}

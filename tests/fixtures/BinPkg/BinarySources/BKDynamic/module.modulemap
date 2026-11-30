@@ -1,0 +1,5 @@
+framework module BKDynamic {
+  umbrella header "BKDynamic.h"
+  export *
+  module * { export * }
+}

@@ -1,0 +1,52 @@
+emitted  Struct       Mini.Colors
+emitted  Var          Mini.Colors.primary
+emitted  Var          Mini.Colors.opacity
+emitted  Constructor  Mini.Colors.init()
+emitted  Struct       Mini.Appearance
+emitted  Var          Mini.Appearance.colors
+emitted  Var          Mini.Appearance.cornerRadius
+emitted  Constructor  Mini.Appearance.init()
+emitted  Struct       Mini.Config
+emitted  Var          Mini.Config.appearance
+emitted  Var          Mini.Config.name
+emitted  Var          Mini.Config.id
+emitted  Constructor  Mini.Config.init()
+emitted  Constructor  Mini.Config.init(code:)
+skipped  Enum         Mini.Failure  -- error type: surfaced to C# as NSError
+skipped  EnumElement  Mini.Failure.bad  -- member of an error type (no rule)
+excluded Func         Mini.Failure.__derived_enum_equals(_:_:)  -- implicit
+excluded Func         Mini.Failure.hash(into:)  -- implicit
+excluded Var          Mini.Failure.hashValue  -- implicit
+emitted  Enum         Mini.Shade
+emitted  EnumElement  Mini.Shade.light
+emitted  EnumElement  Mini.Shade.dark
+excluded Func         Mini.Shade.__derived_enum_equals(_:_:)  -- implicit
+excluded Func         Mini.Shade.hash(into:)  -- implicit
+excluded Var          Mini.Shade.hashValue  -- implicit
+emitted  Class        Mini.Engine
+emitted  Constructor  Mini.Engine.init()
+emitted  Var          Mini.Engine.config
+emitted  Var          Mini.Engine.observer
+emitted  Var          Mini.Engine.shade
+emitted  Func         Mini.Engine.run(times:)
+emitted  Func         Mini.Engine.fetch(id:completion:)
+emitted  Func         Mini.Engine.maybe(_:)
+emitted  Func         Mini.Engine.present(from:completion:)
+emitted  Func         Mini.Engine.present(from:completion:)
+skipped  Func         Mini.Engine.shades()  -- array of Shade
+emitted  Func         Mini.Engine.observers()
+emitted  Func         Mini.Engine.make(name:retries:) [3 variants]
+emitted  Protocol     Mini.EngineObserver
+emitted  Func         Mini.EngineObserver.engineDidStart(_:)
+emitted  Func         Mini.EngineObserver.engine(_:didProduce:)
+emitted  Var          Mini.EngineObserver.label
+skipped  Func         Mini.EngineObserver.engineDidStart(_:)  -- protocol extension member (no rule)
+emitted  Struct       Mini.Theme
+emitted  Var          Mini.Theme.shared
+emitted  Var          Mini.Theme.tint
+emitted  Constructor  Mini.Theme.init()
+emitted  Struct       Mini.Loader
+emitted  Constructor  Mini.Loader.init()
+emitted  Func         Mini.log(_:)
+emitted  Func         Mini.pick(_:flag:) [2 variants]
+skipped  Func         Mini.pick(_:flag:)  -- generic method

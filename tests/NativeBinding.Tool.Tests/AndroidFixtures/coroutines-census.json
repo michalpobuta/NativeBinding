@@ -1,0 +1,662 @@
+{
+  "summary": {
+    "classesRead": 10,
+    "classesWithKotlinMetadata": 0,
+    "classesPublic": 1,
+    "membersPublic": 13,
+    "byDisposition": {
+      "as-is": 1,
+      "needs-facade": 12
+    },
+    "byKotlinKind": {
+      "java": 1
+    },
+    "byTag": {
+      "continuation-param": 7,
+      "field": 1,
+      "flow": 5,
+      "static": 13,
+      "suspend": 7,
+      "suspend-shaped": 7
+    }
+  },
+  "dispositionRules": [
+    "excluded: not visible from Java or C# (non-public, synthetic, bridge, Kotlin internal/private, $default stubs, multi-file parts, synthetic classes)",
+    "no-mapping: compose (a @Composable function takes a Composer and is only callable from the Compose compiler\u0027s code)",
+    "no-mapping: reified (a public inline function with a reified type parameter is a synthetic method: Java and C# cannot call it)",
+    "needs-facade: suspend (bound as-is it takes a Continuation and returns Object/COROUTINE_SUSPENDED)",
+    "needs-facade: flow (a Flow is collected through a suspend function)",
+    "as-is-partial: mangled-name (a function taking a value class has a \u0027-hash\u0027 JVM name; the generator binds it under the plain name with the underlying type)",
+    "as-is-partial: default-args (only the full parameter list exists for Java unless @JvmOverloads produced overloads)",
+    "as-is-partial: value-class-in-signature (the value class is passed as its underlying type, e.g. long for Duration)",
+    "as-is: everything else (Java members, top-level and extension functions as statics of the facade, companion and object members through their instance field)"
+  ],
+  "classes": [
+    {
+      "name": "dev.nbexp.coroutines.Async",
+      "jvm": "dev/nbexp/coroutines/Async",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [],
+      "tags": [],
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.\u003Cinit\u003E()",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E()V",
+          "tags": [
+            "constructor"
+          ],
+          "disposition": "excluded",
+          "reason": "not public or protected"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.delayedSum(int,int,long,kotlin.coroutines.Continuation)",
+          "kind": "method",
+          "jvm": "delayedSum(IIJLkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          "tags": [
+            "continuation-param",
+            "static",
+            "suspend",
+            "suspend-shaped"
+          ],
+          "disposition": "needs-facade",
+          "reason": "suspend function"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.echoNow(java.lang.String,kotlin.coroutines.Continuation)",
+          "kind": "method",
+          "jvm": "echoNow(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          "tags": [
+            "continuation-param",
+            "static",
+            "suspend",
+            "suspend-shaped"
+          ],
+          "disposition": "needs-facade",
+          "reason": "suspend function"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.emitFromThread(kotlinx.coroutines.flow.MutableSharedFlow,int,long)",
+          "kind": "method",
+          "jvm": "emitFromThread(Lkotlinx/coroutines/flow/MutableSharedFlow;IJ)V",
+          "tags": [
+            "flow",
+            "static"
+          ],
+          "disposition": "needs-facade",
+          "reason": "Flow in the signature"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.failAfter(java.lang.String,long,kotlin.coroutines.Continuation)",
+          "kind": "method",
+          "jvm": "failAfter(Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          "tags": [
+            "continuation-param",
+            "static",
+            "suspend",
+            "suspend-shaped"
+          ],
+          "disposition": "needs-facade",
+          "reason": "suspend function"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.failNow(java.lang.String,kotlin.coroutines.Continuation)",
+          "kind": "method",
+          "jvm": "failNow(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          "tags": [
+            "continuation-param",
+            "static",
+            "suspend",
+            "suspend-shaped"
+          ],
+          "disposition": "needs-facade",
+          "reason": "suspend function"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.lastOutcome",
+          "kind": "field",
+          "jvm": "lastOutcome:Ljava/lang/String;",
+          "tags": [
+            "field",
+            "static"
+          ],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.numbers(int)",
+          "kind": "method",
+          "jvm": "numbers(I)Lkotlinx/coroutines/flow/Flow;",
+          "tags": [
+            "flow",
+            "static"
+          ],
+          "disposition": "needs-facade",
+          "reason": "Flow in the signature"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.setLater(kotlinx.coroutines.flow.MutableStateFlow,java.lang.String,long)",
+          "kind": "method",
+          "jvm": "setLater(Lkotlinx/coroutines/flow/MutableStateFlow;Ljava/lang/String;J)V",
+          "tags": [
+            "flow",
+            "static"
+          ],
+          "disposition": "needs-facade",
+          "reason": "Flow in the signature"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.sharedTicks()",
+          "kind": "method",
+          "jvm": "sharedTicks()Lkotlinx/coroutines/flow/MutableSharedFlow;",
+          "tags": [
+            "flow",
+            "static"
+          ],
+          "disposition": "needs-facade",
+          "reason": "Flow in the signature"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.sleepThenTell(long,kotlin.coroutines.Continuation)",
+          "kind": "method",
+          "jvm": "sleepThenTell(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          "tags": [
+            "continuation-param",
+            "static",
+            "suspend",
+            "suspend-shaped"
+          ],
+          "disposition": "needs-facade",
+          "reason": "suspend function"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.state(java.lang.String)",
+          "kind": "method",
+          "jvm": "state(Ljava/lang/String;)Lkotlinx/coroutines/flow/MutableStateFlow;",
+          "tags": [
+            "flow",
+            "static"
+          ],
+          "disposition": "needs-facade",
+          "reason": "Flow in the signature"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.threadOfResume(long,kotlin.coroutines.Continuation)",
+          "kind": "method",
+          "jvm": "threadOfResume(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          "tags": [
+            "continuation-param",
+            "static",
+            "suspend",
+            "suspend-shaped"
+          ],
+          "disposition": "needs-facade",
+          "reason": "suspend function"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.withinTimeout(long,long,kotlin.coroutines.Continuation)",
+          "kind": "method",
+          "jvm": "withinTimeout(JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          "tags": [
+            "continuation-param",
+            "static",
+            "suspend",
+            "suspend-shaped"
+          ],
+          "disposition": "needs-facade",
+          "reason": "suspend function"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.1",
+      "jvm": "dev/nbexp/coroutines/Async$1",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "dev/nbexp/coroutines/Async$Then",
+      "interfaces": [],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.1.\u003Cinit\u003E(kotlin.coroutines.Continuation,int,int)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Lkotlin/coroutines/Continuation;II)V",
+          "tags": [
+            "constructor"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.1.after()",
+          "kind": "method",
+          "jvm": "after()Ljava/lang/Object;",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.1.val$a",
+          "kind": "field",
+          "jvm": "val$a:I",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.1.val$b",
+          "kind": "field",
+          "jvm": "val$b:I",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.2",
+      "jvm": "dev/nbexp/coroutines/Async$2",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "dev/nbexp/coroutines/Async$Then",
+      "interfaces": [],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.2.\u003Cinit\u003E(kotlin.coroutines.Continuation,java.lang.String)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Lkotlin/coroutines/Continuation;Ljava/lang/String;)V",
+          "tags": [
+            "constructor"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.2.after()",
+          "kind": "method",
+          "jvm": "after()Ljava/lang/Object;",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.2.val$message",
+          "kind": "field",
+          "jvm": "val$message:Ljava/lang/String;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.3",
+      "jvm": "dev/nbexp/coroutines/Async$3",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "dev/nbexp/coroutines/Async$Then",
+      "interfaces": [],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.3.\u003Cinit\u003E(kotlin.coroutines.Continuation)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Lkotlin/coroutines/Continuation;)V",
+          "tags": [
+            "constructor",
+            "continuation-param"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.3.after()",
+          "kind": "method",
+          "jvm": "after()Ljava/lang/Object;",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.3.onFailure(java.lang.Throwable)",
+          "kind": "method",
+          "jvm": "onFailure(Ljava/lang/Throwable;)V",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.4",
+      "jvm": "dev/nbexp/coroutines/Async$4",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [
+        "kotlin/jvm/functions/Function2"
+      ],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.4.\u003Cinit\u003E(long)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(J)V",
+          "tags": [
+            "constructor"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.4.invoke(java.lang.Object,java.lang.Object)",
+          "kind": "method",
+          "jvm": "invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.4.invoke(kotlinx.coroutines.CoroutineScope,kotlin.coroutines.Continuation)",
+          "kind": "method",
+          "jvm": "invoke(Lkotlinx/coroutines/CoroutineScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          "tags": [
+            "continuation-param",
+            "suspend",
+            "suspend-shaped"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.4.val$workMs",
+          "kind": "field",
+          "jvm": "val$workMs:J",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.4.1",
+      "jvm": "dev/nbexp/coroutines/Async$4$1",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "dev/nbexp/coroutines/Async$Then",
+      "interfaces": [],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.4.1.\u003Cinit\u003E(dev.nbexp.coroutines.Async.4,kotlin.coroutines.Continuation)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Ldev/nbexp/coroutines/Async$4;Lkotlin/coroutines/Continuation;)V",
+          "tags": [
+            "constructor",
+            "continuation-param"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.4.1.after()",
+          "kind": "method",
+          "jvm": "after()Ljava/lang/Object;",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.4.1.this$0",
+          "kind": "field",
+          "jvm": "this$0:Ldev/nbexp/coroutines/Async$4;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.5",
+      "jvm": "dev/nbexp/coroutines/Async$5",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "dev/nbexp/coroutines/Async$Then",
+      "interfaces": [],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.5.\u003Cinit\u003E(kotlin.coroutines.Continuation)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Lkotlin/coroutines/Continuation;)V",
+          "tags": [
+            "constructor",
+            "continuation-param"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.5.after()",
+          "kind": "method",
+          "jvm": "after()Ljava/lang/Object;",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.6",
+      "jvm": "dev/nbexp/coroutines/Async$6",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [
+        "java/lang/Runnable"
+      ],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.6.\u003Cinit\u003E(kotlinx.coroutines.flow.MutableSharedFlow,int,long)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Lkotlinx/coroutines/flow/MutableSharedFlow;IJ)V",
+          "tags": [
+            "constructor",
+            "flow"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.6.run()",
+          "kind": "method",
+          "jvm": "run()V",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.6.val$flow",
+          "kind": "field",
+          "jvm": "val$flow:Lkotlinx/coroutines/flow/MutableSharedFlow;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.6.val$gapMs",
+          "kind": "field",
+          "jvm": "val$gapMs:J",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.6.val$n",
+          "kind": "field",
+          "jvm": "val$n:I",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.7",
+      "jvm": "dev/nbexp/coroutines/Async$7",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [
+        "java/lang/Runnable"
+      ],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.7.\u003Cinit\u003E(long,kotlinx.coroutines.flow.MutableStateFlow,java.lang.String)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(JLkotlinx/coroutines/flow/MutableStateFlow;Ljava/lang/String;)V",
+          "tags": [
+            "constructor",
+            "flow"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.7.run()",
+          "kind": "method",
+          "jvm": "run()V",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.7.val$delayMs",
+          "kind": "field",
+          "jvm": "val$delayMs:J",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.7.val$state",
+          "kind": "field",
+          "jvm": "val$state:Lkotlinx/coroutines/flow/MutableStateFlow;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.7.val$value",
+          "kind": "field",
+          "jvm": "val$value:Ljava/lang/String;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.coroutines.Async.Then",
+      "jvm": "dev/nbexp/coroutines/Async$Then",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [
+        "kotlin/coroutines/Continuation"
+      ],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.coroutines.Async.Then.\u003Cinit\u003E(kotlin.coroutines.Continuation)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Lkotlin/coroutines/Continuation;)V",
+          "tags": [
+            "constructor",
+            "continuation-param"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.Then.after()",
+          "kind": "method",
+          "jvm": "after()Ljava/lang/Object;",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.Then.getContext()",
+          "kind": "method",
+          "jvm": "getContext()Lkotlin/coroutines/CoroutineContext;",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.Then.onFailure(java.lang.Throwable)",
+          "kind": "method",
+          "jvm": "onFailure(Ljava/lang/Throwable;)V",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.Then.outer",
+          "kind": "field",
+          "jvm": "outer:Lkotlin/coroutines/Continuation;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.coroutines.Async.Then.resumeWith(java.lang.Object)",
+          "kind": "method",
+          "jvm": "resumeWith(Ljava/lang/Object;)V",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    }
+  ],
+  "loadErrors": []
+}

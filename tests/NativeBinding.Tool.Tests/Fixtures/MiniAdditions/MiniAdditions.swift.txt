@@ -1,0 +1,37 @@
+import Foundation
+import UIKit
+import Mini
+
+public protocol Describes { func describe() -> String }
+
+extension Config: Describes {
+    public func describe() -> String { name }
+}
+
+extension Theme: Describes {}
+extension Theme { public func describe() -> String { "theme" } }
+
+public extension Engine {
+    static func named(_ n: String) -> Engine { let e = Engine(); e.config.name = n; return e }
+    struct Snapshot { public let n: Int }
+    func ident<T>(_ x: T) -> T { x }
+    convenience init(label: String) { self.init(); config.name = label }
+    func twice() -> Int { 2 }
+    var doubled: Int { config.id * 2 }
+    func runTwice(times: Int) throws -> Int { try run(times: times) * 2 }
+    func run(count: Int) -> Int { count }
+    func fetchLater(id: Int, completion: @escaping (String) -> Void) { completion("y\(id)") }
+}
+
+public extension Config {
+    mutating func rename(_ n: String) { name = n }
+    var loud: String { name.uppercased() }
+}
+
+public extension String { func shout() -> String { uppercased() } }
+public extension UIView { func tagged() -> Int { tag } }
+public extension EngineObserver { func hello() -> Int { 1 } }
+public extension Shade { var isDark: Bool { self == .dark }; static func parse(_ s: String) -> Shade { s == "dark" ? .dark : .light } }
+public extension Failure { static var all: Int { 1 } }
+
+public func engineLabel(_ e: Engine, prefix: String) -> String { prefix + String(e.config.id) }

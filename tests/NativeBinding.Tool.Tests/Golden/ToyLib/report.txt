@@ -1,0 +1,46 @@
+emitted  Struct       ToyLib.ImageRequest
+emitted  Var          ToyLib.ImageRequest.url
+emitted  Var          ToyLib.ImageRequest.priority
+emitted  Constructor  ToyLib.ImageRequest.init(url:priority:) [2 variants]
+emitted  Enum         ToyLib.ImageRequest.Priority
+emitted  EnumElement  ToyLib.ImageRequest.Priority.low
+emitted  EnumElement  ToyLib.ImageRequest.Priority.normal
+emitted  EnumElement  ToyLib.ImageRequest.Priority.high
+excluded Constructor  ToyLib.ImageRequest.Priority.init(rawValue:)  -- implicit
+excluded Var          ToyLib.ImageRequest.Priority.rawValue  -- implicit
+skipped  Enum         ToyLib.PipelineError  -- error type: surfaced to C# as NSError
+skipped  EnumElement  ToyLib.PipelineError.notFound  -- member of an error type (no rule)
+skipped  EnumElement  ToyLib.PipelineError.cancelled  -- member of an error type (no rule)
+emitted  Enum         ToyLib.LoadResult
+emitted  EnumElement  ToyLib.LoadResult.success
+emitted  EnumElement  ToyLib.LoadResult.failure  -- no factory: parameter type PipelineError cannot be converted into the library type
+emitted  Protocol     ToyLib.PipelineDelegate
+emitted  Func         ToyLib.PipelineDelegate.pipeline(_:didFinish:bytes:)
+emitted  Class        ToyLib.ImagePipeline
+emitted  Var          ToyLib.ImagePipeline.shared
+emitted  Var          ToyLib.ImagePipeline.delegate
+emitted  Var          ToyLib.ImagePipeline.maxConcurrent
+emitted  Var          ToyLib.ImagePipeline.completed
+emitted  Constructor  ToyLib.ImagePipeline.init()
+emitted  Func         ToyLib.ImagePipeline.image(for:)
+emitted  Func         ToyLib.ImagePipeline.load(_:completion:)
+emitted  Func         ToyLib.ImagePipeline.describe(_:)
+emitted  Func         ToyLib.ImagePipeline.isCached(key:)
+emitted  Subscript    ToyLib.ImagePipeline.subscript(_:)
+emitted  Class        ToyLib.HitCounter
+emitted  Constructor  ToyLib.HitCounter.init()
+emitted  Func         ToyLib.HitCounter.hit()
+excluded Var          ToyLib.HitCounter.unownedExecutor  -- implicit
+emitted  Class        ToyLib.BadgeView
+emitted  Var          ToyLib.BadgeView.count
+emitted  Constructor  ToyLib.BadgeView.init(count:)
+excluded Constructor  ToyLib.BadgeView.init(coder:)  -- boilerplate
+emitted  Func         ToyLib.BadgeView.bump(by:) [2 variants]
+excluded Constructor  ToyLib.BadgeView.init(frame:)  -- implicit
+skipped  Struct       ToyLib.Box  -- generic type
+skipped  Var          ToyLib.Box.value  -- parent type skipped: generic type
+skipped  Constructor  ToyLib.Box.init(_:)  -- parent type skipped: generic type
+skipped  Protocol     ToyLib.Processor  -- protocol with associated type
+skipped  Func         ToyLib.Processor.process(_:)  -- parent type skipped: protocol with associated type
+emitted  Func         ToyLib.libraryVersion()
+emitted  Func         ToyLib.resourceText()

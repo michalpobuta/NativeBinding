@@ -1,0 +1,6 @@
+[
+  {"id": "GoogleMaps", "kind": "binary-objc", "url": "https://github.com/googlemaps/ios-maps-sdk", "version": "11.4.0", "package": "ios-maps-sdk", "products": ["GoogleMaps"]},
+  {"id": "AppsFlyer", "kind": "binary-objc", "url": "https://github.com/AppsFlyerSDK/AppsFlyerFramework", "version": "7.0.4", "package": "AppsFlyerFramework", "products": ["AppsFlyerLib"]},
+  {"id": "OneSignal", "kind": "binary-mixed", "url": "https://github.com/OneSignal/OneSignal-XCFramework", "version": "5.8.1", "package": "OneSignal-XCFramework", "products": ["OneSignalFramework"]},
+  {"id": "Firebase", "kind": "source-objc-mixed", "url": "https://github.com/firebase/firebase-ios-sdk", "version": "13.2.0", "package": "firebase-ios-sdk", "products": ["FirebaseCore", "FirebaseMessaging", "FirebaseAnalytics", "FirebaseAuth"]}
+]

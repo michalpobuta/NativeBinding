@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>nbtool</AssemblyName>
+    <RootNamespace>NativeBinding.Tool</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- packaged in NativeBinding.Build and run by the SDK that builds the app, which may be newer -->
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NativeBinding.Tool.Tests" />
+  </ItemGroup>
+  <!-- Android: the class-file and Kotlin-metadata reader of the .NET for Android SDK pack (the library behind class-parse).
+       Compiled against the pack of the build host; NOT copied next to nbtool: at run time nbtool loads it (and its
+       protobuf-net) from the developer's installed pack (AndroidPackLoader), so nothing of the pack is redistributed and
+       the reader always matches the installed binder. AndroidSdkPackVersion pins the compile-time pack; by default the
+       newest installed one of the host's pack (Microsoft.Android.Sdk.Windows / .Darwin / .Linux). -->
+  <PropertyGroup>
+    <_NBAndroidPackName Condition="$([MSBuild]::IsOSPlatform('Windows'))">Microsoft.Android.Sdk.Windows</_NBAndroidPackName>
+    <_NBAndroidPackName Condition="$([MSBuild]::IsOSPlatform('OSX'))">Microsoft.Android.Sdk.Darwin</_NBAndroidPackName>
+    <_NBAndroidPackName Condition="'$(_NBAndroidPackName)' == ''">Microsoft.Android.Sdk.Linux</_NBAndroidPackName>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(AndroidSdkPackVersion)' == ''">
+    <_NBBytecodeCandidate Include="$(NetCoreTargetingPackRoot)/$(_NBAndroidPackName)/*/tools/Xamarin.Android.Tools.Bytecode.dll" />
+  </ItemGroup>
+  <PropertyGroup>
+    <AndroidSdkPackTools Condition="'$(AndroidSdkPackTools)' == '' and '$(AndroidSdkPackVersion)' != ''">$(NetCoreTargetingPackRoot)/$(_NBAndroidPackName)/$(AndroidSdkPackVersion)/tools</AndroidSdkPackTools>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(AndroidSdkPackTools)' != ''">
+    <Reference Include="Xamarin.Android.Tools.Bytecode">
+      <HintPath>$(AndroidSdkPackTools)/Xamarin.Android.Tools.Bytecode.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- no pinned version: the newest installed pack of the host (one Reference to the last candidate) -->
+  <Target Name="NBReferenceInstalledAndroidPack" BeforeTargets="ResolveAssemblyReferences" Condition="'$(AndroidSdkPackTools)' == ''">
+    <Error Condition="'@(_NBBytecodeCandidate)' == ''" Text="No $(_NBAndroidPackName) pack under $(NetCoreTargetingPackRoot): the Android workload is needed to build nbtool (or set AndroidSdkPackTools)." />
+    <PropertyGroup>
+      <_NBBytecodeLast>%(_NBBytecodeCandidate.FullPath)</_NBBytecodeLast>
+    </PropertyGroup>
+    <ItemGroup>
+      <Reference Include="Xamarin.Android.Tools.Bytecode">
+        <HintPath>$(_NBBytecodeLast)</HintPath>
+        <Private>false</Private>
+      </Reference>
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="Android/microsoft-packages.json" LogicalName="microsoft-packages.json" />
+  </ItemGroup>
+</Project>

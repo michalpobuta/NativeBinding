@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationId>dev.nbexp.objcapp.generated</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Check.cs" />
+    <ProjectReference Include="$(NBLibs)ObjcKit/out/binding/ObjcKit.Binding.csproj" />
+    <ProjectReference Include="$(NBLibs)BinKit/out/binding/BinKit.Binding.csproj" />
+  </ItemGroup>
+</Project>

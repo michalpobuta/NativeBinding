@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>true</ImplicitUsings>
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+    <ApplicationId>dev.nbexp.declaredapp</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UIKit scene lifecycle (iOS 27 SDK, MT7199): scene delegate and scene manifest shared with tests/apps -->
+    <Compile Include="../../apps/Scene.cs" />
+    <PartialAppManifest Include="../../apps/Scene.plist" />
+    <PackageReference Include="NativeBinding.Build" Version="0.1.0" PrivateAssets="all" />
+    <NativeBindingSwiftPackage Include="https://github.com/guoyingtao/Mantis" Version="3.1.1" Products="Mantis" />
+    <NativeBindingSwiftPackage Include="https://github.com/kishikawakatsumi/KeychainAccess" Version="4.2.2" Products="KeychainAccess" />
+  </ItemGroup>
+</Project>

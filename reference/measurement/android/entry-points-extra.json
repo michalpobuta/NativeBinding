@@ -1,0 +1,59 @@
+{
+  "_comment": [
+    "Entry points of the Android corpus extension (reference/measurement/tools/corpus-extra.json), same format and rules as",
+    "entry-points.json: the declarations an app needs first, from the vendors' getting-started documentation. Written",
+    "2026-11-27 before the first build of these libraries; patterns may be added, never removed or loosened. A pattern that",
+    "names an API the pinned version does not have keeps failing; a corrected one is added beside it.",
+    "Checked by scripts/check_android_entry_points.py --spec reference/measurement/android/entry-points-extra.json."
+  ],
+  "GoogleSignIn": [
+    {"pattern": "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GetGoogleIdOption\\.Builder\\.<init>\\(\\)$", "what": "option builder"},
+    {"pattern": "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GetGoogleIdOption\\.Builder\\.setServerClientId\\(java\\.lang\\.String\\)$", "what": "server client id"},
+    {"pattern": "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GetGoogleIdOption\\.Builder\\.build\\(\\)$", "what": "build option"},
+    {"pattern": "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GoogleIdTokenCredential\\.(Companion\\.)?createFrom\\(android\\.os\\.Bundle\\)$", "what": "credential from result data"},
+    {"pattern": "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GoogleIdTokenCredential\\.getIdToken\\(\\)$", "what": "id token"},
+    {"pattern": "^androidx\\.credentials\\.CredentialManager\\.(Companion\\.)?create\\(android\\.content\\.Context\\)$", "what": "credential manager"},
+    {"pattern": "^androidx\\.credentials\\.GetCredentialRequest\\.Builder\\.addCredentialOption\\(androidx\\.credentials\\.CredentialOption\\)$", "what": "request builder"},
+    {"pattern": "^androidx\\.credentials\\.CredentialManager\\.getCredential(Async)?\\(android\\.content\\.Context,androidx\\.credentials\\.GetCredentialRequest", "what": "get credential (suspend or callback form)"}
+  ],
+  "MLKit": [
+    {"pattern": "^com\\.google\\.mlkit\\.vision\\.barcode\\.BarcodeScanning\\.getClient\\(", "what": "barcode scanner"},
+    {"pattern": "^com\\.google\\.mlkit\\.vision\\.barcode\\.BarcodeScannerOptions\\.Builder\\.setBarcodeFormats\\(int,int\\[\\]\\)$", "what": "barcode formats"},
+    {"pattern": "^com\\.google\\.mlkit\\.vision\\.barcode\\.BarcodeScanner\\.process\\(com\\.google\\.mlkit\\.vision\\.common\\.InputImage\\)$", "what": "scan"},
+    {"pattern": "^com\\.google\\.mlkit\\.vision\\.barcode\\.common\\.Barcode\\.getRawValue\\(\\)$", "what": "barcode value"},
+    {"pattern": "^com\\.google\\.mlkit\\.vision\\.text\\.TextRecognition\\.getClient\\(com\\.google\\.mlkit\\.vision\\.text\\.TextRecognizerOptionsInterface\\)$", "what": "text recognizer"},
+    {"pattern": "^com\\.google\\.mlkit\\.vision\\.text\\.latin\\.TextRecognizerOptions\\.DEFAULT_OPTIONS$", "what": "latin options"},
+    {"pattern": "^com\\.google\\.mlkit\\.vision\\.face\\.FaceDetection\\.getClient\\(com\\.google\\.mlkit\\.vision\\.face\\.FaceDetectorOptions\\)$", "what": "face detector"},
+    {"pattern": "^com\\.google\\.mlkit\\.vision\\.face\\.FaceDetectorOptions\\.Builder\\.setPerformanceMode\\(int\\)$", "what": "face options"}
+  ],
+  "Facebook": [
+    {"pattern": "^com\\.facebook\\.FacebookSdk\\.setApplicationId\\(java\\.lang\\.String\\)$", "what": "application id"},
+    {"pattern": "^com\\.facebook\\.FacebookSdk\\.setClientToken\\(java\\.lang\\.String\\)$", "what": "client token"},
+    {"pattern": "^com\\.facebook\\.FacebookSdk\\.sdkInitialize\\(android\\.content\\.Context\\)$", "what": "initialize"},
+    {"pattern": "^com\\.facebook\\.FacebookSdk\\.getSdkVersion\\(\\)$", "what": "SDK version"},
+    {"pattern": "^com\\.facebook\\.appevents\\.AppEventsLogger\\.(Companion\\.)?newLogger\\(android\\.content\\.Context\\)$", "what": "app events logger"},
+    {"pattern": "^com\\.facebook\\.appevents\\.AppEventsLogger\\.logEvent\\(java\\.lang\\.String\\)$", "what": "log event"},
+    {"pattern": "^com\\.facebook\\.login\\.LoginManager\\.(Companion\\.)?getInstance\\(\\)$", "what": "login manager"},
+    {"pattern": "^com\\.facebook\\.CallbackManager\\.Factory\\.create\\(\\)$", "what": "callback manager"}
+  ],
+  "Mapbox": [
+    {"pattern": "^com\\.mapbox\\.common\\.MapboxOptions\\.setAccessToken\\(java\\.lang\\.String\\)$", "what": "access token"},
+    {"pattern": "^com\\.mapbox\\.maps\\.MapView\\.<init>\\(android\\.content\\.Context\\)$", "what": "map view"},
+    {"pattern": "^com\\.mapbox\\.maps\\.MapView\\.getMapboxMap\\(\\)$", "what": "map of the view"},
+    {"pattern": "^com\\.mapbox\\.maps\\.CameraOptions\\.Builder\\.center\\(com\\.mapbox\\.geojson\\.Point\\)$", "what": "camera center"},
+    {"pattern": "^com\\.mapbox\\.maps\\.CameraOptions\\.Builder\\.zoom\\(java\\.lang\\.Double\\)$", "what": "camera zoom"},
+    {"pattern": "^com\\.mapbox\\.geojson\\.Point\\.fromLngLat\\(double,double\\)$", "what": "point"},
+    {"pattern": "^com\\.mapbox\\.maps\\.MapboxMap\\.setCamera\\(com\\.mapbox\\.maps\\.CameraOptions\\)$", "what": "set camera"},
+    {"pattern": "^com\\.mapbox\\.maps\\.MapboxMap\\.loadStyle\\(java\\.lang\\.String", "what": "load style"}
+  ],
+  "Intercom": [
+    {"pattern": "^io\\.intercom\\.android\\.sdk\\.Intercom\\.(Companion\\.)?initialize\\(android\\.app\\.Application,java\\.lang\\.String,java\\.lang\\.String\\)$", "what": "initialize"},
+    {"pattern": "^io\\.intercom\\.android\\.sdk\\.Intercom\\.(Companion\\.)?client\\(\\)$", "what": "client"},
+    {"pattern": "^io\\.intercom\\.android\\.sdk\\.Intercom\\.loginUnidentifiedUser\\(", "what": "anonymous user"},
+    {"pattern": "^io\\.intercom\\.android\\.sdk\\.Intercom\\.loginIdentifiedUser\\(io\\.intercom\\.android\\.sdk\\.identity\\.Registration", "what": "identified user"},
+    {"pattern": "^io\\.intercom\\.android\\.sdk\\.identity\\.Registration\\.(Companion\\.)?create\\(\\)$", "what": "registration"},
+    {"pattern": "^io\\.intercom\\.android\\.sdk\\.identity\\.Registration\\.withUserId\\(java\\.lang\\.String\\)$", "what": "user id"},
+    {"pattern": "^io\\.intercom\\.android\\.sdk\\.Intercom\\.present\\(\\)$", "what": "present messenger"},
+    {"pattern": "^io\\.intercom\\.android\\.sdk\\.Intercom\\.logEvent\\(java\\.lang\\.String\\)$", "what": "log event"}
+  ]
+}

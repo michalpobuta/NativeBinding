@@ -1,0 +1,17 @@
+[
+  {"id": "KeychainAccess", "kind": "simple", "url": "https://github.com/kishikawakatsumi/KeychainAccess", "version": "4.2.2", "package": "KeychainAccess", "products": ["KeychainAccess"]},
+  {"id": "Mixpanel", "kind": "simple", "url": "https://github.com/mixpanel/mixpanel-swift", "version": "7.1.1", "package": "mixpanel-swift", "products": ["Mixpanel"]},
+  {"id": "Amplitude", "kind": "simple", "url": "https://github.com/amplitude/Amplitude-Swift", "version": "1.20.1", "package": "Amplitude-Swift", "products": ["AmplitudeSwift"]},
+  {"id": "Auth0", "kind": "simple", "url": "https://github.com/auth0/Auth0.swift", "version": "3.3.1", "package": "Auth0.swift", "products": ["Auth0"]},
+  {"id": "Alamofire", "kind": "simple", "url": "https://github.com/Alamofire/Alamofire", "version": "5.12.2", "package": "Alamofire", "products": ["Alamofire"]},
+  {"id": "Nuke", "kind": "simple", "url": "https://github.com/kean/Nuke", "version": "13.2.3", "package": "Nuke", "products": ["Nuke", "NukeUI", "NukeExtensions"]},
+  {"id": "Kingfisher", "kind": "simple", "url": "https://github.com/onevcat/Kingfisher", "version": "8.16.0", "package": "Kingfisher", "products": ["Kingfisher"]},
+  {"id": "Mantis", "kind": "screen", "url": "https://github.com/guoyingtao/Mantis", "version": "3.1.1", "package": "Mantis", "products": ["Mantis"]},
+  {"id": "FloatingPanel", "kind": "screen", "url": "https://github.com/scenee/FloatingPanel", "version": "3.2.4", "package": "FloatingPanel", "products": ["FloatingPanel"]},
+  {"id": "WhatsNewKit", "kind": "screen", "url": "https://github.com/SvenTiigi/WhatsNewKit", "version": "2.2.1", "package": "WhatsNewKit", "products": ["WhatsNewKit"]},
+  {"id": "Lottie", "kind": "screen", "url": "https://github.com/airbnb/lottie-ios", "version": "4.6.1", "package": "lottie-ios", "products": ["Lottie"]},
+  {"id": "RevenueCat", "kind": "screen", "url": "https://github.com/RevenueCat/purchases-ios", "version": "5.104.0", "package": "purchases-ios", "products": ["RevenueCat", "RevenueCatUI"]},
+  {"id": "Stripe", "kind": "screen", "url": "https://github.com/stripe/stripe-ios-spm", "version": "26.16.1", "package": "stripe-ios-spm", "products": ["StripePaymentSheet"]},
+  {"id": "Adyen", "kind": "screen", "url": "https://github.com/Adyen/adyen-ios", "version": "5.27.0", "package": "adyen-ios", "products": ["Adyen", "AdyenDropIn", "AdyenSession"]},
+  {"id": "StreamChat", "kind": "screen", "url": "https://github.com/GetStream/stream-chat-swift", "version": "5.18.0", "package": "stream-chat-swift", "products": ["StreamChat", "StreamChatUI"]}
+]

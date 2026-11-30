@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Packs the MSBuild integration: build/NativeBinding.Build.props + .targets and nbtool under tools/net11.0/.
+       dotnet pack src/NativeBinding.Build  ->  .work/feed/NativeBinding.Build.<version>.nupkg (a local folder feed; never pushed). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>NativeBinding.Build</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>NativeBinding</Authors>
+    <Company>NativeBinding</Company>
+    <Product>NativeBinding</Product>
+    <Description>Declare a Swift package (NativeBindingSwiftPackage, iOS) or a Maven library (NativeBindingMavenDependency, Android) in a project file and get a generated .NET binding during the build.</Description>
+    <PackageTags>ios;swift;android;maven;binding;msbuild;msbuild-sdk</PackageTags>
+    <PackageType>MSBuildSdk;Dependency</PackageType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- no repository URL, commit or local paths in the package -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PublishRepositoryUrl>false</PublishRepositoryUrl>
+    <Deterministic>true</Deterministic>
+    <NoWarn>$(NoWarn);NU5100;NU5128</NoWarn>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)../../.work/feed/</PackageOutputPath>
+    <_NBToolPublishDir>$(BaseIntermediateOutputPath)toolpublish/</_NBToolPublishDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="build/**" Pack="true" PackagePath="build/" />
+    <None Include="Sdk/**" Pack="true" PackagePath="Sdk/" />
+    <None Include="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
+  </ItemGroup>
+  <Target Name="NBPublishToolIntoPackage" BeforeTargets="_GetPackageFiles">
+    <RemoveDir Directories="$(_NBToolPublishDir)" />
+    <!-- DebugType=none: no PDB and no PDB path (which would carry a local path) in nbtool.dll -->
+    <MSBuild Projects="../NativeBinding.Tool/NativeBinding.Tool.csproj" Targets="Restore" Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+    <MSBuild Projects="../NativeBinding.Tool/NativeBinding.Tool.csproj" Targets="Publish"
+             Properties="Configuration=Release;DebugType=none;DebugSymbols=false;ContinuousIntegrationBuild=true;UseAppHost=false;PublishDir=$([System.IO.Path]::GetFullPath('$(_NBToolPublishDir)'))" />
+    <ItemGroup>
+      <_NBToolFile Include="$(_NBToolPublishDir)**/*" />
+      <None Include="@(_NBToolFile)" Pack="true" PackagePath="tools/net11.0/%(_NBToolFile.RecursiveDir)" />
+    </ItemGroup>
+  </Target>
+</Project>

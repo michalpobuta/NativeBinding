@@ -1,0 +1,290 @@
+{
+ "_comment": [
+  "Android measurement corpus: the Android counterparts of reference/measurement/tools/corpus.json and corpus-binary.json.",
+  "Approved by the owner on 2026-11-27 (CLAUDE.md, Third-party code): download these roots and their dependency closures from",
+  "Maven Central and Google Maven; read the API, compile and link; never launch an app that contains them; no keys or accounts.",
+  "Versions: the newest stable release in maven-metadata.xml on 2026-11-27 (Auth0 4.3.1 and Adyen 5.22.0: newer versions are betas/alphas).",
+  "microsoftBinding: the Microsoft package mapped to the root artifact in dotnet/android-libraries config.json at commit",
+  "7adc3ce3b4aeac06df6dc13f8d9553a10016cbb0 (2026-11-16); null = Microsoft publishes no binding for it."
+ ],
+ "libraries": [
+  {
+   "id": "OkHttp",
+   "kind": "simple",
+   "ios": "Alamofire (networking)",
+   "roots": [
+    "com.squareup.okhttp3:okhttp:5.5.1"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.squareup.okhttp3:okhttp",
+     "nuget": "Square.OkHttp3",
+     "nugetVersion": "5.5.1",
+     "javaVersion": "5.5.1"
+    }
+   ]
+  },
+  {
+   "id": "Retrofit",
+   "kind": "simple",
+   "ios": "Alamofire (networking)",
+   "roots": [
+    "com.squareup.retrofit2:retrofit:3.0.0"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.squareup.retrofit2:retrofit",
+     "nuget": "Square.Retrofit2",
+     "nugetVersion": "3.0.0.4",
+     "javaVersion": "3.0.0"
+    }
+   ]
+  },
+  {
+   "id": "Coil",
+   "kind": "simple",
+   "ios": "Nuke / Kingfisher",
+   "roots": [
+    "io.coil-kt.coil3:coil:3.6.3",
+    "io.coil-kt.coil3:coil-network-okhttp:3.6.3"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "io.coil-kt.coil3:coil",
+     "nuget": null
+    },
+    {
+     "artifact": "io.coil-kt.coil3:coil-network-okhttp",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "Glide",
+   "kind": "simple",
+   "ios": "Nuke / Kingfisher",
+   "roots": [
+    "com.github.bumptech.glide:glide:5.0.10"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.github.bumptech.glide:glide",
+     "nuget": "Xamarin.Android.Glide",
+     "nugetVersion": "5.0.9",
+     "javaVersion": "5.0.9"
+    }
+   ]
+  },
+  {
+   "id": "Mixpanel",
+   "kind": "simple",
+   "ios": "Mixpanel",
+   "roots": [
+    "com.mixpanel.android:mixpanel-android:8.13.0"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.mixpanel.android:mixpanel-android",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "Amplitude",
+   "kind": "simple",
+   "ios": "Amplitude",
+   "roots": [
+    "com.amplitude:analytics-android:1.37.2"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.amplitude:analytics-android",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "Auth0",
+   "kind": "simple",
+   "ios": "Auth0",
+   "roots": [
+    "com.auth0.android:auth0:4.3.1"
+   ],
+   "repository": "central",
+   "minSdk": 26,
+   "minSdkReason": "com.auth0.android:auth0 4.3.1 declares minSdkVersion 26 in its AndroidManifest.xml; with the corpus default 24 the app build stops (NB2012, before: the manifest merger's AMM0000)",
+   "manifestPlaceholders": {
+    "auth0Domain": "example.invalid",
+    "auth0Scheme": "demo"
+   },
+   "manifestPlaceholdersReason": "the library's manifest uses ${auth0Domain} and ${auth0Scheme} (RedirectActivity's intent filter); made-up values for the corpus app only (example.invalid is a reserved name, RFC 2606: no tenant, no account), written into Microsoft's AndroidManifestPlaceholders by scripts/android_corpus.py; without them the build stops with NB2018",
+   "microsoftBinding": [
+    {
+     "artifact": "com.auth0.android:auth0",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "Lottie",
+   "kind": "screen",
+   "ios": "Lottie",
+   "roots": [
+    "com.airbnb.android:lottie:6.7.1"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.airbnb.android:lottie",
+     "nuget": "Xamarin.AirBnB.Android.Lottie",
+     "nugetVersion": "6.7.1.2",
+     "javaVersion": "6.7.1"
+    }
+   ]
+  },
+  {
+   "id": "Stripe",
+   "kind": "screen",
+   "ios": "Stripe (StripePaymentSheet)",
+   "roots": [
+    "com.stripe:paymentsheet:23.26.0"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.stripe:paymentsheet",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "RevenueCat",
+   "kind": "screen",
+   "ios": "RevenueCat",
+   "roots": [
+    "com.revenuecat.purchases:purchases:11.5.0"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.revenuecat.purchases:purchases",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "StreamChat",
+   "kind": "screen",
+   "ios": "StreamChat + StreamChatUI",
+   "roots": [
+    "io.getstream:stream-chat-android-ui-components:7.13.0"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "io.getstream:stream-chat-android-ui-components",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "Adyen",
+   "kind": "screen",
+   "ios": "Adyen + AdyenDropIn + AdyenSession",
+   "roots": [
+    "com.adyen.checkout:drop-in:5.22.0"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.adyen.checkout:drop-in",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "GoogleMaps",
+   "kind": "vendor",
+   "ios": "GoogleMaps (binary)",
+   "roots": [
+    "com.google.android.gms:play-services-maps:20.1.0"
+   ],
+   "repository": "google",
+   "microsoftBinding": [
+    {
+     "artifact": "com.google.android.gms:play-services-maps",
+     "nuget": "Xamarin.GooglePlayServices.Maps",
+     "nugetVersion": "120.1.0.1",
+     "javaVersion": "20.1.0"
+    }
+   ]
+  },
+  {
+   "id": "AppsFlyer",
+   "kind": "vendor",
+   "ios": "AppsFlyer (binary)",
+   "roots": [
+    "com.appsflyer:af-android-sdk:7.0.4"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.appsflyer:af-android-sdk",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "OneSignal",
+   "kind": "vendor",
+   "ios": "OneSignal (binary)",
+   "roots": [
+    "com.onesignal:OneSignal:5.11.0"
+   ],
+   "repository": "central",
+   "microsoftBinding": [
+    {
+     "artifact": "com.onesignal:OneSignal",
+     "nuget": null
+    }
+   ]
+  },
+  {
+   "id": "Firebase",
+   "kind": "vendor",
+   "ios": "Firebase Messaging/Analytics/Auth",
+   "roots": [
+    "com.google.firebase:firebase-messaging:26.0.2",
+    "com.google.firebase:firebase-analytics:24.0.0",
+    "com.google.firebase:firebase-auth:25.0.0"
+   ],
+   "repository": "google",
+   "microsoftBinding": [
+    {
+     "artifact": "com.google.firebase:firebase-messaging",
+     "nuget": "Xamarin.Firebase.Messaging",
+     "nugetVersion": "126.0.1.1",
+     "javaVersion": "26.0.1"
+    },
+    {
+     "artifact": "com.google.firebase:firebase-analytics",
+     "nuget": "Xamarin.Firebase.Analytics",
+     "nugetVersion": "124.0.0.1",
+     "javaVersion": "24.0.0"
+    },
+    {
+     "artifact": "com.google.firebase:firebase-auth",
+     "nuget": "Xamarin.Firebase.Auth",
+     "nugetVersion": "125.0.0.1",
+     "javaVersion": "25.0.0"
+    }
+   ]
+  }
+ ]
+}

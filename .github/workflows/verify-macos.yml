@@ -1,0 +1,204 @@
+# Written on this repository's one Mac and NOT RUN ON A HOSTED RUNNER YET (state of 2026-11-30): expect the first runs to
+# need corrections. Needs no secrets: no step reads `secrets.*`, every permission is read-only, nothing is published or pushed.
+#
+# What it runs (all from the repository, no invented flags; checked against scripts/verify.sh and the argument parser of
+# scripts/verify.py on 2026-11-28):
+#   job unit-tests    : dotnet test tests/NativeBinding.Tool.Tests
+#                       (404 passed on the Mac on 2026-11-30)
+#   job verify-subset : scripts/verify.sh --only toy,KeychainAccess --no-runtime --no-unit
+#                       = generate ToyLib and KeychainAccess 4.2.2 with nbtool, compile wrapper and binding, check entry points.
+#                       Generation time in the recorded run: ToyLib 8.8 s, KeychainAccess 11.8 s.
+#                       No simulator, no emulator, no declared-package step, no Android. With --only the exit code is non-zero when a
+#                       generated library does not build, wrap or bind, when a path leak is found, when the entry-point baseline
+#                       (verification/entry-points-baseline.json) regresses, or when a published file contains the home-folder root.
+#   job verify-declared (manual only): scripts/verify.sh --only declared --no-runtime --no-unit
+#                       = P4 (packs NativeBinding.Build into .work/feed, builds the sample apps in tests/declared: cache miss/hit,
+#                       design-time, device slice, MAUI), and with it P5 (declarations that share a dependency) and P6 (lock file,
+#                       damaged entry, deterministic assemblies, odd paths), all without running anything on a simulator.
+#                       Slower; not tried on a hosted runner.
+#
+# Not in this workflow, on purpose:
+#   - the full run (scripts/verify.sh, from a clean .work/) and the simulator apps: they boot an iPhone simulator;
+#   - python3 -I scripts/verify_vendor.py: the ten vendor SDK apps of tests/declared/vendor on the simulator (made-up keys only),
+#     writes verification/vendor-summary.md and .json; needs a simulator and the downloads of eight SDKs;
+#   - scripts/verify.sh --sdks (compile and link the eight vendor SDKs, several GB), --android-corpus, --android-runtime (read-only
+#     emulator, made-up keys) and the Android gate that compares the result with verification/android-baseline.json (maintained with
+#     scripts/update_android_baseline.py, which only adds). They need an Android SDK with platform 37, a JDK 21 and, for run time, an emulator.
+#
+# Open items (also in docs/release-draft/release-checklist.md):
+#   1. scripts/toolchain.py takes dotnet from NB_DOTNET_ROOT / DOTNET_ROOT (default ~/.dotnet), Xcode from DEVELOPER_DIR (default
+#      /Applications/Xcode_27.2.app/Contents/Developer), the simulator from NB_SIMULATOR_UDID (only for runtime apps) and stops the
+#      run when the SDK does not satisfy global.json. The env block below sets the first two for the runner.
+#   2. src/NativeBinding.Tool/NativeBinding.Tool.csproj compiles against Xamarin.Android.Tools.Bytecode.dll of the newest installed
+#      Microsoft.Android.Sdk.<host> pack (the Android workload; pin with -p:AndroidSdkPackVersion). The runner needs that pack; the
+#      "toolchain" step checks it. nbtool itself loads the DLL from the installed pack at run time.
+#   3. The Xcode and iOS workload versions must match (verified on the Mac: Xcode 27.2 with workload set 11.0.100.1, that is
+#      ios 27.2.11039 and android 37.2.31, on SDK 11.0.100). The jobs run on the hosted image `xcode-27`, whose readme
+#      (actions/runner-images, read on 2026-11-30) lists /Applications/Xcode_27.2.app (not its default Xcode), the .NET SDK
+#      11.0.100 and the iOS 27.2 simulator runtime; `macos-latest` is macOS 26 with Xcode 26.x only. The workload set is
+#      pinned to the one verified.
+#   4. Pin every third-party action to a commit SHA before the first release.
+
+name: verify-macos
+
+on:
+  pull_request:
+  push:
+    branches: [main, v2]     # v2: the branch this tree was first pushed to, so that the first hosted runs need no pull request
+  workflow_dispatch:
+    inputs:
+      declared:
+        description: "also run the declared-package step (slow, not tried on a hosted runner)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  # open item 3: the Xcode the workload version was verified with
+  XCODE_APP: /Applications/Xcode_27.2.app
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  WORKLOAD_SET: "11.0.100.1"       # open item 3: the workload set the Mac's runs were made with
+
+jobs:
+  unit-tests:
+    runs-on: xcode-27            # open item 3: the hosted image that has Xcode 27.2
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json     # SDK 11.0.100, rollForward latestPatch
+      - name: Android pack for the tool build (open item 2)
+        run: |
+          # this is a hosted runner, not a developer machine; the workload is needed only to build nbtool
+          dotnet workload install android --version "$WORKLOAD_SET"
+      - name: Toolchain
+        run: |
+          dotnet --info
+          root="$(dotnet --list-sdks | head -1 | sed -E 's/.*\[(.*)\/sdk\]/\1/')"
+          echo "dotnet root: $root"
+          ls "$root/packs/Microsoft.Android.Sdk.Darwin" || { echo "no Android SDK pack: see open item 2"; exit 1; }
+      - name: Unit tests
+        run: dotnet test tests/NativeBinding.Tool.Tests -nologo -v:q --logger "trx;LogFileName=unit.trx" --results-directory unit-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-results
+          path: unit-results
+          retention-days: 14
+
+  verify-subset:
+    needs: unit-tests
+    runs-on: xcode-27            # open item 3
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"             # the verification scripts use only the standard library
+      - name: Select Xcode (open item 3)
+        run: |
+          test -d "$XCODE_APP" || { echo "$XCODE_APP not found; installed:"; ls /Applications | grep -i xcode; exit 1; }
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+      - name: Workloads (hosted runner only)
+        run: |
+          dotnet workload install ios android --version "$WORKLOAD_SET"
+          dotnet workload list
+      - name: Toolchain expected by scripts/verify.py (open items 1 and 2)
+        run: |
+          root="$(dirname "$(command -v dotnet)")"
+          echo "NB_DOTNET_ROOT=$root" >> "$GITHUB_ENV"
+          ls "$root/packs/Microsoft.Android.Sdk.Darwin"
+      - uses: actions/cache@v4
+        with:
+          path: .work/nuget-packages        # verify.py sets NUGET_PACKAGES to this folder; --only keeps it between runs
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'global.json') }}
+      - name: Fast subset of scripts/verify.sh
+        # --only toy,KeychainAccess : ToyLib (reference/toy/ToyLib) and KeychainAccess 4.2.2 from reference/measurement/tools/corpus.json
+        # --no-runtime              : no simulator
+        # --no-unit                 : the unit tests ran in the previous job
+        # With --only the declared-package, Android and SDK steps do not run (scripts/verify.py: run_declared, run_android).
+        run: scripts/verify.sh --only toy,KeychainAccess --no-runtime --no-unit
+      - name: Result
+        if: always()
+        run: |
+          ls verification || true
+          python3 - <<'PY'
+          import json
+          try:
+              s = json.load(open("verification/summary.json"))
+          except OSError:
+              raise SystemExit("no summary.json")
+          for l in s.get("libraries", []):
+              print(l["id"], "wrapper", l.get("wrapperCompiles"), "binding", l.get("bindingCompiles"), l.get("members"))
+          print("p0:", s.get("p0"))
+          ep = s.get("entryPoints") or {}
+          print("entry points:", ep.get("passed"), "/", ep.get("total"), "partialRun:", ep.get("partialRun"))
+          # scripts/verify.sh also exits non-zero for a library that does not build; this re-checks the two flags for a readable message
+          bad = [l["id"] for l in s.get("libraries", []) if not (l.get("wrapperCompiles") and l.get("bindingCompiles"))]
+          if bad:
+              raise SystemExit("did not compile: " + ", ".join(bad))
+          if ep.get("passed") != ep.get("total"):
+              raise SystemExit("entry points not all bound for the subset")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-subset
+          path: |
+            verification/summary.json
+            verification/summary.md
+            verification/entry-points-result.json
+            .work/verify
+          retention-days: 14
+
+  verify-declared:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.declared }}
+    needs: verify-subset
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Select Xcode
+        run: |
+          test -d "$XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          xcodebuild -version
+      - name: Workloads (hosted runner only)
+        run: dotnet workload install ios android --version "$WORKLOAD_SET"
+      - name: Toolchain expected by scripts/verify.py (open items 1 and 2)
+        run: |
+          root="$(dirname "$(command -v dotnet)")"
+          echo "NB_DOTNET_ROOT=$root" >> "$GITHUB_ENV"
+          ls "$root/packs/Microsoft.Android.Sdk.Darwin"
+      - name: Declared-package step without simulator runs
+        # --only declared : P4 (pack NativeBinding.Build into .work/feed, build the apps of tests/declared) plus P5 and P6
+        # --no-runtime    : do not boot a simulator
+        run: scripts/verify.sh --only declared --no-runtime --no-unit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-declared
+          path: |
+            verification/summary.json
+            verification/summary.md
+            .work/declared/logs
+          retention-days: 14

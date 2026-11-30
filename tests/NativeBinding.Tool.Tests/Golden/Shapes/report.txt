@@ -1,0 +1,71 @@
+emitted  Struct       Shapes.Config
+emitted  Var          Shapes.Config.name
+emitted  Var          Shapes.Config.retries
+emitted  Constructor  Shapes.Config.init(name:)
+excluded Func         Shapes.Config.__derived_struct_equals(_:_:)  -- implicit
+excluded Func         Shapes.Config.encode(to:)  -- implicit
+excluded Func         Shapes.Config.hash(into:)  -- implicit
+excluded Var          Shapes.Config.hashValue  -- implicit
+excluded Constructor  Shapes.Config.init(from:)  -- implicit
+emitted  Enum         Shapes.Mode
+emitted  EnumElement  Shapes.Mode.a
+emitted  EnumElement  Shapes.Mode.b
+excluded Constructor  Shapes.Mode.init(rawValue:)  -- implicit
+excluded Var          Shapes.Mode.allCases  -- implicit
+excluded Var          Shapes.Mode.rawValue  -- implicit
+emitted  Protocol     Shapes.Plain  -- library values only, no .NET implementation: requirement run(_:): checked conversion (no adapter rule: a failed check could not be reported)
+emitted  Func         Shapes.Plain.run(_:)
+emitted  Protocol     Shapes.WithSelf  -- library values only, no .NET implementation: requirement merged(with:): Self type
+skipped  Func         Shapes.WithSelf.merged(with:)  -- parameter type Self cannot be converted into the library type
+skipped  Protocol     Shapes.WithAssoc  -- protocol with associated type
+skipped  Var          Shapes.WithAssoc.items  -- parent type skipped: protocol with associated type
+emitted  Class        Shapes.Service
+emitted  Constructor  Shapes.Service.init()
+emitted  Func         Shapes.Service.a(opt:arr:dict:set:)
+emitted  Func         Shapes.Service.b(handler:)
+skipped  Func         Shapes.Service.c()  -- tuple
+skipped  Func         Shapes.Service.d(_:)  -- inout parameter
+skipped  Func         Shapes.Service.e(_:)  -- generic method
+emitted  Func         Shapes.Service.f(_:)
+skipped  Func         Shapes.Service.g(_:)  -- protocol composition
+skipped  Func         Shapes.Service.h()  -- SwiftUI view (opaque)
+skipped  Func         Shapes.Service.i()  -- Combine / AsyncSequence type
+skipped  Func         Shapes.Service.j()  -- Combine / AsyncSequence type
+skipped  Func         Shapes.Service.k(_:)  -- metatype
+skipped  Func         Shapes.Service.l(content:)  -- generic parameter
+skipped  Func         Shapes.Service.m(_:)  -- key path
+skipped  Func         Shapes.Service.n(values:)  -- variadic parameter
+emitted  Func         Shapes.Service.o(cb:)
+emitted  Func         Shapes.Service.p()
+excluded Func         Shapes.Service.==(_:_:)  -- operator
+emitted  Subscript    Shapes.Service.subscript(_:)
+emitted  Var          Shapes.Service.onChange
+emitted  Var          Shapes.Service.state
+excluded Var          Shapes.Service.$state  -- implicit
+emitted  Struct       Shapes.Service.Nested
+emitted  Var          Shapes.Service.Nested.v
+skipped  Struct       Shapes.Box  -- generic type
+emitted  Var          Shapes.Box.value  -- bound only for the instantiation Box<Shapes.Config>
+emitted  Constructor  Shapes.Box.init(_:)  -- bound only for the instantiation Box<Shapes.Config>
+skipped  Func         Shapes.Box.map(_:)  -- parent type skipped: generic type
+excluded Var          Shapes.Screen.body  -- boilerplate
+emitted  Struct       Shapes.Screen  -- SwiftUI view: created as a UIHostingController (CreateViewController)
+emitted  Constructor  Shapes.Screen.init(title:)
+emitted  Class        Shapes.BaseController
+emitted  Func         Shapes.BaseController.configure()
+skipped  Var          Shapes.BaseController.componentType  -- metatype
+excluded Constructor  Shapes.BaseController.init(nibName:bundle:)  -- implicit
+excluded Constructor  Shapes.BaseController.init(coder:)  -- implicit
+emitted  Class        Shapes.Legacy
+emitted  Func         Shapes.Legacy.ping()
+emitted  Func         Shapes.Legacy.swiftOnly(_:)
+excluded Constructor  Shapes.Legacy.init()  -- implicit
+emitted  Class        Shapes.Store
+emitted  Constructor  Shapes.Store.init()
+emitted  Func         Shapes.Store.get()
+excluded Var          Shapes.Store.unownedExecutor  -- implicit
+emitted  Class        Shapes.UIThing
+emitted  Constructor  Shapes.UIThing.init()
+emitted  Func         Shapes.UIThing.show()
+excluded Func         Shapes.UIImageView.setRemote(_:)  -- extension on external type UIImageView (no rule)
+excluded Var          Shapes.String.shout  -- extension on external type String (no rule)

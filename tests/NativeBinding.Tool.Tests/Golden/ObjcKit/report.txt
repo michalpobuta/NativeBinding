@@ -1,0 +1,80 @@
+skipped  Class        ObjcKit.OKBox  -- generic type
+skipped  Constructor  ObjcKit.OKBox.init(value:)  -- parent type skipped: generic type
+skipped  Var          ObjcKit.OKBox.value  -- parent type skipped: generic type
+skipped  Constructor  ObjcKit.OKBox.init()  -- parent type skipped: generic type
+emitted  Class        ObjcKit.OKBoxes
+skipped  Func         ObjcKit.OKBoxes.stringBox(_:)  -- instantiation OKBox<Foundation.NSString>: generic class with a superclass (no rule)
+emitted  Func         ObjcKit.OKBoxes.words(_:)
+emitted  Constructor  ObjcKit.OKBoxes.init()
+emitted  Enum         ObjcKit.OKColor
+excluded Constructor  ObjcKit.OKColor.init(rawValue:)  -- implicit
+excluded Var          ObjcKit.OKColor.rawValue  -- implicit
+emitted  EnumElement  ObjcKit.OKColor.red
+emitted  EnumElement  ObjcKit.OKColor.green
+emitted  EnumElement  ObjcKit.OKColor.blue
+emitted  Class        ObjcKit.OKCounterView
+emitted  Var          ObjcKit.OKCounterView.count
+emitted  Var          ObjcKit.OKCounterView.label
+emitted  Func         ObjcKit.OKCounterView.increment()
+emitted  Constructor  ObjcKit.OKCounterView.init(frame:)
+excluded Constructor  ObjcKit.OKCounterView.init(coder:)  -- boilerplate
+emitted  Constructor  ObjcKit.OKCounterView.init()
+emitted  Class        ObjcKit.OKDefaultService
+emitted  Constructor  ObjcKit.OKDefaultService.init()
+emitted  Struct       ObjcKit.OKFlags
+excluded Constructor  ObjcKit.OKFlags.init(rawValue:)  -- boilerplate
+excluded Var          ObjcKit.OKFlags.rawValue  -- implicit
+emitted  Var          ObjcKit.OKFlags.bold
+emitted  Var          ObjcKit.OKFlags.italic
+emitted  Class        ObjcKit.OKGreeter
+emitted  Var          ObjcKit.OKGreeter.delegate
+emitted  Var          ObjcKit.OKGreeter.prefix
+emitted  Var          ObjcKit.OKGreeter.color
+emitted  Var          ObjcKit.OKGreeter.flags
+emitted  Var          ObjcKit.OKGreeter.finishCount
+emitted  Constructor  ObjcKit.OKGreeter.init(prefix:)
+emitted  Func         ObjcKit.OKGreeter.greet(_:)
+emitted  Func         ObjcKit.OKGreeter.lookup(_:)
+emitted  Func         ObjcKit.OKGreeter.loadName(_:)
+emitted  Func         ObjcKit.OKGreeter.transform(_:with:completion:)
+emitted  Func         ObjcKit.OKGreeter.makeUppercaser()
+emitted  Func         ObjcKit.OKGreeter.fetchValue(completion:)
+emitted  Func         ObjcKit.OKGreeter.describeColor(_:flags:)
+emitted  Func         ObjcKit.OKGreeter.length(of:)
+emitted  Func         ObjcKit.OKGreeter.describeParams(_:)
+emitted  Func         ObjcKit.OKGreeter.echoStatuses(_:)
+emitted  Func         ObjcKit.OKGreeter.open(_:options:) [2 variants]
+skipped  Func         ObjcKit.OKGreeter.countWords(_:)  -- closure returning an array of strings (no rule in bgen trampolines)
+emitted  Constructor  ObjcKit.OKGreeter.init()
+emitted  Func         ObjcKit.OKGreeter.shout(_:)
+emitted  Protocol     ObjcKit.OKGreeterDelegate
+emitted  Func         ObjcKit.OKGreeterDelegate.greeter(_:nameFor:)
+emitted  Func         ObjcKit.OKGreeterDelegate.greeterDidFinish(_:)
+emitted  Struct       ObjcKit.OKParam
+emitted  Constructor  ObjcKit.OKParam.init(_:)
+excluded Constructor  ObjcKit.OKParam.init(rawValue:)  -- boilerplate
+excluded Var          ObjcKit.OKParam.rawValue  -- implicit
+emitted  Var          ObjcKit.OKParam.name
+emitted  Var          ObjcKit.OKParam.level
+emitted  Struct       ObjcKit.OKPoint
+emitted  Constructor  ObjcKit.OKPoint.init()
+emitted  Constructor  ObjcKit.OKPoint.init(x:y:)
+emitted  Class        ObjcKit.OKRegistry
+emitted  Func         ObjcKit.OKRegistry.service()
+emitted  Constructor  ObjcKit.OKRegistry.init()
+skipped  Protocol     ObjcKit.OKService  -- requirement serviceName(): static requirement (no rule)
+emitted  Struct       ObjcKit.OKStatus
+excluded Constructor  ObjcKit.OKStatus.init(rawValue:)  -- boilerplate
+excluded Var          ObjcKit.OKStatus.rawValue  -- implicit
+emitted  Var          ObjcKit.OKStatus.granted
+emitted  Var          ObjcKit.OKStatus.denied
+emitted  Class        ObjcKit.OKService.Type
+emitted  Func         ObjcKit.OKService.serviceName()
+emitted  Func         ObjcKit.OKService.twice(_:)
+emitted  Func         ObjcKit.OKAdd(_:_:)
+emitted  Var          ObjcKit.OKErrorDomain
+emitted  Func         ObjcKit.OKPointLength(_:)
+emitted  Func         ObjcKit.OKPointMake(_:_:)
+emitted  Var          ObjcKit.OKVersion
+emitted  Var          ObjcKit.OK_MAGIC
+emitted  Var          ObjcKit.OK_NAME

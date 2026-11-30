@@ -1,0 +1,163 @@
+emitted  Protocol     Rules.Advisor
+emitted  Func         Rules.Advisor.advice(for:)
+emitted  Func         Rules.Advisor.rating()
+emitted  Class        Rules.Desk
+emitted  Var          Rules.Desk.shared
+emitted  Var          Rules.Desk.advisor
+emitted  Constructor  Rules.Desk.init()
+emitted  Func         Rules.Desk.ask(_:)
+emitted  Class        Rules.Tally
+emitted  Constructor  Rules.Tally.init()
+emitted  Func         Rules.Tally.total(_:)
+emitted  Func         Rules.Tally.join(_:)
+emitted  Func         Rules.Tally.distinct(_:)
+emitted  Var          Rules.Tally.weights
+emitted  Func         Rules.Tally.weightText()
+emitted  Class        Rules.Pump
+emitted  Constructor  Rules.Pump.init()
+emitted  Func         Rules.Pump.each(_:body:)
+emitted  Func         Rules.Pump.load(_:completion:)
+emitted  Func         Rules.Pump.loadTwice(_:completion:)
+emitted  Protocol     Rules.Listener
+emitted  Func         Rules.Listener.didStart(_:)
+emitted  Func         Rules.Listener.didFinish(_:)
+skipped  Func         Rules.Listener.didFinish(_:)  -- protocol extension member (no rule)
+emitted  Class        Rules.Hub
+emitted  Func         Rules.Hub.record(_:)
+emitted  Func         Rules.Hub.log()
+emitted  Func         Rules.Hub.clear()
+emitted  Constructor  Rules.Hub.init()
+emitted  Func         Rules.Hub.add(_:)
+emitted  Func         Rules.Hub.remove(_:)
+emitted  Var          Rules.Hub.count
+emitted  Func         Rules.Hub.run(_:)
+emitted  Struct       Rules.PanelStyle
+emitted  Var          Rules.PanelStyle.title
+emitted  Var          Rules.PanelStyle.width
+emitted  Constructor  Rules.PanelStyle.init()
+emitted  Class        Rules.Panel
+emitted  Var          Rules.Panel.style
+emitted  Constructor  Rules.Panel.init()
+emitted  Func         Rules.Panel.render()
+emitted  Class        Rules.Router
+emitted  Constructor  Rules.Router.init()
+emitted  Func         Rules.Router.route(_:didStart:)
+emitted  Func         Rules.Router.route(_:didStop:)
+emitted  Class        Rules.Shape
+emitted  Var          Rules.Shape.name
+emitted  Constructor  Rules.Shape.init(name:)
+emitted  Func         Rules.Shape.describe()
+emitted  Func         Rules.Shape.area()
+emitted  Class        Rules.Square
+emitted  Var          Rules.Square.side
+emitted  Constructor  Rules.Square.init(side:)
+excluded Func         Rules.Square.area()  -- override
+excluded Constructor  Rules.Square.init(name:)  -- implicit
+emitted  Class        Rules.Circle
+emitted  Constructor  Rules.Circle.init()
+excluded Constructor  Rules.Circle.init(name:)  -- implicit
+emitted  Class        Rules.Parsed
+emitted  Var          Rules.Parsed.n
+emitted  Constructor  Rules.Parsed.init(json:)
+emitted  Class        Rules.Badge
+emitted  Var          Rules.Badge.text
+emitted  Constructor  Rules.Badge.init()
+emitted  Func         Rules.Badge.text(_:)
+emitted  Func         Rules.Badge.width(for:)
+emitted  Func         Rules.Badge.width(at:)
+emitted  Func         Rules.Badge.half(_:)
+emitted  Var          Rules.Badge.limit
+emitted  Class        Rules.Pill
+emitted  Constructor  Rules.Pill.init(frame:)
+emitted  Var          Rules.Pill.label
+emitted  Protocol     Rules.Scaler
+emitted  Func         Rules.Scaler.scale(for:)
+skipped  Struct       Rules.Decorator  -- generic type
+emitted  Var          Rules.Decorator.base  -- bound only for the instantiation Decorator<UIKit.UILabel>
+emitted  Constructor  Rules.Decorator.init(_:)  -- bound only for the instantiation Decorator<UIKit.UILabel>
+emitted  Func         Rules.Decorator.shout(_:)  -- bound only for the instantiation Decorator<UIKit.UILabel>
+emitted  Var          Rules.Decorator.currentText  -- bound only for the instantiation Decorator<UIKit.UILabel>
+skipped  Func         Rules.Decorator.press()  -- parent type skipped: generic type
+emitted  Protocol     Rules.Decoratable
+emitted  Var          Rules.Decoratable.deco  -- bound as an extension method on UILabel (the classes the library declares conformant)
+emitted  Enum         Rules.Edge
+emitted  EnumElement  Rules.Edge.top
+emitted  EnumElement  Rules.Edge.bottom
+emitted  EnumElement  Rules.Edge.leading
+excluded Constructor  Rules.Edge.init(rawValue:)  -- implicit
+excluded Var          Rules.Edge.rawValue  -- implicit
+emitted  Protocol     Rules.Sizing
+emitted  Var          Rules.Sizing.edge
+emitted  Func         Rules.Sizing.scale(for:)
+skipped  Func         Rules.Sizing.unsupported(_:)  -- optional requirement: unsafe pointer
+emitted  Class        Rules.Measurer
+emitted  Var          Rules.Measurer.sizing
+emitted  Var          Rules.Measurer.tag
+emitted  Constructor  Rules.Measurer.init(tag:)
+emitted  Func         Rules.Measurer.describe()
+excluded Constructor  Rules.Measurer.init()  -- implicit
+emitted  Protocol     Rules.Named
+emitted  Var          Rules.Named.name
+emitted  Protocol     Rules.Builder  -- library values only, no .NET implementation: requirement with(name:): Self type
+emitted  Func         Rules.Builder.with(name:)
+emitted  Func         Rules.Builder.build()
+emitted  Protocol     Rules.Greeter  -- library values only, no .NET implementation: refines protocol CustomStringConvertible (no adapter rule)
+emitted  Func         Rules.Greeter.greet(_:loud:) [2 variants]
+emitted  Func         Rules.Greeter.greet(_:loud:) [2 variants]  -- bound through the protocol extension member with default arguments
+emitted  Protocol     Rules.Source
+emitted  Func         Rules.Source.load(_:)
+emitted  Func         Rules.Source.fetch(_:)
+emitted  Class        Rules.Consumer
+emitted  Constructor  Rules.Consumer.init(source:)
+emitted  Func         Rules.Consumer.loadAll(_:)
+emitted  Func         Rules.Consumer.fetch(_:)
+emitted  Protocol     Rules.Value
+emitted  Class        Rules.Store
+emitted  Constructor  Rules.Store.init()
+emitted  Var          Rules.Store.values
+emitted  Func         Rules.Store.register(_:)
+emitted  Func         Rules.Store.count(_:)
+emitted  Func         Rules.Store.describe()
+skipped  Enum         Rules.LookupError  -- error type: surfaced to C# as NSError
+skipped  EnumElement  Rules.LookupError.bad  -- member of an error type (no rule)
+excluded Func         Rules.LookupError.__derived_enum_equals(_:_:)  -- implicit
+excluded Func         Rules.LookupError.hash(into:)  -- implicit
+excluded Var          Rules.LookupError.hashValue  -- implicit
+emitted  Class        Rules.Ticket
+emitted  Var          Rules.Ticket.kind
+emitted  Constructor  Rules.Ticket.init(token:)
+emitted  Constructor  Rules.Ticket.init(secret:)
+emitted  Class        Rules.Counter
+emitted  Var          Rules.Counter.count
+emitted  Constructor  Rules.Counter.init()
+emitted  Func         Rules.Counter.bump()
+excluded Var          Rules.Card.body  -- boilerplate
+emitted  Struct       Rules.Card  -- SwiftUI view: created as a UIHostingController (CreateViewController)
+emitted  Constructor  Rules.Card.init(title:)
+emitted  Class        Rules.CardController  -- subclass of a generic class (SwiftUI.UIHostingController<Rules.Card>): created and returned as UIKit.UIViewController
+emitted  Constructor  Rules.CardController.init(title:)
+excluded Constructor  Rules.CardController.init(rootView:)  -- implicit
+excluded Constructor  Rules.CardController.init(coder:rootView:)  -- implicit
+emitted  Protocol     Rules.Labeled
+emitted  Var          Rules.Labeled.label
+emitted  Class        Rules.ParamSink
+emitted  Var          Rules.ParamSink.calls
+emitted  Constructor  Rules.ParamSink.init()
+emitted  Func         Rules.ParamSink.describe(_:parameters:tag:) [3 variants]
+emitted  Func         Rules.ParamSink.list(_:)
+emitted  Func         Rules.ParamSink.one(_:)
+emitted  Var          Rules.ParamSink.lastParameters
+emitted  Func         Rules.makeShape(_:)
+emitted  Func         Rules.nameOf(_:)
+emitted  Func         Rules.applyScaler(_:_:)
+emitted  Func         Rules.describeCodes(_:)
+emitted  Func         Rules.makeBuilder()
+emitted  Func         Rules.makeGreeter()
+emitted  Func         Rules.lookup(_:)
+emitted  Func         Rules.labelOf(_:)
+emitted  Func         Rules.validate(_:with:)
+emitted  Func         Rules.resolve(_:)
+emitted  Func         Rules.makeToken(_:)
+emitted  Func         Rules.tokenValue(_:)
+emitted  Func         Rules.sum(_:)
+emitted  Func         Rules.note(_:edges:)
