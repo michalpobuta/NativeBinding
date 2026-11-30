@@ -1,7 +1,9 @@
 # Written on this repository's one Mac. First hosted run on 2026-11-30: the unit-test job set up the toolchain, built the
 # tool and ran the tests, 313 of 404 passed; the other 91 run the generator, which reads Microsoft.iOS.dll from the iOS
 # reference pack of the running SDK, and the job installed only the Android workload (it installs both since). The
-# verify-subset job has NOT RUN on a hosted runner yet: expect it to need corrections. Needs no secrets: no step reads `secrets.*`, every permission is read-only, nothing is published or pushed.
+# verify-subset job first ran to its end the same day: scripts/verify.sh exited 0 (ToyLib 21 of 24 members, KeychainAccess
+# 87 of 96, as on the Mac) and the "Result" step below failed, because it compared the entry points of every library of
+# the corpus (6 of 105) instead of those of the libraries the subset generates (corrected since). Needs no secrets: no step reads `secrets.*`, every permission is read-only, nothing is published or pushed.
 #
 # What it runs (all from the repository, no invented flags; checked against scripts/verify.sh and the argument parser of
 # scripts/verify.py on 2026-11-28):
@@ -153,8 +155,18 @@ jobs:
           bad = [l["id"] for l in s.get("libraries", []) if not (l.get("wrapperCompiles") and l.get("bindingCompiles"))]
           if bad:
               raise SystemExit("did not compile: " + ", ".join(bad))
-          if ep.get("passed") != ep.get("total"):
-              raise SystemExit("entry points not all bound for the subset")
+          # A partial run counts the entry points of the libraries it did not generate as not bound (6 / 105 for this
+          # subset), so only the libraries of this run are compared. scripts/verify.sh has already failed if an entry
+          # point that passed in the baseline does not pass.
+          ran = {l["id"] for l in s.get("libraries", [])}
+          mine = {k: v for k, v in (ep.get("libraries") or {}).items() if k in ran}
+          for k, v in mine.items():
+              print("entry points of", k + ":", v["passed"], "/", v["total"])
+          short = [f"{k} {v['passed']}/{v['total']}" for k, v in mine.items() if v["passed"] != v["total"]]
+          if short:
+              raise SystemExit("entry points not all bound: " + ", ".join(short))
+          if ep.get("regressions"):
+              raise SystemExit("entry points that passed in the baseline fail now")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
