@@ -154,6 +154,22 @@ def ios_app(base, name, config="Debug", rid="iossimulator-arm64"):
     return os.path.join(base, "bin", config, IOS_TFM, rid, name + ".app")
 
 
+# ---- what the leak checks search for as "the user"
+
+HOSTED_CI_ACCOUNTS = ("runner",)     # the account of GitHub-hosted runners
+
+
+def leak_user():
+    """The text that betrays the account in a built or published file. On a developer's machine that is the account name
+    (the last part of the home folder), which the checks have always searched for. On a hosted CI machine the account is
+    called "runner", an ordinary word that this repository's docs and scripts contain ("a hosted runner"): there the home
+    folder itself is searched for instead, so a leaked path still fails the check and the word does not (first hosted
+    run, 2026-11-30)."""
+    home = os.path.expanduser("~")
+    name = os.path.basename(home)
+    return home if name in HOSTED_CI_ACCOUNTS else name
+
+
 # ---- the NativeBinding.Build package under test
 #
 # NuGet takes a package from the first place that has it: the packages folder, then the fallback folders, then the

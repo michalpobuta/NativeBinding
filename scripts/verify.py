@@ -165,7 +165,7 @@ def generate(lib):
 def path_leaks(out, lid):
     """The wrapper framework binaries (built here, not vendor binaries) must not carry the user name or this checkout's
     path (review B2: work directories, #file strings, debug map)."""
-    user = os.path.basename(os.path.expanduser("~")).encode()
+    user = toolchain.leak_user().encode()
     roots = {ROOT.encode(), os.path.realpath(ROOT).encode()}
     leaks = []
     for dp, _, fs in os.walk(out):
@@ -504,7 +504,7 @@ def declared_step(booted, no_runtime):
         import zipfile
         z = zipfile.ZipFile(nupkg)
         res["packageFiles"] = sorted(n for n in z.namelist() if not n.startswith(("_rels", "package/", "[Content")))
-        user = os.path.basename(os.path.expanduser("~"))
+        user = toolchain.leak_user()
         leaks = [n for n in z.namelist() if user.encode() in z.read(n)]
     step("pack NativeBinding.Build into .work/feed", code == 0 and os.path.exists(nupkg) and not leaks, seconds=secs, userNameInPackage=leaks)
     if code != 0:
@@ -1302,7 +1302,7 @@ def build_layer_step(booted, no_runtime):
     step("second build with the lock: cache hit, no process", ev["exitCode"] == 0 and ev["hits"] == 1 and not ev["processStarts"], **ev)
 
     # B2: binding assemblies without paths, user name or PDB; the same key gives the same bytes
-    user = os.path.basename(os.path.expanduser("~"))
+    user = toolchain.leak_user()
     dlls = sorted(glob_files(cache, "*.Binding.dll") + glob_files(NBCACHE, "*.Binding.dll"))
     leaks = {}
     for f in dlls:
@@ -2490,13 +2490,13 @@ def android_determinism_step(step, alogs):
             files[entry.rsplit("-", 1)[0] + "/" + os.path.basename(f)] = hashlib.sha256(open(f, "rb").read()).hexdigest()
         libs.append((code, files, c))
     same = libs[0][1] == libs[1][1] and len(libs[0][1]) > 0
-    needles = [os.path.expanduser("~"), os.environ.get("USER", "") or "\0", ROOT, "nbcache", "det-cache-a", "second-cache-dir-b", "/tmp/"]
+    needles = [os.path.expanduser("~"), toolchain.leak_user(), ROOT, "nbcache", "det-cache-a", "second-cache-dir-b", "/tmp/"]
     leaks = []
     for f in glob.glob(os.path.join(caches[0], "android", "v1", "bindings", "*", "lib", "*")):
         data = open(f, "rb").read()
         for n in needles:
             if n and (n.encode() in data or n.encode("utf-16-le") in data):
-                leaks.append(os.path.basename(f) + ": " + ("<home>" if n == os.path.expanduser("~") else "<user>" if n == os.environ.get("USER") else os.path.basename(n.rstrip("/")) or n))
+                leaks.append(os.path.basename(f) + ": " + ("<home>" if n == os.path.expanduser("~") else "<user>" if n == toolchain.leak_user() else os.path.basename(n.rstrip("/")) or n))
         if f.endswith(".aar"):
             import zipfile
             with zipfile.ZipFile(f) as z:
@@ -2659,8 +2659,9 @@ PUBLISHED = ("verification", "scripts", "src", "tests", "docs")
 
 
 def publishable_leaks():
-    """Files under the published folders that contain the home-folder root or the user name (bin/obj build output excluded)."""
-    user = os.path.basename(os.path.expanduser("~")).encode()
+    """Files under the published folders that contain the home-folder root or the user name (bin/obj build output excluded;
+    the user name as toolchain.leak_user() gives it)."""
+    user = toolchain.leak_user().encode()
     bad = []
     for top in PUBLISHED:
         for dp, dns, fs in os.walk(os.path.join(ROOT, top)):
