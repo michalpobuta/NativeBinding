@@ -1,5 +1,7 @@
-# Written on this repository's one Mac and NOT RUN ON A HOSTED RUNNER YET (state of 2026-11-30): expect the first runs to
-# need corrections. Needs no secrets: no step reads `secrets.*`, every permission is read-only, nothing is published or pushed.
+# Written on this repository's one Mac. First hosted run on 2026-11-30: the unit-test job set up the toolchain, built the
+# tool and ran the tests, 313 of 404 passed; the other 91 run the generator, which reads Microsoft.iOS.dll from the iOS
+# reference pack of the running SDK, and the job installed only the Android workload (it installs both since). The
+# verify-subset job has NOT RUN on a hosted runner yet: expect it to need corrections. Needs no secrets: no step reads `secrets.*`, every permission is read-only, nothing is published or pushed.
 #
 # What it runs (all from the repository, no invented flags; checked against scripts/verify.sh and the argument parser of
 # scripts/verify.py on 2026-11-28):
@@ -44,7 +46,7 @@ name: verify-macos
 on:
   pull_request:
   push:
-    branches: [main, v2]     # v2: the branch this tree was first pushed to, so that the first hosted runs need no pull request
+    branches: [main]
   workflow_dispatch:
     inputs:
       declared:
@@ -76,10 +78,11 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json     # SDK 11.0.100, rollForward latestPatch
-      - name: Android pack for the tool build (open item 2)
+      - name: Workloads (open item 2)
         run: |
-          # this is a hosted runner, not a developer machine; the workload is needed only to build nbtool
-          dotnet workload install android --version "$WORKLOAD_SET"
+          # this is a hosted runner, not a developer machine. android: the pack nbtool is built against;
+          # ios: the reference pack (Microsoft.iOS.dll) the generator tests read
+          dotnet workload install ios android --version "$WORKLOAD_SET"
       - name: Toolchain
         run: |
           dotnet --info
@@ -87,7 +90,7 @@ jobs:
           echo "dotnet root: $root"
           ls "$root/packs/Microsoft.Android.Sdk.Darwin" || { echo "no Android SDK pack: see open item 2"; exit 1; }
       - name: Unit tests
-        run: dotnet test tests/NativeBinding.Tool.Tests -nologo -v:q --logger "trx;LogFileName=unit.trx" --results-directory unit-results
+        run: dotnet test tests/NativeBinding.Tool.Tests -nologo -v:q --logger "console;verbosity=normal" --logger "trx;LogFileName=unit.trx" --results-directory unit-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:
