@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Google Sign-In declared next to Firebase (they share Google utility packages) (docs/research/vendor-sdks-at-runtime.md).
+       Made-up keys only. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>true</ImplicitUsings>
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
+    <ApplicationId>dev.nbexp.vendor.googlesignin</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UIKit scene lifecycle (iOS 27 SDK, MT7199): scene delegate and scene manifest shared with tests/apps -->
+    <Compile Include="../../../apps/Scene.cs" />
+    <PartialAppManifest Include="../../../apps/Scene.plist" />
+    <Compile Include="../../DeclaredApp/Check.cs" />
+    <Compile Include="../VendorRun.cs" />
+    <PackageReference Include="NativeBinding.Build" Version="0.1.0" PrivateAssets="all" />
+    <NativeBindingSwiftPackage Include="https://github.com/firebase/firebase-ios-sdk" Version="13.2.0" Products="FirebaseCore;FirebaseMessaging;FirebaseAnalytics;FirebaseAuth" Id="Firebase" />
+    <NativeBindingSwiftPackage Include="https://github.com/google/GoogleSignIn-iOS" Version="10.1.0" Products="GoogleSignIn" Id="GoogleSignIn" />
+  </ItemGroup>
+</Project>

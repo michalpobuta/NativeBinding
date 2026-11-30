@@ -1,0 +1,18 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <!-- generated bindings live under .work/libs/<Id>/out/binding (written by scripts/verify.sh) -->
+    <NBLibs Condition="'$(NBLibs)' == ''">$(MSBuildThisFileDirectory)../../.work/libs/</NBLibs>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>true</ImplicitUsings>
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UIKit scene lifecycle, required by the iOS 27 SDK (MT7199): scene delegate and scene manifest of every test app -->
+    <Compile Include="$(MSBuildThisFileDirectory)Scene.cs" />
+    <PartialAppManifest Include="$(MSBuildThisFileDirectory)Scene.plist" />
+  </ItemGroup>
+</Project>

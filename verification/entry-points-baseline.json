@@ -1,0 +1,231 @@
+{
+ "_comment": [
+  "Entry points that passed in the full run of 2026-11-27 12:38 (scripts/verify.sh --coreclr --sdks, 141/142).",
+  "scripts/check_entry_points.py --baseline fails when one of them no longer passes for a library that has a report.",
+  "Add patterns when more pass; never remove one to make the check pass.",
+  "Extended 2026-11-27 with every entry point that passed in the full run 23:19-23:59 (scripts/verify.sh --coreclr --sdks, 179/179), including the corpus-extension SDKs (GoogleSignIn, Facebook, Mapbox, Intercom) and Kingfisher."
+ ],
+ "libraries": {
+  "Alamofire": [
+   "^DataRequest\\.responseData\\(",
+   "^DataRequest\\.responseString\\(",
+   "^DataRequest\\.validate\\(",
+   "^Session\\.default$",
+   "^Session\\.download\\(",
+   "^Session\\.download\\(_:method:parameters:encoding:headers:",
+   "^Session\\.request\\(_:method:",
+   "^Session\\.request\\(_:method:parameters:encoding:headers:"
+  ],
+  "AppsFlyer": [
+   "^AppsFlyerLibDelegate$",
+   "^AppsFlyerLib\\.customerUserID$",
+   "^AppsFlyerLib\\.delegate$",
+   "^AppsFlyerLib\\.initialize\\(devKey:appId:\\)$",
+   "^AppsFlyerLib\\.logEvent\\(_:withValues:\\)$",
+   "^AppsFlyerLib\\.shared\\(\\)$",
+   "^AppsFlyerLib\\.start\\(\\)$",
+   "^AppsFlyerLib\\.start\\(completionHandler:\\)$"
+  ],
+  "Auth0": [
+   "^Authentication\\.login\\(",
+   "^Authentication\\.renew\\(",
+   "^Authentication\\.userInfo\\(",
+   "^CredentialsManager\\.credentials\\(",
+   "^CredentialsManager\\.init\\(authentication:",
+   "^CredentialsManager\\.store\\(credentials:\\)$",
+   "^Credentials\\.accessToken$",
+   "^WebAuth\\.audience\\(",
+   "^WebAuth\\.logout\\(",
+   "^WebAuth\\.scope\\(",
+   "^WebAuth\\.start\\(",
+   "^authentication\\(",
+   "^webAuth\\("
+  ],
+  "Facebook": [
+   "^AccessToken\\.current$",
+   "^AppEvents\\.logEvent\\(_:parameters:\\)$",
+   "^ApplicationDelegate\\.application\\(_:didFinishLaunchingWithOptions:\\)$",
+   "^ApplicationDelegate\\.application\\(_:open:options:\\)$",
+   "^ApplicationDelegate\\.shared$",
+   "^FBLoginButton\\.init\\(frame:\\)$",
+   "^LoginManager\\.logIn\\(permissions:from:handler:\\)$",
+   "^Settings\\.appID$",
+   "^Settings\\.clientToken$",
+   "^Settings\\.shared$"
+  ],
+  "Firebase": [
+   "^Analytics\\.logEvent\\(_:parameters:\\)$",
+   "^Auth\\.addStateDidChangeListener\\(_:\\)$",
+   "^Auth\\.auth\\(\\)$",
+   "^Auth\\.signIn\\(withEmail:password:completion:\\)$",
+   "^FirebaseApp\\.configure\\(\\)$",
+   "^MessagingDelegate$",
+   "^Messaging\\.apnsToken$",
+   "^Messaging\\.delegate$",
+   "^Messaging\\.messaging\\(\\)$",
+   "^Messaging\\.token\\(completion:\\)$"
+  ],
+  "FloatingPanel": [
+   "^FloatingPanelControllerDelegate$",
+   "^FloatingPanelController\\.addPanel\\(toParent:",
+   "^FloatingPanelController\\.delegate$",
+   "^FloatingPanelController\\.init\\(delegate:\\)$",
+   "^FloatingPanelController\\.layout$",
+   "^FloatingPanelController\\.move\\(to:",
+   "^FloatingPanelController\\.set\\(contentViewController:\\)$",
+   "^FloatingPanelController\\.track\\(scrollView:\\)$",
+   "^FloatingPanelLayout$"
+  ],
+  "GoogleMaps": [
+   "^GMSCameraPosition\\.camera\\(withLatitude:longitude:zoom:\\)$",
+   "^GMSMapViewDelegate$",
+   "^GMSMapViewOptions\\.camera$",
+   "^GMSMapViewOptions\\.init\\(\\)$",
+   "^GMSMapView\\.delegate$",
+   "^GMSMapView\\.init\\(options:\\)$",
+   "^GMSMarker\\.init\\(position:\\)$",
+   "^GMSOverlay\\.map$",
+   "^GMSServices\\.provideAPIKey\\(_:\\)$"
+  ],
+  "GoogleSignIn": [
+   "^GIDConfiguration\\.init\\(clientID:\\)$",
+   "^GIDGoogleUser\\.idToken$",
+   "^GIDSignInButton\\.init\\(frame:\\)$",
+   "^GIDSignInResult\\.user$",
+   "^GIDSignIn\\.configuration$",
+   "^GIDSignIn\\.handle\\(_:\\)$",
+   "^GIDSignIn\\.restorePreviousSignIn\\(completion:\\)$",
+   "^GIDSignIn\\.sharedInstance$",
+   "^GIDSignIn\\.signIn\\(withPresenting:completion:\\)$"
+  ],
+  "Intercom": [
+   "^ICMUserAttributes\\.init\\(\\)$",
+   "^Intercom\\.handlePushNotification\\(_:\\)$",
+   "^Intercom\\.logEvent\\(withName:metaData:\\)$",
+   "^Intercom\\.loginUnidentifiedUser\\(completion:\\)$",
+   "^Intercom\\.loginUser\\(with:completion:\\)$",
+   "^Intercom\\.present\\(\\)$",
+   "^Intercom\\.setApiKey\\(_:forAppId:\\)$",
+   "^Intercom\\.setDeviceToken\\(_:failure:\\)$"
+  ],
+  "KeychainAccess": [
+   "^Keychain\\.getData\\(",
+   "^Keychain\\.getString\\(",
+   "^Keychain\\.get\\(_:ignoringAttributeSynchronizable:\\)$",
+   "^Keychain\\.init\\(service:\\)$",
+   "^Keychain\\.remove\\(",
+   "^Keychain\\.set\\(_:key:"
+  ],
+  "Kingfisher": [
+   "^ImageCache\\.clearCache\\(",
+   "^ImageCache\\.default$",
+   "^ImageDownloader\\.downloadImage\\(with:",
+   "^KingfisherManager\\.retrieveImage\\(with:",
+   "^KingfisherManager\\.shared$",
+   "^KingfisherWrapper\\.setImage\\(with:"
+  ],
+  "Lottie": [
+   "^LottieAnimationView\\.animation$",
+   "^LottieAnimationView\\.init\\(name:",
+   "^LottieAnimationView\\.loopMode$",
+   "^LottieAnimationView\\.play\\(",
+   "^LottieAnimationView\\.stop\\(\\)$",
+   "^LottieAnimation\\.named\\("
+  ],
+  "Mantis": [
+   "^Config\\.init\\(\\)$",
+   "^CropViewControllerDelegate$",
+   "^CropViewController\\.crop\\(\\)$",
+   "^CropViewController\\.delegate$",
+   "^cropViewController\\(image:"
+  ],
+  "Mapbox": [
+   "^AnnotationOrchestrator\\.makePointAnnotationManager\\(id:",
+   "^MapInitOptions\\.init\\(mapOptions:cameraOptions:",
+   "^MapView\\.init\\(frame:mapInitOptions:\\)$",
+   "^MapboxMap\\.loadStyle\\(_:transition:reloadPolicy:completion:\\)$",
+   "^MapboxMap\\.onMapLoaded$",
+   "^MapboxMap\\.setCamera\\(to:\\)$",
+   "^MapboxOptions\\.accessToken$",
+   "^PointAnnotationManager\\.annotations$",
+   "^PointAnnotation\\.init\\(id:coordinate:isSelected:isDraggable:\\)$"
+  ],
+  "Mixpanel": [
+   "^MixpanelInstance\\.flush\\(",
+   "^MixpanelInstance\\.identify\\(distinctId:",
+   "^MixpanelInstance\\.registerSuperProperties\\(",
+   "^MixpanelInstance\\.track\\(event:properties:\\)$",
+   "^Mixpanel\\.initialize\\(token:",
+   "^Mixpanel\\.mainInstance\\(\\)$",
+   "^People\\.set\\(properties:\\)$"
+  ],
+  "Nuke": [
+   "^ImagePipeline\\.image\\(for:\\)$",
+   "^ImagePipeline\\.loadImage\\(with:completion:\\)$",
+   "^ImagePipeline\\.shared$",
+   "^ImageRequest\\.init\\(url:",
+   "^LazyImageView\\.url$",
+   "^loadImage\\(with:options:into:completion:\\)$"
+  ],
+  "OneSignal": [
+   "^OSDebug\\.setLogLevel\\(_:\\)$",
+   "^OSNotifications\\.addClickListener\\(_:\\)$",
+   "^OSNotifications\\.requestPermission\\(_:fallbackToSettings:\\)$",
+   "^OSPushSubscription\\.optIn\\(\\)$",
+   "^OSUser\\.addTag\\(key:value:\\)$",
+   "^OSUser\\.pushSubscription$",
+   "^OneSignal\\.Debug$",
+   "^OneSignal\\.Notifications$",
+   "^OneSignal\\.User$",
+   "^OneSignal\\.initialize\\(_:withLaunchOptions:\\)$",
+   "^OneSignal\\.login\\(_:\\)$"
+  ],
+  "RevenueCat": [
+   "^PaywallViewControllerDelegate$",
+   "^PaywallViewController\\.delegate$",
+   "^PaywallViewController\\.init\\(offering:",
+   "^Purchases\\.configure\\(withAPIKey:\\)$",
+   "^Purchases\\.configure\\(withAPIKey:appUserID:\\)$",
+   "^Purchases\\.delegate$",
+   "^Purchases\\.getCustomerInfo\\(completion:\\)$",
+   "^Purchases\\.getOfferings\\(completion:\\)$",
+   "^Purchases\\.logIn\\(_:completion:\\)$",
+   "^Purchases\\.purchase\\(package:completion:\\)$",
+   "^Purchases\\.restorePurchases\\(completion:\\)$",
+   "^Purchases\\.shared$"
+  ],
+  "StreamChat": [
+   "^ChatChannelController\\.createNewMessage\\(",
+   "^ChatChannelController\\.messages$",
+   "^ChatChannelListVC\\.controller$",
+   "^ChatChannelListVC\\.make\\(with:",
+   "^ChatChannelVC\\.channelController$",
+   "^ChatClientConfig\\.init\\(apiKeyString:\\)$",
+   "^ChatClient\\.channelController\\(for:",
+   "^ChatClient\\.channelListController\\(query:",
+   "^ChatClient\\.connectUser\\(userInfo:token:completion:\\)$",
+   "^ChatClient\\.init\\(config:",
+   "^Components\\.default$"
+  ],
+  "Stripe": [
+   "^CustomerSheet\\.init\\(",
+   "^CustomerSheet\\.present\\(",
+   "^EmbeddedPaymentElement\\.create\\(",
+   "^PaymentSheet\\.Configuration\\.init\\(\\)$",
+   "^PaymentSheet\\.FlowController\\.confirm\\(",
+   "^PaymentSheet\\.FlowController\\.create\\(",
+   "^PaymentSheet\\.FlowController\\.presentPaymentOptions\\(",
+   "^PaymentSheet\\.IntentConfiguration\\.init\\(mode:",
+   "^PaymentSheet\\.init\\(intentConfiguration:configuration:\\)$",
+   "^PaymentSheet\\.init\\(paymentIntentClientSecret:configuration:\\)$",
+   "^PaymentSheet\\.init\\(setupIntentClientSecret:configuration:\\)$",
+   "^PaymentSheet\\.present\\(from:completion:\\)$",
+   "^StripeAPI\\.defaultPublishableKey$"
+  ],
+  "WhatsNewKit": [
+   "^WhatsNewViewController\\.init\\(whatsNew:",
+   "^WhatsNew\\.Feature\\.init\\(",
+   "^WhatsNew\\.init\\("
+  ]
+ }
+}

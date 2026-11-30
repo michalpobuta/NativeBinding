@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Two declared packages that share a dependency (tests/fixtures/SharedDeps: FeatureA and FeatureB both depend on
+       SharedCore). docs/research/shared-dependencies.md. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>true</ImplicitUsings>
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
+    <ApplicationId>dev.nbexp.shareddepsapp</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UIKit scene lifecycle (iOS 27 SDK, MT7199): scene delegate and scene manifest shared with tests/apps -->
+    <Compile Include="../../apps/Scene.cs" />
+    <PartialAppManifest Include="../../apps/Scene.plist" />
+    <Compile Include="../DeclaredApp/Check.cs" />
+    <PackageReference Include="NativeBinding.Build" Version="0.1.0" PrivateAssets="all" />
+    <NativeBindingSwiftPackage Include="../../fixtures/SharedDeps/FeatureA" Products="FeatureA" Id="FeatureA" />
+    <NativeBindingSwiftPackage Include="../../fixtures/SharedDeps/FeatureB" Products="FeatureB" Id="FeatureB" />
+  </ItemGroup>
+</Project>

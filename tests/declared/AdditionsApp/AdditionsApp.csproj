@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A Swift package declared with SwiftAdditions: a few lines of Swift written next to the app
+       (Native/KeychainAdditions) expose what the binding of the library itself does not bind (a tuple result, a nested
+       collection) and add members to the library's Keychain in an extension. NativeBinding compiles them with the package
+       and binds them into the same binding, so the library's types in their signatures are the binding's C# types and the
+       extension's members are members of the C# type Keychain. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>true</ImplicitUsings>
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+    <ApplicationId>dev.nbexp.additionsapp</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UIKit scene lifecycle (iOS 27 SDK, MT7199): scene delegate and scene manifest shared with tests/apps -->
+    <Compile Include="../../apps/Scene.cs" />
+    <PartialAppManifest Include="../../apps/Scene.plist" />
+    <Compile Include="../DeclaredApp/Check.cs" Link="Check.cs" />
+    <PackageReference Include="NativeBinding.Build" Version="0.1.0" PrivateAssets="all" />
+    <NativeBindingSwiftPackage Include="https://github.com/kishikawakatsumi/KeychainAccess" Version="4.2.2" Products="KeychainAccess"
+                               SwiftAdditions="Native/KeychainAdditions" />
+  </ItemGroup>
+</Project>

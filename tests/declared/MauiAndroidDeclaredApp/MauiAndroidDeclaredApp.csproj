@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- NativeBinding.Build as an MSBuild SDK: required for NativeBindingMavenDependency (the restore must see the
+       Microsoft packages the Maven closure needs; see src/NativeBinding.Build/Sdk/Sdk.props) -->
+  <Sdk Name="NativeBinding.Build" Version="0.1.0" />
+  <!-- A .NET MAUI app (Android target) that declares our own Maven library with one NativeBindingMavenDependency item;
+       the same checks as AndroidDeclaredApp run when the activity starts. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <ApplicationId>dev.nbexp.mauiandroiddeclared</ApplicationId>
+    <ApplicationTitle>MauiAndroidDeclared</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+    <NativeBindingMavenDependency Include="dev.nbexp.fixture:greeter" Version="1.0.0" Repository="../../../.work/android/m2-fixture" />
+    <!-- Kotlin coroutine shapes (suspend, Flow) written in Java; kotlinx.coroutines comes from Maven Central / Microsoft's packages -->
+    <NativeBindingMavenDependency Include="dev.nbexp.fixture:coroutines" Version="1.0.0" Repository="../../../.work/android/m2-fixture;Google;Central" />
+    <!-- a suspend function that needs only kotlin-stdlib: the facade without kotlinx.coroutines (no Job, no dispatcher) -->
+    <NativeBindingMavenDependency Include="dev.nbexp.fixture:plainsuspend" Version="1.0.0" Repository="../../../.work/android/m2-fixture;Google;Central" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../AndroidChecks/Checks.cs" Link="Checks.cs" />
+  </ItemGroup>
+</Project>

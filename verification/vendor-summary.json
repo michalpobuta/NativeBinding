@@ -1,0 +1,1094 @@
+{
+ "finished": "2026-11-30T14:13:48",
+ "toolchain": {
+  "xcode": "Xcode 27.2 Build version 27B52",
+  "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+  "dotnet": "11.0.100",
+  "dotnetRoot": "~/.dotnet",
+  "iosRefPacks": [
+   "Microsoft.iOS.Ref.net11.0_27.2/27.2.11039"
+  ],
+  "androidRefPacks": [
+   "Microsoft.Android.Ref.37/37.2.31"
+  ],
+  "mauiSdkPacks": [
+   "Microsoft.Maui.Sdk/10.0.110",
+   "Microsoft.Maui.Sdk/11.0.0"
+  ],
+  "targetFramework": "net11.0",
+  "macos": "27.2.1",
+  "simulator": "FA8FF5FF-7ECF-4CC6-89B2-C00D32140FEC (iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-27-2)"
+ },
+ "apps": [
+  {
+   "app": "GoogleMapsApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "GMSServices.sdkVersion is 11.4.x",
+     "ok": true,
+     "detail": "value=11.4.0"
+    },
+    {
+     "name": "GMSServices.sdkLongVersion",
+     "ok": true,
+     "detail": "value=11.4.0 (276.1)"
+    },
+    {
+     "name": "GMSServices.provideAPIKey(made-up key)",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "GMSServices.sharedServices",
+     "ok": true,
+     "detail": "value=NSObjectProtocolWrapper"
+    },
+    {
+     "name": "openSourceLicenseInfo (text read from the SDK's resource bundle)",
+     "ok": true,
+     "detail": "value=712559"
+    },
+    {
+     "name": "kGMSMinZoomLevel / kGMSMaxZoomLevel (extern constants of the binary)",
+     "ok": true,
+     "detail": "value=2 21"
+    },
+    {
+     "name": "kGMSEarthRadius",
+     "ok": true,
+     "detail": "expected=6371009 actual=6371009"
+    },
+    {
+     "name": "GMSGeometryDistance Warsaw-Krakow (km)",
+     "ok": true,
+     "detail": "value=252"
+    },
+    {
+     "name": "GMSCameraPosition target/zoom read back",
+     "ok": true,
+     "detail": "expected=52.2297 21.0122 12 actual=52.2297 21.0122 12"
+    },
+    {
+     "name": "GMSMapView(options:) added to the view hierarchy",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "map is in the window",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "map camera zoom read back",
+     "ok": true,
+     "detail": "expected=12 actual=12"
+    },
+    {
+     "name": "delegate implemented in C# attached",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "delegate read back is the C# object",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "mapType set/get (Hybrid)",
+     "ok": true,
+     "detail": "expected=Hybrid actual=Hybrid"
+    },
+    {
+     "name": "settings.compassButton set/get",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "setMinZoom:maxZoom: read back",
+     "ok": true,
+     "detail": "expected=5 15 actual=5 15"
+    },
+    {
+     "name": "GMSMarker created and put on the map",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "marker title/snippet read back",
+     "ok": true,
+     "detail": "expected=Warsaw made-up actual=Warsaw made-up"
+    },
+    {
+     "name": "marker.map is the map view",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "default marker image (drawn from the SDK's resources)",
+     "ok": true,
+     "detail": "value={26, 37}"
+    },
+    {
+     "name": "moveCamera (to Krakow, zoom 10)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "camera after moveCamera",
+     "ok": true,
+     "detail": "expected=50.0647 10 actual=50.0647 10"
+    },
+    {
+     "name": "C# delegate called by the SDK (idleAtCameraPosition)",
+     "ok": true,
+     "detail": "idle=1 lastLat=50.06470009176949"
+    },
+    {
+     "name": "C# delegate called by the SDK (didChangeCameraPosition)",
+     "ok": true,
+     "detail": "changed=1"
+    }
+   ],
+   "findings": {
+    "objcException": 3
+   },
+   "buildSeconds": 42.9,
+   "cache": [
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "objcException": [
+     "2026-11-30 13:53:46.009 GoogleMapsApp[37589:3427980] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
+     "2026-11-30 13:53:46.015 GoogleMapsApp[37589:3427991] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
+     "(CoreFoundation) *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray"
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 68.2
+  },
+  {
+   "app": "AppsFlyerApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "AppsFlyerLib.shared",
+     "ok": true,
+     "detail": "value=AppsFlyerLib"
+    },
+    {
+     "name": "getSdkVersion names 7.0.4",
+     "ok": true,
+     "detail": "value=version: 7.0.4 (build 2)"
+    },
+    {
+     "name": "AFEventPurchase constant",
+     "ok": true,
+     "detail": "expected=af_purchase actual=af_purchase"
+    },
+    {
+     "name": "initialize(devKey:appId:) with made-up values",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "appsFlyerDevKey read back",
+     "ok": true,
+     "detail": "expected=NBexpFakeDevKey0000000 actual=NBexpFakeDevKey0000000"
+    },
+    {
+     "name": "appleAppID read back",
+     "ok": true,
+     "detail": "expected=000000001 actual=000000001"
+    },
+    {
+     "name": "customerUserID set/get",
+     "ok": true,
+     "detail": "expected=nb-user-1 actual=nb-user-1"
+    },
+    {
+     "name": "isDebug set/get",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "minTimeBetweenSessions set/get",
+     "ok": true,
+     "detail": "expected=7 actual=7"
+    },
+    {
+     "name": "delegate implemented in C# attached",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "delegate read back",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "deepLinkDelegate implemented in C# attached",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "consent object (GDPR user, data usage yes, ads no)",
+     "ok": true,
+     "detail": "expected=True True False actual=True True False"
+    },
+    {
+     "name": "classes reached only by name are linked (-ObjC): AppsFlyerShareInviteHelper, AppsFlyerLinkGenerator",
+     "ok": true,
+     "detail": "expected=True True actual=True True"
+    },
+    {
+     "name": "start(completionHandler:)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "AppsFlyer UID after start",
+     "ok": true,
+     "detail": "value=1796043305807-1044324"
+    },
+    {
+     "name": "start completion handler (C# block) called by the SDK",
+     "ok": true,
+     "detail": "error com.appsflyer.sdk.network 40 Status code failure: 404"
+    }
+   ],
+   "findings": {
+    "keyOrConfig": 1
+   },
+   "buildSeconds": 64.1,
+   "cache": [
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "keyOrConfig": [
+     "Error Domain=com.appsflyer.sdk.gcd Code=0 \"App ID is incorrect\" UserInfo={NSLocalizedDescription=App ID is incorrect}"
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 19.4
+  },
+  {
+   "app": "OneSignalApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "ONESIGNAL_VERSION (extern constant) names 5.8.1",
+     "ok": true,
+     "detail": "value=050801"
+    },
+    {
+     "name": "Debug.addLogListener (C# listener)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Debug.setLogLevel(.LL_VERBOSE)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "setConsentRequired(false)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "initialize(made-up app id, launchOptions: nil)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "User.pushSubscription.optedIn (no permission, simulator)",
+     "ok": true,
+     "detail": "value=False"
+    },
+    {
+     "name": "User.pushSubscription.addObserver (C# observer)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Notifications.addPermissionObserver (C# observer)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Notifications.permission (never granted)",
+     "ok": true,
+     "detail": "expected=False actual=False"
+    },
+    {
+     "name": "Notifications.canRequestPermission",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "User.addTag / getTags read back",
+     "ok": true,
+     "detail": "expected=nb-value actual=nb-value"
+    },
+    {
+     "name": "User.setLanguage",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "InAppMessages.paused set/get (module not in the declared product)",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "Location.isShared set/get (module not in the declared product)",
+     "ok": true,
+     "detail": "expected=False actual=False"
+    },
+    {
+     "name": "Session.addOutcome",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "C# log listener called by the SDK",
+     "ok": true,
+     "detail": "events=96"
+    }
+   ],
+   "findings": {
+    "keyOrConfig": 9
+   },
+   "buildSeconds": 58.8,
+   "cache": [
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "keyOrConfig": [
+     "2026-11-30 13:56:26.566 OneSignalApp[39041:3438662] VERBOSE: setAppId called with appId: 00000000-0000-4000-8000-000000000b01!",
+     "2026-11-30 13:56:26.570 OneSignalApp[39041:3438662] VERBOSE: launchOptions is set and appId of 00000000-0000-4000-8000-000000000b01 is set, initializing OneSignal...",
+     "2026-11-30 13:56:26.705 OneSignalApp[39041:3438784] DEBUG: FeatureFlagsBackendService.fetchRemoteFeatureFlags(appId=00000000-0000-4000-8000-000000000b01)"
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 19.1
+  },
+  {
+   "app": "FirebaseApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "FirebaseVersion()",
+     "ok": true,
+     "detail": "expected=13.2.0 actual=13.2.0"
+    },
+    {
+     "name": "FIRConfiguration.shared.setLoggerLevel(.debug)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "FirebaseOptions(googleAppID:gcmSenderID:) + apiKey/projectID/bundleID read back",
+     "ok": true,
+     "detail": "expected=1:000000000001:ios:0000000000000001 000000000001 AIzaSyNBexp0000FakeFirebaseKey000000000 nbexp-fake-project dev.nbexp.vendor.firebase actual=1:000000000001:ios:0000000000000001 000000000001 AIzaSyNBexp0000FakeFirebaseKey000000000 nbexp-fake-project dev.nbexp.vendor.firebase"
+    },
+    {
+     "name": "FirebaseApp.configure(options:)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "FirebaseApp.app() name / googleAppID",
+     "ok": true,
+     "detail": "expected=__FIRAPP_DEFAULT 1:000000000001:ios:0000000000000001 actual=__FIRAPP_DEFAULT 1:000000000001:ios:0000000000000001"
+    },
+    {
+     "name": "FirebaseApp.allApps count",
+     "ok": true,
+     "detail": "expected=1 actual=1"
+    },
+    {
+     "name": "Messaging.messaging().delegate (C# delegate)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Messaging delegate read back",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "Messaging.isAutoInitEnabled (default)",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "Messaging.apnsToken before registration",
+     "ok": true,
+     "detail": "expected=null actual=null"
+    },
+    {
+     "name": "MessagingErrorDomain constant",
+     "ok": true,
+     "detail": "expected=com.google.fcm actual=com.google.fcm"
+    },
+    {
+     "name": "Analytics.setAnalyticsCollectionEnabled(true)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Analytics.logEvent with parameters",
+     "ok": true,
+     "detail": "expected=no error actual=no error"
+    },
+    {
+     "name": "Analytics.setConsent(analytics_storage: denied)",
+     "ok": true,
+     "detail": "expected=no error actual=no error"
+    },
+    {
+     "name": "Analytics.setUserProperty",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Analytics.sessionID(completion:)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Auth.auth()",
+     "ok": true,
+     "detail": "value=__FIRAPP_DEFAULT"
+    },
+    {
+     "name": "Auth.currentUser (nobody signed in)",
+     "ok": true,
+     "detail": "expected=null actual=null"
+    },
+    {
+     "name": "Auth.languageCode set/get",
+     "ok": true,
+     "detail": "expected=pl actual=pl"
+    },
+    {
+     "name": "Auth.addStateDidChangeListener (C# block)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Auth.isSignIn(withEmailLink:) on a plain URL",
+     "ok": true,
+     "detail": "expected=False actual=False"
+    },
+    {
+     "name": "Auth.application(_:open:options:) with a URL that is not Firebase's",
+     "ok": true,
+     "detail": "expected=False no error actual=False no error"
+    },
+    {
+     "name": "Auth state listener (C# block) called by the SDK",
+     "ok": true,
+     "detail": "calls=1 user=null"
+    }
+   ],
+   "findings": {
+    "keyOrConfig": 9
+   },
+   "buildSeconds": 97.8,
+   "cache": [
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "keyOrConfig": [
+     "Request       : GoogleService-Info type: plist",
+     "[com.google.firebase:[FirebaseInstallations]] 13.2.0 - [FirebaseInstallations][I-FIS001001] Sending request: <NSMutableURLRequest: 0x\u2026> { URL: https://firebaseinstallations.googleapis.com/v1/projects/nbexp-fake-project/installations/ }, body:{\"appId\":\"1:000000000001:ios:0000000000000001\",\"fid\":\"ejU9tGu7SUMahOSykvaySI\",\"authVersion\":\"FIS_v2\",\"sdkVersion\":\"i:13.2.0\"}, headers: {",
+     "\"X-Goog-Api-Key\" = AIzaSyNBexp0000FakeFirebaseKey000000000;"
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 19.1
+  },
+  {
+   "app": "FirebaseSplitApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "FirebaseCore item: FirebaseVersion()",
+     "ok": true,
+     "detail": "expected=13.2.0 actual=13.2.0"
+    },
+    {
+     "name": "FirebaseCore item: configure(options:) with made-up identifiers",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "FirebaseCore item: app() name",
+     "ok": true,
+     "detail": "expected=__FIRAPP_DEFAULT actual=__FIRAPP_DEFAULT"
+    },
+    {
+     "name": "FirebaseAuth item: Auth.auth() finds the app configured through the FirebaseCore item (languageCode set/get)",
+     "ok": true,
+     "detail": "expected=pl actual=pl"
+    },
+    {
+     "name": "FirebaseAuth item: state listener (C# block)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "FirebaseMessaging item: Messaging.messaging().isAutoInitEnabled",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "FirebaseAnalytics item: Analytics.logEvent",
+     "ok": true,
+     "detail": "expected=no error actual=no error"
+    },
+    {
+     "name": "FirebaseAuth item: state listener called",
+     "ok": true,
+     "detail": "calls=1"
+    }
+   ],
+   "findings": {
+    "keyOrConfig": 6
+   },
+   "buildSeconds": 379.6,
+   "cache": [
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "keyOrConfig": [
+     "Request       : GoogleService-Info type: plist",
+     "- HTTP status code: 400",
+     "\"message\": \"API key not valid. Please pass a valid API key.\","
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 18.3
+  },
+  {
+   "app": "MultiSdkApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "Firebase: FirebaseVersion()",
+     "ok": true,
+     "detail": "expected=13.2.0 actual=13.2.0"
+    },
+    {
+     "name": "Firebase: configure(options:) with made-up identifiers",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Firebase: app() name",
+     "ok": true,
+     "detail": "expected=__FIRAPP_DEFAULT actual=__FIRAPP_DEFAULT"
+    },
+    {
+     "name": "Firebase: Analytics.logEvent",
+     "ok": true,
+     "detail": "expected=no error actual=no error"
+    },
+    {
+     "name": "Firebase: Auth state listener",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Firebase: Messaging.isAutoInitEnabled",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "Google Maps: provideAPIKey(made-up key)",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "Google Maps: sdkVersion",
+     "ok": true,
+     "detail": "value=11.4.0"
+    },
+    {
+     "name": "Google Maps: GMSMapView added to the view hierarchy with a C# delegate",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Google Maps: marker on the map",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "AppsFlyer: getSdkVersion names 7.0.4",
+     "ok": true,
+     "detail": "value=version: 7.0.4 (build 2)"
+    },
+    {
+     "name": "AppsFlyer: initialize + start(completionHandler:)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Firebase: Auth state listener called",
+     "ok": true,
+     "detail": "calls=1"
+    },
+    {
+     "name": "Google Maps: C# delegate called (idleAtCameraPosition)",
+     "ok": true,
+     "detail": "idle=1"
+    },
+    {
+     "name": "AppsFlyer: start completion called",
+     "ok": true,
+     "detail": "error com.appsflyer.sdk.network 40 Status code failure: 404"
+    }
+   ],
+   "findings": {
+    "objcException": 3,
+    "keyOrConfig": 6
+   },
+   "buildSeconds": 9.4,
+   "cache": [
+    "cache hit"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "objcException": [
+     "2026-11-30 14:05:30.786 MultiSdkApp[49147:3483463] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
+     "2026-11-30 14:05:30.791 MultiSdkApp[49147:3483488] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
+     "(CoreFoundation) *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray"
+    ],
+    "keyOrConfig": [
+     "Request       : GoogleService-Info type: plist",
+     "- HTTP status code: 400",
+     "\"message\": \"API key not valid. Please pass a valid API key.\","
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 19.6
+  },
+  {
+   "app": "GoogleSignInApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "Firebase: configure(options:) with made-up identifiers",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Firebase: options.clientID read back (what Google Sign-In is configured with)",
+     "ok": true,
+     "detail": "expected=000000000001-nbexpfakeclientid0000000000000000.apps.googleusercontent.com actual=000000000001-nbexpfakeclientid0000000000000000.apps.googleusercontent.com"
+    },
+    {
+     "name": "Firebase: Auth state listener (C# block)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "GIDConfiguration(clientID:) read back",
+     "ok": true,
+     "detail": "expected=000000000001-nbexpfakeclientid0000000000000000.apps.googleusercontent.com actual=000000000001-nbexpfakeclientid0000000000000000.apps.googleusercontent.com"
+    },
+    {
+     "name": "GIDSignIn.sharedInstance.configuration set/get",
+     "ok": true,
+     "detail": "expected=000000000001-nbexpfakeclientid0000000000000000.apps.googleusercontent.com actual=000000000001-nbexpfakeclientid0000000000000000.apps.googleusercontent.com"
+    },
+    {
+     "name": "GIDSignIn.currentUser (nobody signed in)",
+     "ok": true,
+     "detail": "expected=null actual=null"
+    },
+    {
+     "name": "GIDSignIn.hasPreviousSignIn",
+     "ok": true,
+     "detail": "expected=False actual=False"
+    },
+    {
+     "name": "GIDSignIn.handle(url) for a URL that is not ours",
+     "ok": true,
+     "detail": "expected=False actual=False"
+    },
+    {
+     "name": "restorePreviousSignIn(completion:)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "kGIDSignInErrorDomain constant",
+     "ok": true,
+     "detail": "expected=com.google.GIDSignIn actual=com.google.GIDSignIn"
+    },
+    {
+     "name": "GIDSignInButton(frame:) added to the view (draws Google's logo from its resource bundle)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "GIDSignInButton style set/get",
+     "ok": true,
+     "detail": "expected=Wide actual=Wide"
+    },
+    {
+     "name": "GIDSignInButton intrinsic size",
+     "ok": true,
+     "detail": "value={-1, -1}"
+    },
+    {
+     "name": "Firebase Auth: GoogleAuthProvider.credential(withIDToken:accessToken:) (local, made-up tokens)",
+     "ok": true,
+     "detail": "expected=google.com actual=google.com"
+    },
+    {
+     "name": "google.png in GoogleSignIn_GoogleSignIn.bundle",
+     "ok": true,
+     "detail": "value=<app>/GoogleSignIn_GoogleSignIn.bundle/google.png"
+    },
+    {
+     "name": "restorePreviousSignIn completion (C# block) called by the SDK",
+     "ok": true,
+     "detail": "error com.google.GIDSignIn -4 The operation couldn\u2019t be completed. (com.google.GIDSignIn error -4.)"
+    },
+    {
+     "name": "Firebase: Auth state listener called",
+     "ok": true,
+     "detail": "calls=1"
+    }
+   ],
+   "findings": {
+    "keyOrConfig": 6
+   },
+   "buildSeconds": 103.8,
+   "cache": [
+    "cache hit",
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "keyOrConfig": [
+     "Request       : GoogleService-Info type: plist",
+     "- HTTP status code: 400",
+     "\"message\": \"API key not valid. Please pass a valid API key.\","
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 18.3
+  },
+  {
+   "app": "FacebookApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "Settings.shared.sdkVersion",
+     "ok": true,
+     "detail": "expected=19.0.1 actual=19.0.1"
+    },
+    {
+     "name": "Settings appID / clientToken / displayName set and read back",
+     "ok": true,
+     "detail": "expected=000000000000001 00000000000000000000000000000b01 NB Vendor Test actual=000000000000001 00000000000000000000000000000b01 NB Vendor Test"
+    },
+    {
+     "name": "Settings.isAdvertiserIDCollectionEnabled set/get",
+     "ok": true,
+     "detail": "expected=False actual=False"
+    },
+    {
+     "name": "ApplicationDelegate.shared.initializeSDK()",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "AccessToken.current (nobody logged in)",
+     "ok": true,
+     "detail": "expected=null actual=null"
+    },
+    {
+     "name": "AppEvents.shared.anonymousID",
+     "ok": true,
+     "detail": "value=XZ86A4362D-DB6A-4DA2-A6A7-F885BCC2B333"
+    },
+    {
+     "name": "AppEvents.shared.logEvent(.completedRegistration)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "LoginManager()",
+     "ok": true,
+     "detail": "value=FBSDKLoginManager"
+    },
+    {
+     "name": "ApplicationDelegate.application(_:didFinishLaunchingWithOptions:) with launch options",
+     "ok": true,
+     "detail": "value=answered False no error"
+    },
+    {
+     "name": "ApplicationDelegate.application(_:open:options:) with a URL that is not Facebook's",
+     "ok": true,
+     "detail": "expected=False no error actual=False no error"
+    },
+    {
+     "name": "AppEvents.logEvent(_:parameters:)",
+     "ok": true,
+     "detail": "expected=True no error actual=True no error"
+    },
+    {
+     "name": "FBLoginButton can be created from C# through the binding",
+     "ok": true,
+     "detail": "no static factory returning FBLoginButton"
+    },
+    {
+     "name": "FBLoginButton created natively (alloc/initWithFrame: via objc_msgSend)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "FBLoginButton.Create(frame) through the binding, added to the view",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "FBLoginButton.permissions set/get through the binding",
+     "ok": true,
+     "detail": "expected=public_profile actual=public_profile"
+    },
+    {
+     "name": "FBLoginButton.delegate (C# delegate) attached",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "FBLoginButton title (localized string from FacebookSDKStrings.bundle)",
+     "ok": true,
+     "detail": "value=Log in"
+    }
+   ],
+   "findings": {},
+   "buildSeconds": 110.9,
+   "cache": [
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {},
+   "crashReports": [],
+   "runSeconds": 18.3
+  },
+  {
+   "app": "MapboxApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "no MBXAccessToken in Info.plist (the token goes through the API)",
+     "ok": true,
+     "detail": "expected= actual="
+    },
+    {
+     "name": "MapboxOptions.accessToken set/get",
+     "ok": true,
+     "detail": "expected=pk.eyJ1IjoibmJleHAiLCJhIjoiZmFrZSJ9.AAAAAAAAAAAAAAAAAAAAAA actual=pk.eyJ1IjoibmJleHAiLCJhIjoiZmFrZSJ9.AAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+     "name": "MapView(frame:mapInitOptions:) with MapInitOptions(mapOptions:cameraOptions:styleURI:styleJSON:antialiasingSampleCount:locationDataModel:)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "initial camera from MapInitOptions (center, zoom)",
+     "ok": true,
+     "detail": "expected=52.230 21.012 5 actual=52.230 21.012 5"
+    },
+    {
+     "name": "MapboxMap.setCamera(to:) zoom and bearing read back",
+     "ok": true,
+     "detail": "expected=7 30.000 actual=7 30.000"
+    },
+    {
+     "name": "mapView.window",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "mapView.mapboxMap",
+     "ok": true,
+     "detail": "value=MapboxMap"
+    },
+    {
+     "name": "ornaments: logo view (image from the SDK's resource bundle)",
+     "ok": true,
+     "detail": "value={85, 21}"
+    },
+    {
+     "name": "ornaments: compass view",
+     "ok": true,
+     "detail": "value=UIButton"
+    },
+    {
+     "name": "loadStyleJSON (local style, no network) with C# completion",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "onMapLoaded observed (C# handler called by the SDK)",
+     "ok": true,
+     "detail": "events=1"
+    },
+    {
+     "name": "local style loaded (C# completion called by the SDK)",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "point annotation manager holds the annotation",
+     "ok": true,
+     "detail": "expected=1 actual=1"
+    }
+   ],
+   "findings": {
+    "keyOrConfig": 2
+   },
+   "buildSeconds": 159.1,
+   "cache": [
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "keyOrConfig": [
+     "[com.mapbox:maps-core] [Warning, maps-core]: Errored response from network for mapbox://styles/mapbox/streets-v12: HTTP status code 401. Not Authorized - Invalid Token(6)",
+     "[com.mapbox:maps-core/style] [Warning, maps-core/style]: Failed to load style 'mapbox://styles/mapbox/streets-v12': HTTP status code 401. Not Authorized - Invalid Token"
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 20.3
+  },
+  {
+   "app": "IntercomApp",
+   "built": true,
+   "launched": true,
+   "checks": [
+    {
+     "name": "Intercom.framework version (Info.plist)",
+     "ok": true,
+     "detail": "expected=19.13.0 actual=19.13.0"
+    },
+    {
+     "name": "Intercom.bundle inside Intercom.framework",
+     "ok": true,
+     "detail": "value=<app>/Frameworks/Intercom.framework/Intercom.bundle"
+    },
+    {
+     "name": "Intercom.enableLogging()",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Intercom.setApiKey(_:forAppId:) with made-up values",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "isUserLoggedIn before login",
+     "ok": true,
+     "detail": "expected=False actual=False"
+    },
+    {
+     "name": "unreadConversationCount",
+     "ok": true,
+     "detail": "expected=0 actual=0"
+    },
+    {
+     "name": "setLauncherVisible(false) / setInAppMessagesVisible(false)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "ICMUserAttributes set/get (made-up user id, custom attribute)",
+     "ok": true,
+     "detail": "expected=nb-user-1 tester actual=nb-user-1 tester"
+    },
+    {
+     "name": "ICMUserAttributes.registrationAttributes() (user id and custom attribute)",
+     "ok": true,
+     "detail": "expected=True actual=True"
+    },
+    {
+     "name": "ICMCompany set/get",
+     "ok": true,
+     "detail": "expected=nb-co Fake Co actual=nb-co Fake Co"
+    },
+    {
+     "name": "IntercomContent.article(id:) read back",
+     "ok": true,
+     "detail": "expected=123 Article actual=123 Article"
+    },
+    {
+     "name": "loginUnidentifiedUser(completion:)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "Intercom.present() (messenger UI from the SDK)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "login completion (C# block) called by the SDK",
+     "ok": true,
+     "detail": "error io.intercom.ios.error.network 404 HTTP Error: 404 not found"
+    }
+   ],
+   "findings": {
+    "missingResource": 1
+   },
+   "buildSeconds": 28.2,
+   "cache": [
+    "cache miss"
+   ],
+   "passed": true,
+   "reason": "",
+   "findingSamples": {
+    "missingResource": [
+     "[com.intercom.framework:Intercom] Camera input has been disabled because NSCameraUsageDescription is missing from your Info.plist. More information is available here: https://developers.intercom.com/installing-intercom/ios/installation/#step-2---update-info.plist"
+    ]
+   },
+   "crashReports": [],
+   "runSeconds": 19.0
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationId>dev.nbexp.keychainapp.generated</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Check.cs" />
+    <ProjectReference Include="$(NBLibs)KeychainAccess/out/binding/KeychainAccess.Binding.csproj" />
+  </ItemGroup>
+</Project>

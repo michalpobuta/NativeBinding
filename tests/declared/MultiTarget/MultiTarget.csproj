@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Multi-targeted library: only net11.0-ios gets the generated binding; net11.0 must build untouched. -->
+  <PropertyGroup>
+    <TargetFrameworks>net11.0;net11.0-ios</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SupportedOSPlatformVersion Condition="'$(TargetFramework)' == 'net11.0-ios'">17.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier Condition="'$(TargetFramework)' == 'net11.0-ios'">iossimulator-arm64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NativeBinding.Build" Version="0.1.0" PrivateAssets="all" />
+    <NativeBindingSwiftPackage Include="https://github.com/kishikawakatsumi/KeychainAccess" Version="4.2.2" Products="KeychainAccess" />
+  </ItemGroup>
+</Project>

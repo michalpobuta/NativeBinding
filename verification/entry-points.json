@@ -1,0 +1,244 @@
+{
+  "_comment": [
+    "Acceptance list: the declarations an app needs first from each corpus library.",
+    "A pattern is a regex on the declaration path of .work/libs/<id>/out/report.json.",
+    "It passes when at least one matching declaration is emitted; with full=true every parameter must be bound",
+    "(a shortened default-argument variant is not enough); with minArgs=N at least the first N parameters must be bound.",
+    "Checked by scripts/check_entry_points.py.",
+    "Patterns may be added. Do not remove or loosen one to make the check pass."
+  ],
+  "Stripe": [
+    {"pattern": "^PaymentSheet\\.Configuration\\.init\\(\\)$"},
+    {"pattern": "^StripeAPI\\.defaultPublishableKey$"},
+    {"pattern": "^PaymentSheet\\.init\\(paymentIntentClientSecret:configuration:\\)$", "full": true},
+    {"pattern": "^PaymentSheet\\.init\\(setupIntentClientSecret:configuration:\\)$", "full": true},
+    {"pattern": "^PaymentSheet\\.init\\(intentConfiguration:configuration:\\)$", "full": true},
+    {"pattern": "^PaymentSheet\\.IntentConfiguration\\.init\\(mode:"},
+    {"pattern": "^PaymentSheet\\.present\\(from:completion:\\)$", "full": true},
+    {"pattern": "^PaymentSheet\\.FlowController\\.create\\("},
+    {"pattern": "^PaymentSheet\\.FlowController\\.presentPaymentOptions\\("},
+    {"pattern": "^PaymentSheet\\.FlowController\\.confirm\\("},
+    {"pattern": "^CustomerSheet\\.init\\("},
+    {"pattern": "^CustomerSheet\\.present\\("},
+    {"pattern": "^EmbeddedPaymentElement\\.create\\("}
+  ],
+  "RevenueCat": [
+    {"pattern": "^Purchases\\.configure\\(withAPIKey:\\)$", "full": true},
+    {"pattern": "^Purchases\\.configure\\(withAPIKey:appUserID:\\)$", "full": true},
+    {"pattern": "^Purchases\\.shared$"},
+    {"pattern": "^Purchases\\.delegate$"},
+    {"pattern": "^Purchases\\.getOfferings\\(completion:\\)$", "full": true},
+    {"pattern": "^Purchases\\.purchase\\(package:completion:\\)$", "full": true},
+    {"pattern": "^Purchases\\.getCustomerInfo\\(completion:\\)$", "full": true},
+    {"pattern": "^Purchases\\.restorePurchases\\(completion:\\)$", "full": true},
+    {"pattern": "^Purchases\\.logIn\\(_:completion:\\)$", "full": true},
+    {"pattern": "^PaywallViewController\\.init\\(offering:"},
+    {"pattern": "^PaywallViewController\\.delegate$"},
+    {"pattern": "^PaywallViewControllerDelegate$"}
+  ],
+  "StreamChat": [
+    {"pattern": "^ChatClientConfig\\.init\\(apiKeyString:\\)$", "full": true},
+    {"pattern": "^ChatClient\\.init\\(config:"},
+    {"pattern": "^ChatClient\\.connectUser\\(userInfo:token:completion:\\)$", "full": true},
+    {"pattern": "^ChatClient\\.channelListController\\(query:"},
+    {"pattern": "^ChatClient\\.channelController\\(for:"},
+    {"pattern": "^ChatChannelListVC\\.make\\(with:"},
+    {"pattern": "^ChatChannelListVC\\.controller$"},
+    {"pattern": "^ChatChannelVC\\.channelController$"},
+    {"pattern": "^ChatChannelController\\.createNewMessage\\("},
+    {"pattern": "^ChatChannelController\\.messages$"},
+    {"pattern": "^Components\\.default$"}
+  ],
+  "Lottie": [
+    {"pattern": "^LottieAnimationView\\.init\\(name:"},
+    {"pattern": "^LottieAnimationView\\.play\\("},
+    {"pattern": "^LottieAnimationView\\.stop\\(\\)$"},
+    {"pattern": "^LottieAnimationView\\.loopMode$"},
+    {"pattern": "^LottieAnimationView\\.animation$"},
+    {"pattern": "^LottieAnimation\\.named\\("}
+  ],
+  "FloatingPanel": [
+    {"pattern": "^FloatingPanelController\\.init\\(delegate:\\)$", "full": true},
+    {"pattern": "^FloatingPanelController\\.delegate$"},
+    {"pattern": "^FloatingPanelController\\.layout$"},
+    {"pattern": "^FloatingPanelController\\.set\\(contentViewController:\\)$", "full": true},
+    {"pattern": "^FloatingPanelController\\.addPanel\\(toParent:"},
+    {"pattern": "^FloatingPanelController\\.track\\(scrollView:\\)$", "full": true},
+    {"pattern": "^FloatingPanelController\\.move\\(to:"},
+    {"pattern": "^FloatingPanelControllerDelegate$"},
+    {"pattern": "^FloatingPanelLayout$"}
+  ],
+  "WhatsNewKit": [
+    {"pattern": "^WhatsNew\\.init\\("},
+    {"pattern": "^WhatsNew\\.Feature\\.init\\("},
+    {"pattern": "^WhatsNewViewController\\.init\\(whatsNew:"}
+  ],
+  "Mantis": [
+    {"pattern": "^cropViewController\\(image:"},
+    {"pattern": "^CropViewController\\.crop\\(\\)$"},
+    {"pattern": "^CropViewController\\.delegate$"},
+    {"pattern": "^CropViewControllerDelegate$"},
+    {"pattern": "^Config\\.init\\(\\)$"}
+  ],
+  "Kingfisher": [
+    {"pattern": "^KingfisherManager\\.shared$"},
+    {"pattern": "^KingfisherManager\\.retrieveImage\\(with:"},
+    {"pattern": "^KingfisherWrapper\\.setImage\\(with:"},
+    {"pattern": "^ImageCache\\.default$"},
+    {"pattern": "^ImageCache\\.clearCache\\("},
+    {"pattern": "^ImageDownloader\\.downloadImage\\(with:"}
+  ],
+  "Alamofire": [
+    {"pattern": "^Session\\.default$"},
+    {"pattern": "^Session\\.request\\(_:method:"},
+    {"pattern": "^DataRequest\\.validate\\("},
+    {"pattern": "^DataRequest\\.responseData\\("},
+    {"pattern": "^DataRequest\\.responseString\\("},
+    {"pattern": "^Session\\.download\\("},
+    {"pattern": "^Session\\.request\\(_:method:parameters:encoding:headers:", "minArgs": 5},
+    {"pattern": "^Session\\.download\\(_:method:parameters:encoding:headers:", "minArgs": 5}
+  ],
+  "Nuke": [
+    {"pattern": "^ImagePipeline\\.shared$"},
+    {"pattern": "^ImageRequest\\.init\\(url:"},
+    {"pattern": "^ImagePipeline\\.image\\(for:\\)$", "full": true},
+    {"pattern": "^ImagePipeline\\.loadImage\\(with:completion:\\)$", "full": true},
+    {"pattern": "^loadImage\\(with:options:into:completion:\\)$"},
+    {"pattern": "^LazyImageView\\.url$"}
+  ],
+  "Auth0": [
+    {"pattern": "^webAuth\\("},
+    {"pattern": "^authentication\\("},
+    {"pattern": "^WebAuth\\.scope\\("},
+    {"pattern": "^WebAuth\\.audience\\("},
+    {"pattern": "^WebAuth\\.start\\("},
+    {"pattern": "^WebAuth\\.logout\\("},
+    {"pattern": "^Authentication\\.login\\("},
+    {"pattern": "^Authentication\\.renew\\("},
+    {"pattern": "^Authentication\\.userInfo\\("},
+    {"pattern": "^CredentialsManager\\.init\\(authentication:"},
+    {"pattern": "^CredentialsManager\\.store\\(credentials:\\)$", "full": true},
+    {"pattern": "^CredentialsManager\\.credentials\\("},
+    {"pattern": "^Credentials\\.accessToken$"}
+  ],
+  "KeychainAccess": [
+    {"pattern": "^Keychain\\.init\\(service:\\)$", "full": true},
+    {"pattern": "^Keychain\\.get\\(_:ignoringAttributeSynchronizable:\\)$"},
+    {"pattern": "^Keychain\\.getString\\("},
+    {"pattern": "^Keychain\\.getData\\("},
+    {"pattern": "^Keychain\\.set\\(_:key:"},
+    {"pattern": "^Keychain\\.remove\\("}
+  ],
+  "Mixpanel": [
+    {"pattern": "^Mixpanel\\.initialize\\(token:"},
+    {"pattern": "^Mixpanel\\.mainInstance\\(\\)$"},
+    {"pattern": "^MixpanelInstance\\.track\\(event:properties:\\)$", "full": true},
+    {"pattern": "^MixpanelInstance\\.identify\\(distinctId:"},
+    {"pattern": "^MixpanelInstance\\.registerSuperProperties\\(", "full": true},
+    {"pattern": "^MixpanelInstance\\.flush\\("},
+    {"pattern": "^People\\.set\\(properties:\\)$", "full": true}
+  ],
+  "_optional": {
+    "_comment": "Libraries generated only by `scripts/verify.sh --sdks`: the binary / Objective-C SDKs of corpus-binary.json and the vendor SDKs of corpus-extra.json (their patterns: reference/measurement/extra/entry-points.json). Without a report they are listed as not run and left out of the totals; with one they count like every other library.",
+    "libraries": [
+      "GoogleMaps",
+      "AppsFlyer",
+      "OneSignal",
+      "Firebase",
+      "GoogleSignIn",
+      "Facebook",
+      "Mapbox",
+      "Intercom"
+    ]
+  },
+  "GoogleMaps": [
+    {"pattern": "^GMSServices\\.provideAPIKey\\(_:\\)$", "full": true},
+    {"pattern": "^GMSMapView\\.init\\(options:\\)$", "full": true},
+    {"pattern": "^GMSMapViewOptions\\.camera$"},
+    {"pattern": "^GMSCameraPosition\\.camera\\(withLatitude:longitude:zoom:\\)$", "full": true},
+    {"pattern": "^GMSMarker\\.init\\(position:\\)$", "full": true},
+    {"pattern": "^GMSOverlay\\.map$"},
+    {"pattern": "^GMSMapView\\.delegate$"},
+    {"pattern": "^GMSMapViewDelegate$"},
+    {"pattern": "^GMSMapViewOptions\\.init\\(\\)$"}
+  ],
+  "AppsFlyer": [
+    {"pattern": "^AppsFlyerLib\\.shared\\(\\)$"},
+    {"pattern": "^AppsFlyerLib\\.initialize\\(devKey:appId:\\)$", "full": true},
+    {"pattern": "^AppsFlyerLib\\.start\\(\\)$"},
+    {"pattern": "^AppsFlyerLib\\.start\\(completionHandler:\\)$", "full": true},
+    {"pattern": "^AppsFlyerLib\\.delegate$"},
+    {"pattern": "^AppsFlyerLibDelegate$"},
+    {"pattern": "^AppsFlyerLib\\.logEvent\\(_:withValues:\\)$", "full": true},
+    {"pattern": "^AppsFlyerLib\\.customerUserID$"}
+  ],
+  "OneSignal": [
+    {"pattern": "^OneSignal\\.initialize\\(_:withLaunchOptions:\\)$", "full": true},
+    {"pattern": "^OneSignal\\.Notifications$"},
+    {"pattern": "^OSNotifications\\.requestPermission\\(_:fallbackToSettings:\\)$", "full": true},
+    {"pattern": "^OSNotifications\\.addClickListener\\(_:\\)$", "full": true},
+    {"pattern": "^OneSignal\\.login\\(_:\\)$", "full": true},
+    {"pattern": "^OneSignal\\.User$"},
+    {"pattern": "^OSUser\\.addTag\\(key:value:\\)$", "full": true},
+    {"pattern": "^OSDebug\\.setLogLevel\\(_:\\)$", "full": true},
+    {"pattern": "^OneSignal\\.Debug$"},
+    {"pattern": "^OSUser\\.pushSubscription$"},
+    {"pattern": "^OSPushSubscription\\.optIn\\(\\)$"}
+  ],
+  "Firebase": [
+    {"pattern": "^FirebaseApp\\.configure\\(\\)$"},
+    {"pattern": "^Messaging\\.messaging\\(\\)$"},
+    {"pattern": "^Messaging\\.delegate$"},
+    {"pattern": "^MessagingDelegate$"},
+    {"pattern": "^Messaging\\.token\\(completion:\\)$", "full": true},
+    {"pattern": "^Messaging\\.apnsToken$"},
+    {"pattern": "^Analytics\\.logEvent\\(_:parameters:\\)$", "full": true},
+    {"pattern": "^Auth\\.auth\\(\\)$"},
+    {"pattern": "^Auth\\.signIn\\(withEmail:password:completion:\\)$", "full": true},
+    {"pattern": "^Auth\\.addStateDidChangeListener\\(_:\\)$", "full": true}
+  ],
+  "GoogleSignIn": [
+    {"pattern": "^GIDSignIn\\.sharedInstance$"},
+    {"pattern": "^GIDConfiguration\\.init\\(clientID:\\)$", "full": true},
+    {"pattern": "^GIDSignIn\\.configuration$"},
+    {"pattern": "^GIDSignIn\\.signIn\\(withPresenting:completion:\\)$", "full": true},
+    {"pattern": "^GIDSignIn\\.handle\\(_:\\)$", "full": true},
+    {"pattern": "^GIDSignIn\\.restorePreviousSignIn\\(completion:\\)$", "full": true},
+    {"pattern": "^GIDSignInResult\\.user$"},
+    {"pattern": "^GIDGoogleUser\\.idToken$"},
+    {"pattern": "^GIDSignInButton\\.init\\(frame:\\)$"}
+  ],
+  "Facebook": [
+    {"pattern": "^ApplicationDelegate\\.shared$"},
+    {"pattern": "^ApplicationDelegate\\.application\\(_:didFinishLaunchingWithOptions:\\)$", "full": true},
+    {"pattern": "^ApplicationDelegate\\.application\\(_:open:options:\\)$", "full": true},
+    {"pattern": "^Settings\\.shared$"},
+    {"pattern": "^Settings\\.appID$"},
+    {"pattern": "^Settings\\.clientToken$"},
+    {"pattern": "^AppEvents\\.logEvent\\(_:parameters:\\)$", "full": true},
+    {"pattern": "^LoginManager\\.logIn\\(permissions:from:handler:\\)$", "full": true},
+    {"pattern": "^FBLoginButton\\.init\\(frame:\\)$"},
+    {"pattern": "^AccessToken\\.current$"}
+  ],
+  "Mapbox": [
+    {"pattern": "^MapView\\.init\\(frame:mapInitOptions:\\)$", "full": true},
+    {"pattern": "^MapInitOptions\\.init\\(mapOptions:cameraOptions:", "minArgs": 2},
+    {"pattern": "^MapboxOptions\\.accessToken$"},
+    {"pattern": "^MapboxMap\\.setCamera\\(to:\\)$", "full": true},
+    {"pattern": "^MapboxMap\\.loadStyle\\(_:transition:reloadPolicy:completion:\\)$", "full": true},
+    {"pattern": "^MapboxMap\\.onMapLoaded$"},
+    {"pattern": "^AnnotationOrchestrator\\.makePointAnnotationManager\\(id:"},
+    {"pattern": "^PointAnnotation\\.init\\(id:coordinate:isSelected:isDraggable:\\)$"},
+    {"pattern": "^PointAnnotationManager\\.annotations$"}
+  ],
+  "Intercom": [
+    {"pattern": "^Intercom\\.setApiKey\\(_:forAppId:\\)$", "full": true},
+    {"pattern": "^Intercom\\.loginUnidentifiedUser\\(completion:\\)$", "full": true},
+    {"pattern": "^Intercom\\.loginUser\\(with:completion:\\)$", "full": true},
+    {"pattern": "^ICMUserAttributes\\.init\\(\\)$"},
+    {"pattern": "^Intercom\\.present\\(\\)$"},
+    {"pattern": "^Intercom\\.logEvent\\(withName:metaData:\\)$", "full": true},
+    {"pattern": "^Intercom\\.setDeviceToken\\(_:failure:\\)$", "full": true},
+    {"pattern": "^Intercom\\.handlePushNotification\\(_:\\)$", "full": true}
+  ]
+}

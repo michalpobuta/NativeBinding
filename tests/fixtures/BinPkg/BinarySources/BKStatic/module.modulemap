@@ -1,0 +1,5 @@
+framework module BKStatic {
+  umbrella header "BKStatic.h"
+  export *
+  module * { export * }
+}

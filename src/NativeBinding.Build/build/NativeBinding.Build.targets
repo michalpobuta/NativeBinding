@@ -1,0 +1,372 @@
+<Project>
+  <PropertyGroup>
+    <_NativeBindingTargetsImported>true</_NativeBindingTargetsImported>
+    <NativeBindingCacheDir Condition="'$(NativeBindingCacheDir)' == ''">$(NATIVEBINDING_CACHE_DIR)</NativeBindingCacheDir>
+    <!-- the user's cache folder of the build host: macOS ~/Library/Caches, Windows %LOCALAPPDATA%, Linux $XDG_CACHE_HOME
+         or ~/.cache. One definition for the iOS and the Android side; the same rule as AndroidHost.DefaultCacheDir in
+         nbtool (used when nbtool runs from the command line). -->
+    <NativeBindingCacheDir Condition="'$(NativeBindingCacheDir)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Caches/NativeBinding</NativeBindingCacheDir>
+    <NativeBindingCacheDir Condition="'$(NativeBindingCacheDir)' == '' and $([MSBuild]::IsOSPlatform('Windows')) and '$(LOCALAPPDATA)' != ''">$(LOCALAPPDATA)\NativeBinding</NativeBindingCacheDir>
+    <NativeBindingCacheDir Condition="'$(NativeBindingCacheDir)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">$(USERPROFILE)\AppData\Local\NativeBinding</NativeBindingCacheDir>
+    <NativeBindingCacheDir Condition="'$(NativeBindingCacheDir)' == '' and '$(XDG_CACHE_HOME)' != ''">$(XDG_CACHE_HOME)/NativeBinding</NativeBindingCacheDir>
+    <NativeBindingCacheDir Condition="'$(NativeBindingCacheDir)' == '' and '$(HOME)' != ''">$(HOME)/.cache/NativeBinding</NativeBindingCacheDir>
+    <NativeBindingDotnet Condition="'$(NativeBindingDotnet)' == ''">$(DOTNET_HOST_PATH)</NativeBindingDotnet>
+    <NativeBindingDotnet Condition="'$(NativeBindingDotnet)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">$(NetCoreRoot)dotnet.exe</NativeBindingDotnet>
+    <NativeBindingDotnet Condition="'$(NativeBindingDotnet)' == ''">$(NetCoreRoot)dotnet</NativeBindingDotnet>
+    <!-- where SwiftPM looks for credentials: netrc (default) or keychain (Xcode's default; can wait for a keychain prompt) -->
+    <NativeBindingPackageAuthorization Condition="'$(NativeBindingPackageAuthorization)' == ''">netrc</NativeBindingPackageAuthorization>
+    <!-- One lock file per project for both platforms; commit it. Section "ios": the resolved Swift package graph of
+         every declaration (docs/research/build-layer-hardening.md, A3). Section "android": the resolved Maven closure of
+         every declaration and the SHA-256 of every downloaded file. Each side rewrites only its own section.
+         NativeBindingUseLockFile=false: no lock file is read or written. -->
+    <NativeBindingLockFile Condition="'$(NativeBindingLockFile)' == ''">$(MSBuildProjectDirectory)/NativeBinding.lock.json</NativeBindingLockFile>
+    <_NBLockFile Condition="'$(NativeBindingUseLockFile)' != 'false'">$(NativeBindingLockFile)</_NBLockFile>
+    <!-- update: write missing or stale records (default); locked: never write, a missing or stale record is an error (CI) -->
+    <NativeBindingLockMode Condition="'$(NativeBindingLockMode)' == ''">update</NativeBindingLockMode>
+  </PropertyGroup>
+
+  <!--
+    Runs before reference resolution, only for the iOS target platform (other target frameworks of a multi-targeted
+    project never enter this target). For each declared package nbtool computes the cache key and either uses the cache
+    entry or generates it (under a lock). The binding assembly is added as a Reference; its sidecar
+    <Id>.Binding.resources.zip (the xcframework) is picked up by the iOS SDK's native-reference handling.
+    Design-time builds (DesignTimeBuild=true) only look the cache up: never generation, no error on a miss, their own state
+    directory (a design-time build running next to a real one must not replace the real one's result files).
+    The arguments go to nbtool through a file, one "name=value" per line: no shell sees project paths or item values.
+  -->
+  <Target Name="NativeBindingResolve"
+          BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(TargetPlatformIdentifier)' == 'ios' and '@(NativeBindingSwiftPackage)' != ''">
+    <PropertyGroup>
+      <_NBStateDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'nativebinding'))</_NBStateDir>
+      <_NBStateDir Condition="'$(DesignTimeBuild)' == 'true'">$([MSBuild]::NormalizeDirectory('$(_NBStateDir)', 'design-time'))</_NBStateDir>
+      <!-- the native configuration: Debug only for the app's Debug configuration, Release (optimized, DEBUG undefined)
+           for every other one, so a Release, App Store or custom configuration never ships Debug Swift code -->
+      <_NBConfiguration>$(NativeBindingConfiguration)</_NBConfiguration>
+      <_NBConfiguration Condition="'$(_NBConfiguration)' == '' and '$(Configuration)' == 'Debug'">Debug</_NBConfiguration>
+      <_NBConfiguration Condition="'$(_NBConfiguration)' == ''">Release</_NBConfiguration>
+    </PropertyGroup>
+    <!-- Microsoft.iOS.dll as the SDK resolved it from the targeting pack (ResolveTargetingPackAssets has run: it is a
+         dependency of ResolveAssemblyReferences); no private SDK properties, no fallback path -->
+    <ItemGroup>
+      <_NBIosRef Include="@(Reference)" Condition="'%(Reference.FrameworkReferenceName)' == 'Microsoft.iOS' and '%(Filename)' == 'Microsoft.iOS'" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_NBIosRefPath>@(_NBIosRef->'%(FullPath)')</_NBIosRefPath>
+      <_NBIosPackVersion>@(_NBIosRef->'%(FrameworkReferenceVersion)')</_NBIosPackVersion>
+    </PropertyGroup>
+    <!-- "name=value" lines; Escape keeps a ';' in a path from splitting the line -->
+    <ItemGroup>
+      <_NBArg Include="$([MSBuild]::Escape('project-dir=$(MSBuildProjectDirectory)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('state-dir=$(_NBStateDir)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('cache-dir=$(NativeBindingCacheDir)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('tfm=$(TargetFramework)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('rid=$(RuntimeIdentifier)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('min-ios=$(SupportedOSPlatformVersion)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('sdk-version=$(NETCoreSdkVersion)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('ios-pack-version=$(_NBIosPackVersion)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('ios-ref=$(_NBIosRefPath)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('dotnet=$(NativeBindingDotnet)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('package-auth=$(NativeBindingPackageAuthorization)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('configuration=$(_NBConfiguration)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('lock-file=$(_NBLockFile)'))" />
+      <_NBArg Include="$([MSBuild]::Escape('lock-mode=$(NativeBindingLockMode)'))" />
+      <_NBArg Include="lookup-only=true" Condition="'$(DesignTimeBuild)' == 'true'" />
+      <!-- SwiftAdditions: a directory (relative to the project) with the developer's own Swift sources, compiled with the
+           package and bound into the same binding (docs/reference-ios.md, "When something is not bound") -->
+      <_NBArg Include="@(NativeBindingSwiftPackage->'package=%(Identity)|%(Version)|%(Products)|%(Id)|%(Modules)|%(SwiftAdditions)')" />
+    </ItemGroup>
+    <MakeDir Directories="$(_NBStateDir)" />
+    <!-- results of an earlier run must never be read as this run's -->
+    <Delete Files="$(_NBStateDir)errors.txt;$(_NBStateDir)references.txt;$(_NBStateDir)messages.txt;$(_NBStateDir)resources.txt;$(_NBStateDir)warnings.txt" />
+    <WriteLinesToFile File="$(_NBStateDir)args.txt" Lines="@(_NBArg)" Overwrite="true" />
+    <PropertyGroup>
+      <_NBShDotnet>$(NativeBindingDotnet.Replace('\','\\').Replace('"','\"').Replace('$','\$').Replace('`','\`'))</_NBShDotnet>
+      <_NBShTool>$(NativeBindingToolPath.Replace('\','\\').Replace('"','\"').Replace('$','\$').Replace('`','\`'))</_NBShTool>
+      <_NBShArgs>$(_NBStateDir.Replace('\','\\').Replace('"','\"').Replace('$','\$').Replace('`','\`'))args.txt</_NBShArgs>
+    </PropertyGroup>
+    <Exec Command="&quot;$(_NBShDotnet)&quot; &quot;$(_NBShTool)&quot; resolve --args-file &quot;$(_NBShArgs)&quot;"
+          IgnoreExitCode="true"
+          IgnoreStandardErrorWarningFormat="true"
+          StandardOutputImportance="normal"
+          StandardErrorImportance="normal">
+      <Output TaskParameter="ExitCode" PropertyName="_NBExitCode" />
+    </Exec>
+    <!-- One MSBuild error per failed package, from errors.txt ("CODE|last|text"). Exec does not parse the output: it would
+         add MSB3073/MSB3077 next to each error. All but the last error continue, the last one stops the build. -->
+    <ReadLinesFromFile File="$(_NBStateDir)errors.txt" Condition="Exists('$(_NBStateDir)errors.txt')">
+      <Output TaskParameter="Lines" ItemName="_NBErrorLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_NBError Include="@(_NBErrorLine)" Condition="'@(_NBErrorLine)' != ''"
+                Code="$([System.String]::Copy('%(_NBErrorLine.Identity)').Substring(0, 6))"
+                Last="$([System.String]::Copy('%(_NBErrorLine.Identity)').Substring(7, 1))"
+                Text="$([System.String]::Copy('%(_NBErrorLine.Identity)').Substring(9))" />
+    </ItemGroup>
+    <Error Code="%(_NBError.Code)" Text="%(_NBError.Text)" File="NativeBinding" Condition="'@(_NBError)' != '' and '%(_NBError.Last)' == '0'" ContinueOnError="ErrorAndContinue" />
+    <Error Code="%(_NBError.Code)" Text="%(_NBError.Text)" File="NativeBinding" Condition="'@(_NBError)' != '' and '%(_NBError.Last)' == '1'" />
+    <Error Code="NB1000" Condition="'@(_NBError)' == '' and ('$(_NBExitCode)' != '0' or !Exists('$(_NBStateDir)references.txt'))"
+           Text="nbtool resolve exited with code $(_NBExitCode) without reporting an error (it may not have started: NativeBindingDotnet is '$(NativeBindingDotnet)'); its output is in the build log at normal verbosity." File="NativeBinding" />
+    <ReadLinesFromFile File="$(_NBStateDir)references.txt" Condition="Exists('$(_NBStateDir)references.txt')">
+      <Output TaskParameter="Lines" ItemName="_NBReference" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(_NBStateDir)messages.txt" Condition="Exists('$(_NBStateDir)messages.txt') and '$(DesignTimeBuild)' != 'true'">
+      <Output TaskParameter="Lines" ItemName="_NBMessage" />
+    </ReadLinesFromFile>
+    <Message Importance="high" Text="%(_NBMessage.Identity)" Condition="'@(_NBMessage)' != ''" />
+    <!-- "CODE|text": NB1011, a declaration of the SwiftAdditions that is not bound (the developer expects it in C#) -->
+    <ReadLinesFromFile File="$(_NBStateDir)warnings.txt" Condition="Exists('$(_NBStateDir)warnings.txt') and '$(DesignTimeBuild)' != 'true'">
+      <Output TaskParameter="Lines" ItemName="_NBWarningLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_NBWarning Include="@(_NBWarningLine)" Condition="'@(_NBWarningLine)' != ''"
+                  Code="$([System.String]::Copy('%(_NBWarningLine.Identity)').Substring(0, 6))"
+                  Text="$([System.String]::Copy('%(_NBWarningLine.Identity)').Substring(7))" />
+    </ItemGroup>
+    <Warning Code="%(_NBWarning.Code)" Text="%(_NBWarning.Text)" File="NativeBinding" Condition="'@(_NBWarning)' != ''" />
+    <ReadLinesFromFile File="$(_NBStateDir)resources.txt" Condition="Exists('$(_NBStateDir)resources.txt')">
+      <Output TaskParameter="Lines" ItemName="_NBResourceLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <Reference Include="@(_NBReference)" Private="true" NativeBinding="true" />
+      <!-- SwiftPM resource bundles of the bindings, as the app's own resources at the root of the app bundle ("file|logical name") -->
+      <BundleResource Include="$([System.String]::Copy('%(_NBResourceLine.Identity)').Split('|')[0])"
+                      LogicalName="$([System.String]::Copy('%(_NBResourceLine.Identity)').Split('|')[1])"
+                      NativeBinding="true" Condition="'@(_NBResourceLine)' != ''" />
+    </ItemGroup>
+  </Target>
+  <!--
+    Android: NativeBindingMavenDependency items, only for the Android target platform.
+
+    Plan (NativeBindingMavenPlan): nbtool resolves the dependency closure of each declaration (cached per declaration)
+    and maps every module to a Microsoft binding package (pinned snapshot in nbtool) or to a bundled artifact. The
+    Microsoft packages must be restored with the app, but NuGet evaluates projects for restore without the targets of
+    packages (ExcludeRestorePackageImports), so these targets cannot add PackageReference items to a restore. nbtool
+    therefore writes them into obj/<project file>.nativebinding.<tfm>.g.props, which Microsoft.Common.props imports in
+    every evaluation, the restore one included (ImportProjectExtensionProps). Before the build reads project.assets.json
+    (NativeBindingMavenEnsureRestored), nbtool checks that every planned package is in it; when one is missing (the first
+    build after adding NativeBinding.Build or a declaration), the project is restored once more and the build continues
+    with the new assets. Build (NativeBindingMavenResolve): the binding of the bundled artifacts is generated (cached,
+    under a lock) and added as a Reference; the Android SDK packs its sidecar <Id>.Binding.aar. When the declared
+    library has a Microsoft package, that package is referenced and nothing is generated.
+    Design-time builds only look the cache up.
+  -->
+  <Target Name="NativeBindingMavenPlan"
+          Condition="'$(TargetPlatformIdentifier)' == 'android' and '@(NativeBindingMavenDependency)' != ''">
+    <PropertyGroup>
+      <_NBAStateDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'nativebinding', '$(TargetFramework)'))</_NBAStateDir>
+      <_NBAPropsFile>$(MSBuildProjectExtensionsPath)$(MSBuildProjectFile).nativebinding.$(TargetFramework).g.props</_NBAPropsFile>
+      <_NBALookupOnly Condition="'$(DesignTimeBuild)' == 'true'">--lookup-only</_NBALookupOnly>
+      <_NBADeclarations>@(NativeBindingMavenDependency->'--declare &quot;%(Identity)|%(Version)|%(Repository)|%(Id)|%(Exclude)|%(MicrosoftPackage)|%(JavaAdditions)&quot;', ' ')</_NBADeclarations>
+      <!-- every Android target framework of the project: the lock file keeps a record while one of them declares it -->
+      <_NBATargetFrameworks>$(TargetFrameworks)</_NBATargetFrameworks>
+      <_NBATargetFrameworks Condition="'$(_NBATargetFrameworks)' == ''">$(TargetFramework)</_NBATargetFrameworks>
+    </PropertyGroup>
+    <Exec Command="&quot;$(NativeBindingDotnet)&quot; &quot;$(NativeBindingToolPath)&quot; android-resolve --mode restore --project-dir &quot;$(MSBuildProjectDirectory)&quot; --lock-file &quot;$(_NBLockFile)&quot; --lock-mode &quot;$(NativeBindingLockMode)&quot; --target-frameworks &quot;$(_NBATargetFrameworks)&quot; --state-dir &quot;$(_NBAStateDir)&quot; --cache-dir &quot;$(NativeBindingCacheDir)&quot; --tfm &quot;$(TargetFramework)&quot; --props-file &quot;$(_NBAPropsFile)&quot; $(_NBALookupOnly) $(_NBADeclarations)"
+          IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="normal" StandardErrorImportance="normal">
+      <Output TaskParameter="ExitCode" PropertyName="_NBAExitCode" />
+    </Exec>
+    <ReadLinesFromFile File="$(_NBAStateDir)restore-errors.txt" Condition="Exists('$(_NBAStateDir)restore-errors.txt')">
+      <Output TaskParameter="Lines" ItemName="_NBARestoreErrorLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_NBARestoreError Include="@(_NBARestoreErrorLine)" Condition="'@(_NBARestoreErrorLine)' != ''"
+                        Code="$([System.String]::Copy('%(_NBARestoreErrorLine.Identity)').Substring(0, 6))"
+                        Last="$([System.String]::Copy('%(_NBARestoreErrorLine.Identity)').Substring(7, 1))"
+                        Text="$([System.String]::Copy('%(_NBARestoreErrorLine.Identity)').Substring(9))" />
+    </ItemGroup>
+    <Error Code="%(_NBARestoreError.Code)" Text="%(_NBARestoreError.Text)" File="NativeBinding" Condition="'@(_NBARestoreError)' != '' and '%(_NBARestoreError.Last)' == '0'" ContinueOnError="ErrorAndContinue" />
+    <Error Code="%(_NBARestoreError.Code)" Text="%(_NBARestoreError.Text)" File="NativeBinding" Condition="'@(_NBARestoreError)' != '' and '%(_NBARestoreError.Last)' == '1'" />
+    <Error Code="NB2000" Condition="'$(_NBAExitCode)' != '0' and '@(_NBARestoreError)' == ''"
+           Text="nbtool android-resolve (plan) exited with code $(_NBAExitCode) without reporting an error; its output is in the build log at normal verbosity." File="NativeBinding" />
+  </Target>
+
+  <!-- Android needs the SDK form (see Sdk/Sdk.props): with a PackageReference alone, every restore would drop the
+       Microsoft packages the declarations need. -->
+  <Target Name="NativeBindingMavenRequiresSdk" BeforeTargets="NativeBindingMavenPlan"
+          Condition="'$(TargetPlatformIdentifier)' == 'android' and '@(NativeBindingMavenDependency)' != '' and '$(_NativeBindingSdk)' != 'true'">
+    <Error Code="NB2010" File="NativeBinding"
+           Text="NativeBindingMavenDependency needs NativeBinding.Build as an MSBuild SDK: replace the PackageReference with &lt;Sdk Name=&quot;NativeBinding.Build&quot; Version=&quot;$(NativeBindingVersion)&quot; /&gt; (NuGet restores a project without the targets of its packages, so a package cannot add the Microsoft binding packages the Maven closure needs)." />
+  </Target>
+
+  <!-- In the SDK form these targets are imported in NuGet's restore evaluation too (an SDK's files are not package
+       imports), so the plan runs before NuGet collects the PackageReferences and the Microsoft packages are part of the
+       very first restore. The items replace the ones the generated props file may have added. -->
+  <Target Name="NativeBindingMavenRestorePackages"
+          BeforeTargets="CollectPackageReferences"
+          DependsOnTargets="NativeBindingMavenPlan"
+          Condition="'$(TargetPlatformIdentifier)' == 'android' and '@(NativeBindingMavenDependency)' != '' and '$(_NativeBindingSdk)' == 'true'">
+    <ReadLinesFromFile File="$(_NBAStateDir)packages.txt" Condition="Exists('$(_NBAStateDir)packages.txt')">
+      <Output TaskParameter="Lines" ItemName="_NBAPackageLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_NBAPackage Include="$([System.String]::Copy('%(_NBAPackageLine.Identity)').Split('|')[0])"
+                   Version="$([System.String]::Copy('%(_NBAPackageLine.Identity)').Split('|')[1])"
+                   Condition="'@(_NBAPackageLine)' != ''" />
+      <!-- the generated props of an earlier plan may name packages this plan no longer needs: every reference it added
+           goes, then this plan's are added -->
+      <_NBAStale Include="@(PackageReference)" Condition="'%(PackageReference.NativeBinding)' == 'true'" />
+      <PackageReference Remove="@(_NBAStale)" />
+      <PackageReference Remove="@(_NBAPackage)" />
+      <PackageReference Include="@(_NBAPackage)" NativeBinding="true" />
+    </ItemGroup>
+  </Target>
+
+  <!-- No NativeBindingMavenDependency (any more) for this target framework: the references a generated props file of an
+       earlier plan adds are removed from the restore and the file is deleted, so that removed declarations leave no
+       Microsoft packages behind. -->
+  <Target Name="NativeBindingMavenNoDeclarations"
+          BeforeTargets="CollectPackageReferences"
+          Condition="'$(TargetPlatformIdentifier)' == 'android' and '@(NativeBindingMavenDependency)' == '' and '$(_NativeBindingSdk)' == 'true'">
+    <PropertyGroup>
+      <_NBAStalePropsFile>$(MSBuildProjectExtensionsPath)$(MSBuildProjectFile).nativebinding.$(TargetFramework).g.props</_NBAStalePropsFile>
+    </PropertyGroup>
+    <ItemGroup>
+      <_NBAStale Include="@(PackageReference)" Condition="'%(PackageReference.NativeBinding)' == 'true'" />
+      <PackageReference Remove="@(_NBAStale)" />
+    </ItemGroup>
+    <Message Importance="high" Condition="Exists('$(_NBAStalePropsFile)')" Text="NativeBinding: no NativeBindingMavenDependency for $(TargetFramework) any more; the Microsoft packages of the earlier declarations are removed ($(_NBAStalePropsFile) deleted)" />
+    <Delete Files="$(_NBAStalePropsFile)" Condition="Exists('$(_NBAStalePropsFile)')" />
+  </Target>
+
+  <Target Name="NativeBindingMavenEnsureRestored"
+          BeforeTargets="ResolvePackageAssets"
+          DependsOnTargets="NativeBindingMavenPlan"
+          Condition="'$(TargetPlatformIdentifier)' == 'android' and '@(NativeBindingMavenDependency)' != '' and '$(DesignTimeBuild)' != 'true'">
+    <Exec Command="&quot;$(NativeBindingDotnet)&quot; &quot;$(NativeBindingToolPath)&quot; android-resolve --mode check --state-dir &quot;$(_NBAStateDir)&quot; --assets &quot;$(ProjectAssetsFile)&quot;"
+          IgnoreExitCode="true" StandardOutputImportance="normal">
+      <Output TaskParameter="ExitCode" PropertyName="_NBACheckExit" />
+    </Exec>
+    <Message Importance="high" Condition="'$(_NBACheckExit)' == '10'"
+             Text="NativeBinding: the Microsoft packages planned for the NativeBindingMavenDependency items are not restored yet; restoring once more." />
+    <MSBuild Condition="'$(_NBACheckExit)' == '10'" Projects="$(MSBuildProjectFullPath)" Targets="Restore"
+             Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" RemoveProperties="TargetFramework;RuntimeIdentifier" />
+    <Exec Condition="'$(_NBACheckExit)' == '10'" Command="&quot;$(NativeBindingDotnet)&quot; &quot;$(NativeBindingToolPath)&quot; android-resolve --mode check --after-second-restore --state-dir &quot;$(_NBAStateDir)&quot; --assets &quot;$(ProjectAssetsFile)&quot;"
+          IgnoreExitCode="true" StandardOutputImportance="high">
+      <Output TaskParameter="ExitCode" PropertyName="_NBACheckExit2" />
+    </Exec>
+    <Error Code="NB2008" Condition="'$(_NBACheckExit)' == '10' and '$(_NBACheckExit2)' == '10'" File="NativeBinding"
+           Text="the Microsoft packages planned for the NativeBindingMavenDependency items are still not in project.assets.json after a second restore (see the 'not in project.assets.json' lines of the build log)." />
+    <Error Code="NB2009" Condition="'$(_NBACheckExit)' == '10' and '$(_NBACheckExit2)' == '11'" File="NativeBinding"
+           Text="the Microsoft packages of the NativeBindingMavenDependency items were restored now; some carry MSBuild build files that only the next build imports (listed as 'restored now, with MSBuild build files' in the build log). Build again; later builds restore them in the normal restore." />
+  </Target>
+
+  <!-- _ResolveSdks, _ResolveAndroidTooling and _GetJavaPlatformJar (Android SDK targets, the order the SDK uses) give the JDK directory and android.jar: nbtool compiles the
+       facades with that javac and -proc:none; the JDK and the platform are part of the cache key -->
+  <Target Name="NativeBindingMavenResolve"
+          BeforeTargets="ResolveAssemblyReferences"
+          DependsOnTargets="_ResolveSdks;_ResolveAndroidTooling;_GetJavaPlatformJar"
+          Condition="'$(TargetPlatformIdentifier)' == 'android' and '@(NativeBindingMavenDependency)' != ''">
+    <PropertyGroup>
+      <_NBAStateDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'nativebinding'))</_NBAStateDir>
+      <_NBALookupOnly Condition="'$(DesignTimeBuild)' == 'true'">--lookup-only</_NBALookupOnly>
+      <_NBADeclarations>@(NativeBindingMavenDependency->'--declare &quot;%(Identity)|%(Version)|%(Repository)|%(Id)|%(Exclude)|%(MicrosoftPackage)|%(JavaAdditions)&quot;', ' ')</_NBADeclarations>
+    </PropertyGroup>
+    <!-- NB2003 also covers Java modules the app gets other than through NuGet packages: AndroidMavenLibrary items, and
+         AndroidLibrary items with JavaArtifact metadata (group:artifact:version), written as "group:artifact|what" lines;
+         and the modules that the bindings of referenced projects bundle (their nativebinding state directories) -->
+    <ItemGroup>
+      <_NBAOtherJava Include="@(AndroidMavenLibrary->'%(Identity)|the AndroidMavenLibrary item %(Identity)')" />
+      <_NBAOtherJava Include="@(AndroidLibrary->'%(JavaArtifact)|the AndroidLibrary item %(Filename)%(Extension)')" Condition="'%(AndroidLibrary.JavaArtifact)' != ''" />
+    </ItemGroup>
+    <MSBuild Projects="@(_MSBuildProjectReferenceExistent)" Targets="NativeBindingMavenStateDirectory" SkipNonexistentTargets="true"
+             Properties="%(_MSBuildProjectReferenceExistent.SetConfiguration); %(_MSBuildProjectReferenceExistent.SetPlatform); %(_MSBuildProjectReferenceExistent.SetTargetFramework)"
+             RemoveProperties="%(_MSBuildProjectReferenceExistent.GlobalPropertiesToRemove)$(_GlobalPropertiesToRemoveFromProjectReferences)"
+             Condition="'@(_MSBuildProjectReferenceExistent)' != '' and '$(DesignTimeBuild)' != 'true'">
+      <Output TaskParameter="TargetOutputs" ItemName="_NBAReferencedState" />
+    </MSBuild>
+    <WriteLinesToFile File="$(_NBAStateDir)other-java.txt" Lines="@(_NBAOtherJava)" Overwrite="true" />
+    <!-- Manifest placeholders (NB2018): values come only from Microsoft's AndroidManifestPlaceholders, which the SDK's
+         manifest merger applies to the library manifests too. nbtool gets only the names that have a non-empty value,
+         never a value. The pairs are split as the SDK's ManifestMerger task gets them (an array parameter: on unescaped
+         ';'; a %3B on the command line keeps two pairs in one, for the SDK as here). The characters that MSBuild or the
+         shell would interpret are blanked first (a name with one of them cannot match a placeholder), then each pair
+         becomes the text before its first '=' when a non-blank value follows it, else nothing. -->
+    <RemoveDuplicates Inputs="$(AndroidManifestPlaceholders)" Condition="'$(AndroidManifestPlaceholders)' != '' and '$(DesignTimeBuild)' != 'true'">
+      <Output TaskParameter="Filtered" ItemName="_NBAPlaceholderPair" />
+    </RemoveDuplicates>
+    <ItemGroup>
+      <_NBAPlaceholderSafe Include="@(_NBAPlaceholderPair->Replace(`'`, ` `)->Replace(`$`, ` `)->Replace(`%`, ` `)->Replace(`@`, ` `)->Replace(`*`, ` `)->Replace(`?`, ` `)->Replace('`', ` `)->Replace(`&quot;`, ` `)->Replace(`\`, ` `))" />
+      <_NBAPlaceholderName Include="$([System.Text.RegularExpressions.Regex]::Replace('%(_NBAPlaceholderSafe.Identity)', '^([^=]*)=[\s\S]*\S[\s\S]*$|^[\s\S]*$', '$1'))" Condition="'@(_NBAPlaceholderSafe)' != ''" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_NBAPlaceholderNames>@(_NBAPlaceholderName, ';')</_NBAPlaceholderNames>
+    </PropertyGroup>
+    <PropertyGroup>
+      <_NBAReferencedStateDirs>@(_NBAReferencedState)</_NBAReferencedStateDirs>
+    </PropertyGroup>
+    <Exec Command="&quot;$(NativeBindingDotnet)&quot; &quot;$(NativeBindingToolPath)&quot; android-resolve --mode build --project-dir &quot;$(MSBuildProjectDirectory)&quot; --lock-file &quot;$(_NBLockFile)&quot; --lock-mode &quot;$(NativeBindingLockMode)&quot; --android-libraries-file &quot;$(_NBAStateDir)other-java.txt&quot; --referenced-bindings &quot;$(_NBAReferencedStateDirs)&quot; --required-types &quot;$(NativeBindingAndroidRequiredTypes)&quot; --state-dir &quot;$(_NBAStateDir)&quot; --cache-dir &quot;$(NativeBindingCacheDir)&quot; --tfm &quot;$(TargetFramework)&quot; --min-sdk &quot;$(SupportedOSPlatformVersion)&quot; --sdk-version &quot;$(NETCoreSdkVersion)&quot; --android-pack-version &quot;$(AndroidNETSdkVersion)&quot; --java-home &quot;$(_JavaSdkDirectory)&quot; --platform-jar &quot;$(JavaPlatformJarPath)&quot; --assets &quot;$(ProjectAssetsFile)&quot; --packages-dir &quot;$(NuGetPackageRoot)&quot; --dotnet &quot;$(NativeBindingDotnet)&quot; --facades &quot;$(NativeBindingAndroidFacades)&quot; --manifest-placeholder-names &quot;$(_NBAPlaceholderNames)&quot; $(_NBALookupOnly) $(_NBADeclarations)"
+          IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="normal" StandardErrorImportance="normal">
+      <Output TaskParameter="ExitCode" PropertyName="_NBAExitCode" />
+    </Exec>
+    <ReadLinesFromFile File="$(_NBAStateDir)errors.txt" Condition="Exists('$(_NBAStateDir)errors.txt')">
+      <Output TaskParameter="Lines" ItemName="_NBAErrorLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_NBAError Include="@(_NBAErrorLine)" Condition="'@(_NBAErrorLine)' != ''"
+                 Code="$([System.String]::Copy('%(_NBAErrorLine.Identity)').Substring(0, 6))"
+                 Last="$([System.String]::Copy('%(_NBAErrorLine.Identity)').Substring(7, 1))"
+                 Text="$([System.String]::Copy('%(_NBAErrorLine.Identity)').Substring(9))" />
+    </ItemGroup>
+    <Error Code="%(_NBAError.Code)" Text="%(_NBAError.Text)" File="NativeBinding" Condition="'@(_NBAError)' != '' and '%(_NBAError.Last)' == '0'" ContinueOnError="ErrorAndContinue" />
+    <Error Code="%(_NBAError.Code)" Text="%(_NBAError.Text)" File="NativeBinding" Condition="'@(_NBAError)' != '' and '%(_NBAError.Last)' == '1'" />
+    <Error Code="NB2000" Condition="'$(_NBAExitCode)' != '0' and '@(_NBAError)' == ''"
+           Text="nbtool android-resolve exited with code $(_NBAExitCode) without reporting an error; its output is in the build log at normal verbosity." File="NativeBinding" />
+    <ReadLinesFromFile File="$(_NBAStateDir)references.txt" Condition="Exists('$(_NBAStateDir)references.txt')">
+      <Output TaskParameter="Lines" ItemName="_NBAReference" />
+    </ReadLinesFromFile>
+    <ReadLinesFromFile File="$(_NBAStateDir)messages.txt" Condition="Exists('$(_NBAStateDir)messages.txt') and '$(DesignTimeBuild)' != 'true'">
+      <Output TaskParameter="Lines" ItemName="_NBAMessage" />
+    </ReadLinesFromFile>
+    <Message Importance="high" Text="%(_NBAMessage.Identity)" Condition="'@(_NBAMessage)' != ''" />
+    <!-- "CODE|text": what the build should not pass silently (a Microsoft package older than the closure asks for, a
+         module left out, a type removed by the compile fallback, a download without a published checksum) -->
+    <ReadLinesFromFile File="$(_NBAStateDir)warnings.txt" Condition="Exists('$(_NBAStateDir)warnings.txt') and '$(DesignTimeBuild)' != 'true'">
+      <Output TaskParameter="Lines" ItemName="_NBAWarningLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_NBAWarning Include="@(_NBAWarningLine)" Condition="'@(_NBAWarningLine)' != ''"
+                   Code="$([System.String]::Copy('%(_NBAWarningLine.Identity)').Substring(0, 6))"
+                   Text="$([System.String]::Copy('%(_NBAWarningLine.Identity)').Substring(7))" />
+    </ItemGroup>
+    <Warning Code="%(_NBAWarning.Code)" Text="%(_NBAWarning.Text)" File="NativeBinding" Condition="'@(_NBAWarning)' != ''" />
+    <ItemGroup>
+      <Reference Include="@(_NBAReference)" Private="true" NativeBinding="true" />
+    </ItemGroup>
+  </Target>
+
+  <!-- JavaAdditions are compiled by nbtool into the binding (javac -proc:none). A .NET for Android app also takes every
+       **/*.java of its project folder as an AndroidJavaSource item (AutoImport.props) and compiles it into the app's own
+       jar, so additions inside the project folder would be two classes of one name (measured: d8 "Type
+       dev.nbexp.extras.GreeterExtras is defined multiple times"). Their sources are removed from AndroidJavaSource, matched
+       by full path, before any target of the SDK reads the items. -->
+  <Target Name="NativeBindingMavenAdditionsSources"
+          BeforeTargets="_CheckProjectItems;ResolveAssemblyReferences;_DetermineJavaLibrariesToCompile"
+          Condition="'$(TargetPlatformIdentifier)' == 'android' and '@(NativeBindingMavenDependency)' != ''">
+    <ItemGroup>
+      <_NBAJavaAdditionsDir Include="@(NativeBindingMavenDependency->'%(JavaAdditions)')" Condition="'%(NativeBindingMavenDependency.JavaAdditions)' != ''" />
+      <_NBAJavaAdditionsSource Include="%(_NBAJavaAdditionsDir.FullPath)/**/*.java" Condition="'@(_NBAJavaAdditionsDir)' != ''" />
+      <AndroidJavaSource Remove="@(_NBAJavaAdditionsSource)" MatchOnMetadata="FullPath" Condition="'@(_NBAJavaAdditionsSource)' != ''" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The nativebinding state directory of this project (its plans per declaration), for the NB2003 check of the
+       projects that reference it. -->
+  <Target Name="NativeBindingMavenStateDirectory" Returns="@(_NBAOwnStateDirectory)">
+    <ItemGroup>
+      <_NBAOwnStateDirectory Include="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'nativebinding'))"
+                             Condition="'$(TargetPlatformIdentifier)' == 'android' and '@(NativeBindingMavenDependency)' != ''" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Swift packages are bound for iOS only: say so for the other Apple platforms of a multi-targeted (MAUI) project,
+       whose shared code would otherwise fail with CS0246 and no explanation. Not for Android or Windows targets: a Swift
+       package cannot apply there, and a MAUI app that declares a Swift package and a Maven library would get the warning
+       in every Android build. (NB1009: the NB20xx range is the Android side's.) -->
+  <Target Name="NativeBindingOtherPlatforms"
+          BeforeTargets="ResolveAssemblyReferences"
+          Condition="('$(TargetPlatformIdentifier)' == 'maccatalyst' or '$(TargetPlatformIdentifier)' == 'macos' or '$(TargetPlatformIdentifier)' == 'tvos') and '@(NativeBindingSwiftPackage)' != '' and '$(DesignTimeBuild)' != 'true'">
+    <Warning Code="NB1009" File="NativeBinding"
+             Text="NativeBindingSwiftPackage items are bound for iOS only; the $(TargetFramework) target gets no binding (@(NativeBindingSwiftPackage->'%(Identity)', ', ')). Guard code that uses the bindings with #if IOS." />
+  </Target>
+</Project>

@@ -1,0 +1,7 @@
+<Project>
+  <!-- NativeBinding v2: every build output of the repository's own projects goes under .work/ -->
+  <PropertyGroup>
+    <BaseOutputPath>$(MSBuildThisFileDirectory).work/build/$(MSBuildProjectName)/bin/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory).work/build/$(MSBuildProjectName)/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

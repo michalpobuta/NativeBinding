@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- An Objective-C package declared in the project file, like a Swift one (tests/fixtures/ObjcPkg). -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-ios</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>true</ImplicitUsings>
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
+    <ApplicationId>dev.nbexp.objcdeclaredapp</ApplicationId>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UIKit scene lifecycle (iOS 27 SDK, MT7199): scene delegate and scene manifest shared with tests/apps -->
+    <Compile Include="../../apps/Scene.cs" />
+    <PartialAppManifest Include="../../apps/Scene.plist" />
+    <Compile Include="../DeclaredApp/Check.cs" />
+    <PackageReference Include="NativeBinding.Build" Version="0.1.0" PrivateAssets="all" />
+    <NativeBindingSwiftPackage Include="../../fixtures/ObjcPkg" Products="ObjcKit" Id="ObjcKit" />
+  </ItemGroup>
+</Project>

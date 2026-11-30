@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    NativeBinding.Build used as an MSBuild project SDK:  <Sdk Name="NativeBinding.Build" Version="0.1.0" />
+    Needed for NativeBindingMavenDependency (Android): NuGet evaluates a project for restore without the targets of its
+    packages and, since MSBuild 17.10, without obj/<project>.*.props, so a PackageReference'd package cannot add the
+    Microsoft binding packages a Maven closure needs to the restore. An SDK's props are imported in every evaluation,
+    the restore one included: this file imports the PackageReferences nbtool wrote for the declarations.
+  -->
+  <PropertyGroup>
+    <_NativeBindingSdk>true</_NativeBindingSdk>
+  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)../build/NativeBinding.Build.props" Condition="'$(_NativeBindingPropsImported)' != 'true'" />
+  <!-- outside restore Microsoft.Common.props has imported obj/<project>.*.props already (ImportProjectExtensionProps) -->
+  <Import Project="$(MSBuildProjectExtensionsPath)$(MSBuildProjectFile).nativebinding.*.g.props"
+          Condition="'$(ImportProjectExtensionProps)' != 'true' and '$(MSBuildProjectExtensionsPath)' != '' and Exists('$(MSBuildProjectExtensionsPath)')" />
+</Project>

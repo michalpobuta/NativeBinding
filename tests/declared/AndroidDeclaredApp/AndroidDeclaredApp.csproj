@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- NativeBinding.Build as an MSBuild SDK: required for NativeBindingMavenDependency (the restore must see the
+       Microsoft packages the Maven closure needs; see src/NativeBinding.Build/Sdk/Sdk.props) -->
+  <Sdk Name="NativeBinding.Build" Version="0.1.0" />
+  <!-- A plain .NET for Android app that declares a Maven library of our own (tests/fixtures/MavenRepo, built into
+       .work/android/m2-fixture by scripts/verify.py) with one item; the checks compare values computed in Java. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <ApplicationId>dev.nbexp.androiddeclared</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <!-- installed with plain adb by the test run: assemblies inside the APK -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+  <ItemGroup>
+    <NativeBindingMavenDependency Include="dev.nbexp.fixture:greeter" Version="1.0.0" Repository="../../../.work/android/m2-fixture" />
+    <!-- Kotlin coroutine shapes (suspend, Flow) written in Java; kotlinx.coroutines comes from Maven Central / Microsoft's packages -->
+    <NativeBindingMavenDependency Include="dev.nbexp.fixture:coroutines" Version="1.0.0" Repository="../../../.work/android/m2-fixture;Google;Central" />
+    <!-- a suspend function that needs only kotlin-stdlib: the facade without kotlinx.coroutines (no Job, no dispatcher) -->
+    <NativeBindingMavenDependency Include="dev.nbexp.fixture:plainsuspend" Version="1.0.0" Repository="../../../.work/android/m2-fixture;Google;Central" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../AndroidChecks/Checks.cs" Link="Checks.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project>
+  <!-- NativeBinding.Build: declare Swift packages in an iOS project and get generated .NET bindings during the build.
+
+       <NativeBindingSwiftPackage Include="https://github.com/guoyingtao/Mantis" Version="3.1.1" Products="Mantis" />
+       <NativeBindingSwiftPackage Include="../MyPackage" Products="MyLib" />          (local package: no Version)
+
+       Item metadata: Version (exact x.y.z, git only), Products (';'-separated, required), Id (optional: binding id and
+       namespace prefix '<Id>Binding'; default from the last URL/path segment).
+       Android (net*-android target frameworks; NativeBinding.Build must then be an MSBuild SDK,
+       <Sdk Name="NativeBinding.Build" Version="0.1.0" />, see Sdk/Sdk.props):
+       <NativeBindingMavenDependency Include="com.mixpanel.android:mixpanel-android" Version="8.13.0" />
+       Item metadata: Version (exact), Repository (Google, Central, an https URL or a local directory; ';'-separated;
+       default Google then Central), Id (default from the artifact id), Exclude (group:artifact;... removed from the closure).
+       A bundled library whose AndroidManifest.xml uses ${name} placeholders gets their values from the SDK's own
+       AndroidManifestPlaceholders property (name=value;...); NativeBinding checks only that each name has one (NB2018).
+
+       Properties: NativeBindingCacheDir (default $NATIVEBINDING_CACHE_DIR, else ~/Library/Caches/NativeBinding),
+       NativeBindingToolPath, NativeBindingDotnet. -->
+  <PropertyGroup>
+    <_NativeBindingPropsImported>true</_NativeBindingPropsImported>
+    <NativeBindingVersion>0.1.0</NativeBindingVersion>
+    <NativeBindingToolPath Condition="'$(NativeBindingToolPath)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../tools/net11.0/nbtool.dll'))</NativeBindingToolPath>
+  </PropertyGroup>
+</Project>

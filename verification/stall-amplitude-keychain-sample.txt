@@ -1,0 +1,75 @@
+# Amplitude 1.20.1, pass-1 xcodebuild with -packageAuthorizationProvider keychain (Xcode's default), sampled by nbtool
+# after 5 min without output (sample <pid> 3). Trimmed to the header, the main thread and the SwiftPM task; addresses removed.
+# nbtool's failure text: xcodebuild stalled (no output for 5 min) and was killed; last output: 'Checking out 1.3.3 of package ‘analytics-connector-ios’'; waiting for: SwiftPM is waiting for the keychain: it looks up credentials for a package or binary-artifact host (KeychainAuthorizationProvider -> SecItemCopyMatching blocked in securityd) (sample: logs/pass1-stall-sample.txt)
+
+Analysis of sampling xcodebuild (pid 47192) every 1 millisecond
+Process:         xcodebuild [47192]
+Load Address:    0x104980000
+Identifier:      xcodebuild
+Version:         16.0 (24737)
+Build Info:      IDEApplication-24909000000000000~2 (17E192)
+Code Type:       ARM64
+Platform:        macOS
+Target Type:     live task
+
+Date/Time:       2026-11-26 21:16:40.665 +0100
+Launch Time:     2026-11-26 21:11:36.805 +0100
+OS Version:      macOS 26.4 (25E246)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         65.7M
+Physical footprint (peak):  65.9M
+
+... main thread:
+    2330 Thread_29174849   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 2330 start  (in dyld) + 6992
+    +   2330 main  (in xcodebuild) + 512
+    +     2330 -[XcodebuildPreIDEHandler runWithArguments:]  (in xcodebuild) + 372
+    +       2330 -[XcodebuildPreIDEHandler loadXcode3ProjectSupportAndRunXcode3CommandLineBuildToolWithArguments:]  (in xcodebuild) + 164
+    +         2330 XcodeBuildMain  (in libxcodebuildLoader.dylib) + 632
+    +           2330 -[Xcode3CommandLineBuildTool run]  (in Xcode3Core) + 4668
+    +             2330 -[Xcode3CommandLineBuildTool _resolveInputOptionsWithTimingSection:]  (in Xcode3Core) + 15300
+    +               2330 -[Xcode3CommandLineBuildTool waitForRemoteSourcePackagesToFinishLoading]  (in Xcode3Core) + 216
+    +                 2330 +[DVTKVOConditionValidator waitForCondition:sourceObject:keyPathAffectingConditionBlock:timeout:]  (in DVTFoundation) + 280
+    +                   2330 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 532
+    +                     2330 __CFRunLoopRun  (in CoreFoundation) + 1188
+    +                       2330 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160
+    +                         2330 mach_msg  (in libsystem_kernel.dylib) + 24
+    +                           2330 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    +                             2330 mach_msg2_internal  (in libsystem_kernel.dylib) + 76
+    +                               2330 mach_msg2_trap  (in libsystem_kernel.dylib) + 8
+
+... SwiftPM task:
+    2330 Thread_29174854   DispatchQueue_18: com.apple.root.user-initiated-qos.cooperative  (concurrent)
+    + 2330 completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  (in libswift_Concurrency.dylib) + 1
+    +   2330 <deduplicated_symbol>  (in SwiftPM) + 1
+    +     2330 <deduplicated_symbol>  (in SwiftPM) + 1
+    +       2330 <deduplicated_symbol>  (in SwiftPM) + 1
+    +         2330 closure #1 in closure #4 in Workspace.BinaryArtifactsManager.fetch(_:artifactsDirectory:observabilityScope:)  (in SwiftPM) + 1
+    +           2330 Workspace.BinaryArtifactsManager.fetch(artifact:destination:observabilityScope:progress:)  (in SwiftPM) + 1
+    +             2330 Workspace.BinaryArtifactsManager.download(artifact:destination:observabilityScope:progress:)  (in SwiftPM) + 1
+    +               2330 HTTPClient.execute(_:observabilityScope:progress:)  (in SwiftPM) + 1724
+    +                 2330 <deduplicated_symbol>  (in SwiftPM) + 56
+    +                   2330 AuthorizationProvider.httpAuthorizationHeader@Sendable (for:)  (in SwiftPM) + 28
+    +                     2330 CompositeAuthorizationProvider.authentication(for:)  (in SwiftPM) + 176
+    +                       2330 protocol witness for AuthorizationProvider.authentication(for:) in conformance NetrcAuthorizationProvider  (in SwiftPM) + 20
+    +                         2330 KeychainAuthorizationProvider.authentication(for:)  (in SwiftPM) + 3352
+    +                           2330 KeychainAuthorizationProvider.get(protocolHostPort:created:modified:)  (in SwiftPM) + 1516
+    +                             2330 SecItemCopyMatching  (in Security) + 344
+    +                               2330 SecItemCopyMatching_osx(__CFDictionary const*, void const**)  (in Security) + 2120
+    +                                 2330 AddItemResults(__SecKeychainItem*, __SecIdentity*, SecItemParams*, __CFAllocator const*, __CFArray**, void const**)  (in Security) + 548
+    +                                   2330 SecKeychainItemCopyContent  (in Security) + 296
+    +                                     2330 Security::KeychainCore::ItemImpl::getContent(SecItemClass*, SecKeychainAttributeList*, unsigned int*, void**)  (in Security) + 744
+    +                                       2330 Security::KeychainCore::ItemImpl::getContent(Security::CssmClient::DbAttributes*, Security::CssmDataContainer*)  (in Security) + 572
+    +                                         2330 Security::CssmClient::SSDbUniqueRecordImpl::get(Security::CssmClient::DbAttributes*, Security::CssmDataContainer*, cssm_access_credentials const*)  (in Security) + 288
+    +                                           2330 Security::CssmClient::SSGroupImpl::decodeDataBlob(cssm_data const&, cssm_access_credentials const*, Security::Allocator&, cssm_data&)  (in Security) + 640
+    +                                             2330 CSSM_DecryptDataFinal  (in Security) + 152
+    +                                               2330 cssm_DecryptDataFinal(long, unsigned long long, cssm_data*)  (in Security) + 188
+    +                                                 2330 Security::CSPFullPluginSession::CSPContext::final(Security::CssmData&, Security::Allocator&)  (in Security) + 68
+    +                                                   2330 SSCryptContext::outputSize(bool, unsigned long)  (in Security) + 372
+    +                                                     2330 Security::SecurityServer::ClientSession::decrypt(Security::Context const&, unsigned int, Security::CssmData const&, Security::CssmData&, Security::Allocator&)  (in Security) + 768
+    +                                                       2330 mach_msg  (in libsystem_kernel.dylib) + 24
+    +                                                         2330 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480
+    +                                                           2330 mach_msg2_internal  (in libsystem_kernel.dylib) + 76
+    +                                                             2330 mach_msg2_trap  (in libsystem_kernel.dylib) + 8

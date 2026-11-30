@@ -1,0 +1,15 @@
+emitted  Class        BKStatic.BKEntry
+emitted  Var          BKStatic.BKEntry.name
+emitted  Constructor  BKStatic.BKEntry.init(named:)
+emitted  Constructor  BKStatic.BKEntry.init()
+emitted  Func         BKStatic.BKEntry.tag()
+skipped  Class        BKStatic.BKGhost  -- declared in a header, implemented in no binary the products link
+skipped  Func         BKStatic.BKGhost.boo()  -- parent type skipped: declared in a header, implemented in no binary the products link
+skipped  Constructor  BKStatic.BKGhost.init()  -- parent type skipped: declared in a header, implemented in no binary the products link
+emitted  Class        BKStatic.BKPlugin
+emitted  Func         BKStatic.BKPlugin.pluginName()
+emitted  Constructor  BKStatic.BKPlugin.init()
+emitted  Class        BKDynamic.BKDynamicGreeter
+emitted  Func         BKDynamic.BKDynamicGreeter.hello()
+emitted  Constructor  BKDynamic.BKDynamicGreeter.init()
+emitted  Func         BKStatic.BKStaticVersion()

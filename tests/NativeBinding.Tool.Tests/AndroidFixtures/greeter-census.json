@@ -1,0 +1,294 @@
+{
+  "summary": {
+    "classesRead": 5,
+    "classesWithKotlinMetadata": 0,
+    "classesPublic": 4,
+    "membersPublic": 16,
+    "byDisposition": {
+      "as-is": 16
+    },
+    "byKotlinKind": {
+      "java": 4
+    },
+    "byTag": {
+      "constructor": 2,
+      "field": 1,
+      "static": 4
+    }
+  },
+  "dispositionRules": [
+    "excluded: not visible from Java or C# (non-public, synthetic, bridge, Kotlin internal/private, $default stubs, multi-file parts, synthetic classes)",
+    "no-mapping: compose (a @Composable function takes a Composer and is only callable from the Compose compiler\u0027s code)",
+    "no-mapping: reified (a public inline function with a reified type parameter is a synthetic method: Java and C# cannot call it)",
+    "needs-facade: suspend (bound as-is it takes a Continuation and returns Object/COROUTINE_SUSPENDED)",
+    "needs-facade: flow (a Flow is collected through a suspend function)",
+    "as-is-partial: mangled-name (a function taking a value class has a \u0027-hash\u0027 JVM name; the generator binds it under the plain name with the underlying type)",
+    "as-is-partial: default-args (only the full parameter list exists for Java unless @JvmOverloads produced overloads)",
+    "as-is-partial: value-class-in-signature (the value class is passed as its underlying type, e.g. long for Duration)",
+    "as-is: everything else (Java members, top-level and extension functions as statics of the facade, companion and object members through their instance field)"
+  ],
+  "classes": [
+    {
+      "name": "dev.nbexp.core.Calc",
+      "jvm": "dev/nbexp/core/Calc",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [],
+      "tags": [],
+      "members": [
+        {
+          "path": "dev.nbexp.core.Calc.\u003Cinit\u003E(int)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(I)V",
+          "tags": [
+            "constructor"
+          ],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.add(int)",
+          "kind": "method",
+          "jvm": "add(I)I",
+          "tags": [],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.base",
+          "kind": "field",
+          "jvm": "base:I",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "not public or protected"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.checksum(java.lang.String)",
+          "kind": "method",
+          "jvm": "checksum(Ljava/lang/String;)J",
+          "tags": [
+            "static"
+          ],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.computeOnWorker(int,dev.nbexp.core.Calc.Listener)",
+          "kind": "method",
+          "jvm": "computeOnWorker(ILdev/nbexp/core/Calc$Listener;)V",
+          "tags": [],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.describe(int,int)",
+          "kind": "method",
+          "jvm": "describe(II)Ljava/lang/String;",
+          "tags": [
+            "static"
+          ],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.divide(int,int)",
+          "kind": "method",
+          "jvm": "divide(II)I",
+          "tags": [],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.getBase()",
+          "kind": "method",
+          "jvm": "getBase()I",
+          "tags": [],
+          "disposition": "as-is"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.core.Calc.1",
+      "jvm": "dev/nbexp/core/Calc$1",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [
+        "java/lang/Runnable"
+      ],
+      "tags": [],
+      "excluded": "class is not public",
+      "members": [
+        {
+          "path": "dev.nbexp.core.Calc.1.\u003Cinit\u003E(dev.nbexp.core.Calc,dev.nbexp.core.Calc.Listener,int)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Ldev/nbexp/core/Calc;Ldev/nbexp/core/Calc$Listener;I)V",
+          "tags": [
+            "constructor"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.1.run()",
+          "kind": "method",
+          "jvm": "run()V",
+          "tags": [],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.1.this$0",
+          "kind": "field",
+          "jvm": "this$0:Ldev/nbexp/core/Calc;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.1.val$listener",
+          "kind": "field",
+          "jvm": "val$listener:Ldev/nbexp/core/Calc$Listener;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        },
+        {
+          "path": "dev.nbexp.core.Calc.1.val$x",
+          "kind": "field",
+          "jvm": "val$x:I",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "class is not public"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.core.Calc.Listener",
+      "jvm": "dev/nbexp/core/Calc$Listener",
+      "javaKind": "interface",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [],
+      "tags": [],
+      "members": [
+        {
+          "path": "dev.nbexp.core.Calc.Listener.onValue(int,java.lang.String)",
+          "kind": "method",
+          "jvm": "onValue(ILjava/lang/String;)V",
+          "tags": [],
+          "disposition": "as-is"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.greeter.Greeter",
+      "jvm": "dev/nbexp/greeter/Greeter",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [],
+      "tags": [],
+      "members": [
+        {
+          "path": "dev.nbexp.greeter.Greeter.\u003Cinit\u003E(java.lang.String)",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E(Ljava/lang/String;)V",
+          "tags": [
+            "constructor"
+          ],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.greeter.Greeter.Companion",
+          "kind": "field",
+          "jvm": "Companion:Ldev/nbexp/greeter/Greeter$Companion;",
+          "tags": [
+            "field",
+            "static"
+          ],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.greeter.Greeter.calculator()",
+          "kind": "method",
+          "jvm": "calculator()Ldev/nbexp/core/Calc;",
+          "tags": [],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.greeter.Greeter.greet(java.lang.String)",
+          "kind": "method",
+          "jvm": "greet(Ljava/lang/String;)Ljava/lang/String;",
+          "tags": [],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.greeter.Greeter.prefix",
+          "kind": "field",
+          "jvm": "prefix:Ljava/lang/String;",
+          "tags": [
+            "field"
+          ],
+          "disposition": "excluded",
+          "reason": "not public or protected"
+        },
+        {
+          "path": "dev.nbexp.greeter.Greeter.shout(java.lang.String)",
+          "kind": "method",
+          "jvm": "shout(Ljava/lang/String;)Ljava/lang/String;",
+          "tags": [
+            "static"
+          ],
+          "disposition": "as-is"
+        }
+      ]
+    },
+    {
+      "name": "dev.nbexp.greeter.Greeter.Companion",
+      "jvm": "dev/nbexp/greeter/Greeter$Companion",
+      "javaKind": "class",
+      "kotlin": "java",
+      "super": "java/lang/Object",
+      "interfaces": [],
+      "tags": [],
+      "members": [
+        {
+          "path": "dev.nbexp.greeter.Greeter.Companion.\u003Cinit\u003E()",
+          "kind": "constructor",
+          "jvm": "\u003Cinit\u003E()V",
+          "tags": [
+            "constructor"
+          ],
+          "disposition": "excluded",
+          "reason": "not public or protected"
+        },
+        {
+          "path": "dev.nbexp.greeter.Greeter.Companion.create(java.lang.String)",
+          "kind": "method",
+          "jvm": "create(Ljava/lang/String;)Ldev/nbexp/greeter/Greeter;",
+          "tags": [],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.greeter.Greeter.Companion.join(java.lang.String,java.lang.String)",
+          "kind": "method",
+          "jvm": "join(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+          "tags": [],
+          "disposition": "as-is"
+        },
+        {
+          "path": "dev.nbexp.greeter.Greeter.Companion.version()",
+          "kind": "method",
+          "jvm": "version()I",
+          "tags": [],
+          "disposition": "as-is"
+        }
+      ]
+    }
+  ],
+  "loadErrors": []
+}

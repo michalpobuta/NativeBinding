@@ -1,0 +1,42 @@
+NativeBinding.Build - third-party notices
+
+What this package redistributes that is not NativeBinding's own work:
+
+1. tools/net11.0/nbtool.dll embeds microsoft-packages.json, a snapshot of which Microsoft NuGet package binds which
+   Maven artifact. It is derived from:
+   - config.json of the repository dotnet/android-libraries at commit 7adc3ce3b4aeac06df6dc13f8d9553a10016cbb0
+     (https://github.com/dotnet/android-libraries), licensed under the MIT License, reproduced below;
+   - the published versions and nuspec dependency lists of those packages on nuget.org (package identifiers, version
+     numbers and dependency ranges: factual metadata, no package content is included).
+   Refreshed with scripts/update_android_packages.py in the NativeBinding repository.
+
+Not redistributed: Xamarin.Android.Tools.Bytecode.dll and protobuf-net.dll, which nbtool uses to read Java class files
+and Kotlin metadata, are loaded at run time from the .NET for Android SDK pack installed on the developer's machine
+(packs/Microsoft.Android.Sdk.<host>/<version>/tools). Nothing downloaded from Maven repositories is part of this package.
+
+---------------------------------------------------------------------------------------------------------------------
+dotnet/android-libraries: LICENSE.TXT
+
+The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

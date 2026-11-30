@@ -1,35 +1,56 @@
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.5.2.0
+VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "output", "output", "{A4D170B3-E0F7-660F-F7DC-655DD9B0CAA3}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "amplitude", "amplitude", "{A4E4F6CA-740D-4B79-D210-DA21CC630667}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NativeBinding.Tool", "src\NativeBinding.Tool\NativeBinding.Tool.csproj", "{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ios", "ios", "{1B193CFF-35C7-028E-651D-289EC22B0664}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Amplitude.Binding.iOS", "output\amplitude\ios\Amplitude.Binding.iOS.csproj", "{6D304C31-0C64-6EB7-2976-33290A471074}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NativeBinding.Tool.Tests", "tests\NativeBinding.Tool.Tests\NativeBinding.Tool.Tests.csproj", "{FAC5AD17-238B-4F5C-B702-3F697B6B2942}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
 		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{6D304C31-0C64-6EB7-2976-33290A471074}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{6D304C31-0C64-6EB7-2976-33290A471074}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{6D304C31-0C64-6EB7-2976-33290A471074}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{6D304C31-0C64-6EB7-2976-33290A471074}.Release|Any CPU.Build.0 = Release|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Debug|x64.Build.0 = Debug|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Debug|x86.Build.0 = Debug|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Release|x64.ActiveCfg = Release|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Release|x64.Build.0 = Release|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Release|x86.ActiveCfg = Release|Any CPU
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0}.Release|x86.Build.0 = Release|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Debug|x64.Build.0 = Debug|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Debug|x86.Build.0 = Debug|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Release|x64.ActiveCfg = Release|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Release|x64.Build.0 = Release|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Release|x86.ActiveCfg = Release|Any CPU
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{A4E4F6CA-740D-4B79-D210-DA21CC630667} = {A4D170B3-E0F7-660F-F7DC-655DD9B0CAA3}
-		{1B193CFF-35C7-028E-651D-289EC22B0664} = {A4E4F6CA-740D-4B79-D210-DA21CC630667}
-		{6D304C31-0C64-6EB7-2976-33290A471074} = {1B193CFF-35C7-028E-651D-289EC22B0664}
-	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {D2337FD1-1674-4CA9-9B9D-F2CABDB18A40}
+		{718F141E-4FB4-4BA5-A9A0-261FC063D1A0} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{FAC5AD17-238B-4F5C-B702-3F697B6B2942} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

@@ -1,0 +1,84 @@
+{
+  "_comment": [
+    "Corpus extension approved by the owner on 2026-11-27 (CLAUDE.md, Third-party code: 'Two further decisions'): Google Sign-In,",
+    "ML Kit, the Facebook SDK, Mapbox and Intercom on both platforms. This file has one section per platform.",
+    "iOS: the vendor's official Swift package at the newest stable release on 2026-11-27; ML Kit has none (CocoaPods only),",
+    "so it is not measured on iOS. Entry points: reference/measurement/extra/entry-points.json. Built by scripts/verify.sh --sdks.",
+    "Android: pinned to the newest stable release on 2026-11-27 (maven-metadata.xml; Mapbox's",
+    "repository has no maven-metadata.xml, so its version is the newest GitHub release of mapbox/mapbox-maps-android, v11.35.3,",
+    "whose POM and AAR the repository serves without a token). Repositories need no account or token.",
+    "Entry points: reference/measurement/android/entry-points-extra.json. Built by scripts/android_corpus.py --corpus-file."
+  ],
+  "ios": {
+    "libraries": [
+      {"id": "GoogleSignIn", "kind": "source-objc", "url": "https://github.com/google/GoogleSignIn-iOS", "version": "10.1.0", "package": "GoogleSignIn-iOS", "products": ["GoogleSignIn"]},
+      {"id": "Facebook", "kind": "binary-swift-objc", "url": "https://github.com/facebook/facebook-ios-sdk", "version": "19.0.1", "package": "facebook-ios-sdk", "products": ["FacebookCore", "FacebookLogin"]},
+      {"id": "Mapbox", "kind": "source-swift-binary", "url": "https://github.com/mapbox/mapbox-maps-ios", "version": "11.26.0", "package": "mapbox-maps-ios", "products": ["MapboxMaps"]},
+      {"id": "Intercom", "kind": "binary-objc", "url": "https://github.com/intercom/intercom-ios-sp", "version": "19.13.0", "package": "intercom-ios-sp", "products": ["Intercom"]},
+      {"id": "MLKit", "kind": "not-measured", "url": null, "version": "8.0.0", "package": null, "products": [], "notMeasured": "no official Swift package: Google distributes ML Kit for iOS only through CocoaPods (pod 'GoogleMLKit/BarcodeScanning', '8.0.0' in the getting-started guide); third-party repackagings are excluded"}
+    ]
+  },
+  "android": {
+    "libraries": [
+      {
+        "id": "GoogleSignIn",
+        "kind": "vendor",
+        "what": "Sign in with Google through Credential Manager (the current Google identity artifacts; play-services-auth's GoogleSignIn is deprecated)",
+        "roots": [
+          "com.google.android.libraries.identity.googleid:googleid:1.2.1",
+          "androidx.credentials:credentials:1.6.0",
+          "androidx.credentials:credentials-play-services-auth:1.6.0"
+        ],
+        "repositories": ["google", "central"],
+        "microsoftBinding": [
+          {"artifact": "com.google.android.libraries.identity.googleid:googleid", "nuget": "Xamarin.Google.Android.Libraries.Identity.GoogleId", "nugetVersion": "1.1.0.16", "javaVersion": "1.1.0"},
+          {"artifact": "androidx.credentials:credentials", "nuget": "Xamarin.AndroidX.Credentials", "nugetVersion": "1.6.0.1", "javaVersion": "1.6.0"},
+          {"artifact": "androidx.credentials:credentials-play-services-auth", "nuget": "Xamarin.AndroidX.Credentials.PlayServicesAuth", "nugetVersion": "1.6.0.2", "javaVersion": "1.6.0"}
+        ]
+      },
+      {
+        "id": "MLKit",
+        "kind": "vendor",
+        "what": "ML Kit: barcode scanning, text recognition, face detection (the three most used vision modules, bundled models)",
+        "roots": [
+          "com.google.mlkit:barcode-scanning:17.3.0",
+          "com.google.mlkit:text-recognition:16.0.1",
+          "com.google.mlkit:face-detection:16.1.7"
+        ],
+        "repositories": ["google", "central"],
+        "microsoftBinding": [
+          {"artifact": "com.google.mlkit:barcode-scanning", "nuget": "Xamarin.Google.MLKit.BarcodeScanning", "nugetVersion": "117.3.0.9", "javaVersion": "17.3.0"},
+          {"artifact": "com.google.mlkit:text-recognition", "nuget": "Xamarin.Google.MLKit.TextRecognition", "nugetVersion": "116.0.1.9", "javaVersion": "16.0.1"},
+          {"artifact": "com.google.mlkit:face-detection", "nuget": "Xamarin.Google.MLKit.FaceDetection", "nugetVersion": "116.1.7.9", "javaVersion": "16.1.7"}
+        ]
+      },
+      {
+        "id": "Facebook",
+        "kind": "vendor",
+        "what": "Facebook SDK: core (app events) and login",
+        "roots": [
+          "com.facebook.android:facebook-core:19.0.1",
+          "com.facebook.android:facebook-login:19.0.1"
+        ],
+        "repositories": ["google", "central"],
+        "microsoftBinding": null
+      },
+      {
+        "id": "Mapbox",
+        "kind": "vendor",
+        "what": "Mapbox Maps SDK v11",
+        "roots": ["com.mapbox.maps:android:11.35.3"],
+        "repositories": ["google", "central", "https://api.mapbox.com/downloads/v2/releases/maven"],
+        "microsoftBinding": null
+      },
+      {
+        "id": "Intercom",
+        "kind": "vendor",
+        "what": "Intercom messenger SDK",
+        "roots": ["io.intercom.android:intercom-sdk:19.0.0"],
+        "repositories": ["google", "central"],
+        "microsoftBinding": null
+      }
+    ]
+  }
+}

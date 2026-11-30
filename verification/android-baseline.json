@@ -1,0 +1,196 @@
+{
+ "_comment": [
+  "What the Android corpus and run-time steps of scripts/verify.py must not lose (android_gate).",
+  "knownBuildFailures: corpus apps that do not build, with the measured reason and errorMatches, a regular expression that",
+  "must be found in the build errors (a known failure that fails for another reason is a new failure); every other declared",
+  "library must build.",
+  "entryPoints: per library, the patterns of reference/measurement/android/entry-points*.json that passed;",
+  "added by scripts/update_android_baseline.py after a run, never removed or loosened."
+ ],
+ "knownBuildFailures": {
+  "Intercom": {
+   "reason": "Microsoft's Xamarin.AndroidX.Paging.Runtime 3.5.3 does not build in an app (javac: AsyncPagedListDiffer_PagedListListenerImplementor is not abstract); a probe app with only that package fails the same way",
+   "errorMatches": "PagedListListenerImplementor"
+  }
+ },
+ "entryPoints": {
+  "Adyen": [
+   "^com\\.adyen\\.checkout\\.dropin\\.DropIn\\.startPayment\\(android\\.content\\.Context,androidx\\.activity\\.result\\.ActivityResultLauncher,com\\.adyen\\.checkout\\.sessions\\.core\\.CheckoutSession,",
+   "^com\\.adyen\\.checkout\\.sessions\\.core\\.CheckoutSessionProvider\\.createSession\\(",
+   "^com\\.adyen\\.checkout\\.components\\.core\\.CheckoutConfiguration\\.<init>\\(com\\.adyen\\.checkout\\.core\\.Environment,java\\.lang\\.String",
+   "^com\\.adyen\\.checkout\\.core\\.Environment\\.(TEST|Companion)$"
+  ],
+  "Amplitude": [
+   "^com\\.amplitude\\.android\\.Amplitude\\.<init>\\(com\\.amplitude\\.android\\.Configuration\\)$",
+   "^com\\.amplitude\\.android\\.Configuration\\.<init>\\(java\\.lang\\.String,android\\.content\\.Context",
+   "^com\\.amplitude\\.core\\.Amplitude\\.track\\(java\\.lang\\.String",
+   "^com\\.amplitude\\.(android|core)\\.Amplitude\\.setUserId\\(java\\.lang\\.String",
+   "^com\\.amplitude\\.core\\.Amplitude\\.identify\\(com\\.amplitude\\.core\\.events\\.Identify",
+   "^com\\.amplitude\\.core\\.Amplitude\\.flush\\(\\)$"
+  ],
+  "AppsFlyer": [
+   "^com\\.appsflyer\\.AppsFlyerLib\\.getInstance\\(\\)$",
+   "^com\\.appsflyer\\.AppsFlyerLib\\.logEvent\\(android\\.content\\.Context,java\\.lang\\.String,java\\.util\\.Map\\)$",
+   "^com\\.appsflyer\\.AppsFlyerLib\\.setCustomerUserId\\(java\\.lang\\.String\\)$",
+   "^com\\.appsflyer\\.AppsFlyerLib\\.init\\(java\\.lang\\.String,com\\.appsflyer\\.share\\.AppsFlyerConversionListener,android\\.content\\.Context\\)$",
+   "^com\\.appsflyer\\.AppsFlyerLib\\.start\\(\\)$",
+   "^com\\.appsflyer\\.share\\.AppsFlyerConversionListener\\.onConversionDataSuccess\\(java\\.util\\.Map\\)$"
+  ],
+  "Auth0": [
+   "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.Builder\\.withScheme\\(java\\.lang\\.String\\)$",
+   "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.Builder\\.withScope\\(java\\.lang\\.String\\)$",
+   "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.Builder\\.start\\(android\\.content\\.Context,com\\.auth0\\.android\\.callback\\.Callback\\)$",
+   "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.Builder\\.await\\(android\\.content\\.Context",
+   "^com\\.auth0\\.android\\.authentication\\.storage\\.CredentialsManager\\.getCredentials\\(com\\.auth0\\.android\\.callback\\.Callback\\)$"
+  ],
+  "Coil": [
+   "^coil3\\.ImageLoader\\.Builder\\.<init>\\(android\\.content\\.Context\\)$",
+   "^coil3\\.ImageLoader\\.Builder\\.build\\(\\)$",
+   "^coil3\\.SingletonImageLoader\\.get\\(android\\.content\\.Context\\)$",
+   "^coil3\\.request\\.ImageRequest\\.Builder\\.<init>\\(android\\.content\\.Context\\)$",
+   "^coil3\\.request\\.ImageRequest\\.Builder\\.data\\(java\\.lang\\.Object\\)$",
+   "^coil3\\.request\\.\\w+\\.target\\(coil3\\.request\\.ImageRequest\\.Builder,android\\.widget\\.ImageView\\)$",
+   "^coil3\\.ImageLoader\\.enqueue\\(coil3\\.request\\.ImageRequest\\)$",
+   "^coil3\\.ImageLoader\\.execute\\(coil3\\.request\\.ImageRequest,"
+  ],
+  "Facebook": [
+   "^com\\.facebook\\.FacebookSdk\\.setApplicationId\\(java\\.lang\\.String\\)$",
+   "^com\\.facebook\\.FacebookSdk\\.setClientToken\\(java\\.lang\\.String\\)$",
+   "^com\\.facebook\\.FacebookSdk\\.sdkInitialize\\(android\\.content\\.Context\\)$",
+   "^com\\.facebook\\.FacebookSdk\\.getSdkVersion\\(\\)$",
+   "^com\\.facebook\\.appevents\\.AppEventsLogger\\.(Companion\\.)?newLogger\\(android\\.content\\.Context\\)$",
+   "^com\\.facebook\\.appevents\\.AppEventsLogger\\.logEvent\\(java\\.lang\\.String\\)$",
+   "^com\\.facebook\\.login\\.LoginManager\\.(Companion\\.)?getInstance\\(\\)$",
+   "^com\\.facebook\\.CallbackManager\\.Factory\\.create\\(\\)$"
+  ],
+  "Firebase": [
+   "^com\\.google\\.firebase\\.messaging\\.FirebaseMessaging\\.getInstance\\(\\)$",
+   "^com\\.google\\.firebase\\.messaging\\.FirebaseMessaging\\.getToken\\(\\)$",
+   "^com\\.google\\.firebase\\.messaging\\.FirebaseMessaging\\.subscribeToTopic\\(java\\.lang\\.String\\)$",
+   "^com\\.google\\.firebase\\.messaging\\.FirebaseMessagingService\\.onMessageReceived\\(com\\.google\\.firebase\\.messaging\\.RemoteMessage\\)$",
+   "^com\\.google\\.firebase\\.auth\\.FirebaseAuth\\.getInstance\\(\\)$",
+   "^com\\.google\\.firebase\\.auth\\.FirebaseAuth\\.signInWithEmailAndPassword\\(java\\.lang\\.String,java\\.lang\\.String\\)$"
+  ],
+  "Glide": [
+   "^com\\.bumptech\\.glide\\.Glide\\.with\\(android\\.content\\.Context\\)$",
+   "^com\\.bumptech\\.glide\\.RequestManager\\.load\\(java\\.lang\\.String\\)$",
+   "^com\\.bumptech\\.glide\\.RequestBuilder\\.into\\(android\\.widget\\.ImageView\\)$",
+   "^com\\.bumptech\\.glide\\.request\\.BaseRequestOptions\\.placeholder\\(int\\)$",
+   "^com\\.bumptech\\.glide\\.Glide\\.get\\(android\\.content\\.Context\\)$"
+  ],
+  "GoogleMaps": [
+   "^com\\.google\\.android\\.gms\\.maps\\.MapView\\.<init>\\(android\\.content\\.Context\\)$",
+   "^com\\.google\\.android\\.gms\\.maps\\.MapView\\.getMapAsync\\(com\\.google\\.android\\.gms\\.maps\\.OnMapReadyCallback\\)$",
+   "^com\\.google\\.android\\.gms\\.maps\\.OnMapReadyCallback\\.onMapReady\\(com\\.google\\.android\\.gms\\.maps\\.GoogleMap\\)$",
+   "^com\\.google\\.android\\.gms\\.maps\\.GoogleMap\\.addMarker\\(com\\.google\\.android\\.gms\\.maps\\.model\\.MarkerOptions\\)$",
+   "^com\\.google\\.android\\.gms\\.maps\\.model\\.MarkerOptions\\.position\\(com\\.google\\.android\\.gms\\.maps\\.model\\.LatLng\\)$",
+   "^com\\.google\\.android\\.gms\\.maps\\.model\\.LatLng\\.<init>\\(double,double\\)$",
+   "^com\\.google\\.android\\.gms\\.maps\\.CameraUpdateFactory\\.newLatLngZoom\\(com\\.google\\.android\\.gms\\.maps\\.model\\.LatLng,float\\)$",
+   "^com\\.google\\.android\\.gms\\.maps\\.GoogleMap\\.moveCamera\\(com\\.google\\.android\\.gms\\.maps\\.CameraUpdate\\)$"
+  ],
+  "GoogleSignIn": [
+   "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GetGoogleIdOption\\.Builder\\.<init>\\(\\)$",
+   "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GetGoogleIdOption\\.Builder\\.setServerClientId\\(java\\.lang\\.String\\)$",
+   "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GetGoogleIdOption\\.Builder\\.build\\(\\)$",
+   "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GoogleIdTokenCredential\\.(Companion\\.)?createFrom\\(android\\.os\\.Bundle\\)$",
+   "^com\\.google\\.android\\.libraries\\.identity\\.googleid\\.GoogleIdTokenCredential\\.getIdToken\\(\\)$",
+   "^androidx\\.credentials\\.CredentialManager\\.(Companion\\.)?create\\(android\\.content\\.Context\\)$",
+   "^androidx\\.credentials\\.GetCredentialRequest\\.Builder\\.addCredentialOption\\(androidx\\.credentials\\.CredentialOption\\)$",
+   "^androidx\\.credentials\\.CredentialManager\\.getCredential(Async)?\\(android\\.content\\.Context,androidx\\.credentials\\.GetCredentialRequest"
+  ],
+  "Intercom": [
+   "^io\\.intercom\\.android\\.sdk\\.Intercom\\.(Companion\\.)?initialize\\(android\\.app\\.Application,java\\.lang\\.String,java\\.lang\\.String\\)$",
+   "^io\\.intercom\\.android\\.sdk\\.Intercom\\.(Companion\\.)?client\\(\\)$",
+   "^io\\.intercom\\.android\\.sdk\\.Intercom\\.loginUnidentifiedUser\\(",
+   "^io\\.intercom\\.android\\.sdk\\.Intercom\\.loginIdentifiedUser\\(io\\.intercom\\.android\\.sdk\\.identity\\.Registration",
+   "^io\\.intercom\\.android\\.sdk\\.identity\\.Registration\\.(Companion\\.)?create\\(\\)$",
+   "^io\\.intercom\\.android\\.sdk\\.identity\\.Registration\\.withUserId\\(java\\.lang\\.String\\)$",
+   "^io\\.intercom\\.android\\.sdk\\.Intercom\\.present\\(\\)$",
+   "^io\\.intercom\\.android\\.sdk\\.Intercom\\.logEvent\\(java\\.lang\\.String\\)$"
+  ],
+  "Lottie": [
+   "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.<init>\\(android\\.content\\.Context\\)$",
+   "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.setAnimation\\(java\\.lang\\.String\\)$",
+   "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.setAnimationFromUrl\\(java\\.lang\\.String\\)$",
+   "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.playAnimation\\(\\)$",
+   "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.setRepeatCount\\(int\\)$",
+   "^com\\.airbnb\\.lottie\\.LottieCompositionFactory\\.fromAsset\\(android\\.content\\.Context,java\\.lang\\.String\\)$"
+  ],
+  "MLKit": [],
+  "Mapbox": [
+   "^com\\.mapbox\\.maps\\.MapView\\.<init>\\(android\\.content\\.Context\\)$",
+   "^com\\.mapbox\\.maps\\.MapView\\.getMapboxMap\\(\\)$",
+   "^com\\.mapbox\\.maps\\.CameraOptions\\.Builder\\.zoom\\(java\\.lang\\.Double\\)$",
+   "^com\\.mapbox\\.maps\\.MapboxMap\\.setCamera\\(com\\.mapbox\\.maps\\.CameraOptions\\)$",
+   "^com\\.mapbox\\.maps\\.MapboxMap\\.loadStyle\\(java\\.lang\\.String"
+  ],
+  "Mixpanel": [
+   "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.getInstance\\(android\\.content\\.Context,java\\.lang\\.String,boolean\\)$",
+   "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.track\\(java\\.lang\\.String\\)$",
+   "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.track\\(java\\.lang\\.String,org\\.json\\.JSONObject\\)$",
+   "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.identify\\(java\\.lang\\.String\\)$",
+   "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.getPeople\\(\\)$",
+   "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.People\\.set\\(java\\.lang\\.String,java\\.lang\\.Object\\)$",
+   "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.flush\\(\\)$",
+   "^com\\.mixpanel\\.android\\.eventbridge\\.MixpanelEventBridge\\.events\\(\\)$"
+  ],
+  "OkHttp": [
+   "^okhttp3\\.OkHttpClient\\.<init>\\(\\)$",
+   "^okhttp3\\.OkHttpClient\\.Builder\\.build\\(\\)$",
+   "^okhttp3\\.Request\\.Builder\\.url\\(java\\.lang\\.String\\)$",
+   "^okhttp3\\.Request\\.Builder\\.build\\(\\)$",
+   "^okhttp3\\.OkHttpClient\\.newCall\\(okhttp3\\.Request\\)$",
+   "^okhttp3\\.Call\\.enqueue\\(okhttp3\\.Callback\\)$",
+   "^okhttp3\\.Call\\.execute\\(\\)$",
+   "^okhttp3\\.ResponseBody\\.string\\(\\)$",
+   "^okhttp3\\.MediaType\\.(Companion\\.)?get\\(java\\.lang\\.String\\)$",
+   "^okhttp3\\.RequestBody\\.(Companion\\.)?create\\(java\\.lang\\.String,okhttp3\\.MediaType\\)$"
+  ],
+  "OneSignal": [
+   "^com\\.onesignal\\.OneSignal\\.initWithContext\\(android\\.content\\.Context,java\\.lang\\.String\\)$",
+   "^com\\.onesignal\\.OneSignal\\.getNotifications\\(\\)$",
+   "^com\\.onesignal\\.notifications\\.INotificationsManager\\.requestPermission\\(boolean,",
+   "^com\\.onesignal\\.notifications\\.INotificationsManager\\.addClickListener\\(com\\.onesignal\\.notifications\\.INotificationClickListener\\)$",
+   "^com\\.onesignal\\.OneSignal\\.login\\(java\\.lang\\.String\\)$",
+   "^com\\.onesignal\\.OneSignal\\.getDebug\\(\\)$",
+   "^com\\.onesignal\\.debug\\.IDebugManager\\.setLogLevel\\(com\\.onesignal\\.debug\\.LogLevel\\)$"
+  ],
+  "Retrofit": [
+   "^retrofit2\\.Retrofit\\.Builder\\.<init>\\(\\)$",
+   "^retrofit2\\.Retrofit\\.Builder\\.baseUrl\\(java\\.lang\\.String\\)$",
+   "^retrofit2\\.Retrofit\\.Builder\\.addConverterFactory\\(",
+   "^retrofit2\\.Retrofit\\.Builder\\.build\\(\\)$",
+   "^retrofit2\\.Retrofit\\.create\\(java\\.lang\\.Class\\)$",
+   "^retrofit2\\.Call\\.enqueue\\(retrofit2\\.Callback\\)$",
+   "^retrofit2\\.Response\\.body\\(\\)$"
+  ],
+  "RevenueCat": [
+   "^com\\.revenuecat\\.purchases\\.Purchases(\\.Companion)?\\.configure\\(com\\.revenuecat\\.purchases\\.PurchasesConfiguration\\)$",
+   "^com\\.revenuecat\\.purchases\\.PurchasesConfiguration\\.Builder\\.<init>\\(android\\.content\\.Context,java\\.lang\\.String\\)$",
+   "^com\\.revenuecat\\.purchases\\.Purchases(\\.Companion)?\\.getSharedInstance\\(\\)$",
+   "^com\\.revenuecat\\.purchases\\.Purchases\\.getOfferings\\(com\\.revenuecat\\.purchases\\.interfaces\\.ReceiveOfferingsCallback\\)$",
+   "^com\\.revenuecat\\.purchases\\.Purchases\\.purchase\\(com\\.revenuecat\\.purchases\\.PurchaseParams,",
+   "^com\\.revenuecat\\.purchases\\.Purchases\\.getCustomerInfo\\(com\\.revenuecat\\.purchases\\.interfaces\\.ReceiveCustomerInfoCallback\\)$",
+   "^com\\.revenuecat\\.purchases\\.\\w+\\.awaitOfferings\\(",
+   "^com\\.revenuecat\\.purchases\\.\\w+\\.awaitCustomerInfo\\("
+  ],
+  "StreamChat": [
+   "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient\\.Builder\\.<init>\\(java\\.lang\\.String,android\\.content\\.Context\\)$",
+   "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient\\.Builder\\.build\\(\\)$",
+   "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient(\\.Companion)?\\.instance\\(\\)$",
+   "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient\\.connectUser\\(io\\.getstream\\.chat\\.android\\.models\\.User,java\\.lang\\.String",
+   "^io\\.getstream\\.result\\.call\\.Call\\.enqueue\\(io\\.getstream\\.result\\.call\\.Call\\.Callback\\)$",
+   "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient\\.channel\\(java\\.lang\\.String,java\\.lang\\.String\\)$",
+   "^io\\.getstream\\.chat\\.android\\.ui\\.feature\\.channels\\.list\\.ChannelListView\\.<init>\\(android\\.content\\.Context\\)$",
+   "^io\\.getstream\\.chat\\.android\\.models\\.User\\.<init>\\(java\\.lang\\.String,"
+  ],
+  "Stripe": [
+   "^com\\.stripe\\.android\\.PaymentConfiguration(\\.Companion)?\\.init\\(android\\.content\\.Context,java\\.lang\\.String",
+   "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.(<init>\\(androidx\\.activity\\.ComponentActivity,com\\.stripe\\.android\\.paymentsheet\\.PaymentSheetResultCallback\\)|Builder\\.build\\(androidx\\.activity\\.ComponentActivity\\))$",
+   "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.presentWithPaymentIntent\\(java\\.lang\\.String,com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.Configuration\\)$",
+   "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.Configuration\\.Builder\\.<init>\\(java\\.lang\\.String\\)$",
+   "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheetResultCallback\\.onPaymentSheetResult\\(",
+   "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.FlowController\\.(Companion\\.)?create\\("
+  ]
+ }
+}

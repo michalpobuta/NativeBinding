@@ -1,0 +1,1185 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "BKStatic",
+    "printedName": "BKStatic",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "BKStatic.BKEntry",
+        "printedName": "BKStatic.BKEntry",
+        "declKind": "Import",
+        "moduleName": "BKStatic",
+        "declAttributes": [
+          "Exported"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "BKStatic.BKPlugin",
+        "printedName": "BKStatic.BKPlugin",
+        "declKind": "Import",
+        "moduleName": "BKStatic",
+        "declAttributes": [
+          "Exported"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "BKStatic.BKGhost",
+        "printedName": "BKStatic.BKGhost",
+        "declKind": "Import",
+        "moduleName": "BKStatic",
+        "declAttributes": [
+          "Exported"
+        ]
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float16x4_t",
+        "printedName": "__Float16x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4\u003CSwift.Float16\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float16",
+                "printedName": "Swift.Float16",
+                "usr": "s:s7Float16V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float16x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float16x8_t",
+        "printedName": "__Float16x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8\u003CSwift.Float16\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float16",
+                "printedName": "Swift.Float16",
+                "usr": "s:s7Float16V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float16x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float32x2_t",
+        "printedName": "__Float32x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2\u003CSwift.Float\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float32x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float32x4_t",
+        "printedName": "__Float32x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4\u003CSwift.Float\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float32x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Float64x2_t",
+        "printedName": "__Float64x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2\u003CSwift.Double\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Float64x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int16x4_t",
+        "printedName": "__Int16x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4\u003CSwift.Int16\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int16",
+                "printedName": "Swift.Int16",
+                "usr": "s:s5Int16V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int16x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int16x8_t",
+        "printedName": "__Int16x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8\u003CSwift.Int16\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int16",
+                "printedName": "Swift.Int16",
+                "usr": "s:s5Int16V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int16x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int32x2_t",
+        "printedName": "__Int32x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2\u003CSwift.Int32\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int32x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int32x4_t",
+        "printedName": "__Int32x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4\u003CSwift.Int32\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int32x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int64x2_t",
+        "printedName": "__Int64x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2\u003CSwift.Int\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int64x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int8x16_t",
+        "printedName": "__Int8x16_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD16",
+            "printedName": "Swift.SIMD16\u003CSwift.Int8\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int8",
+                "printedName": "Swift.Int8",
+                "usr": "s:s4Int8V"
+              }
+            ],
+            "usr": "s:s6SIMD16V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int8x16_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Int8x8_t",
+        "printedName": "__Int8x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8\u003CSwift.Int8\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int8",
+                "printedName": "Swift.Int8",
+                "usr": "s:s4Int8V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Int8x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__NSConstantString",
+        "printedName": "__NSConstantString",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "__NSConstantString_tag",
+            "printedName": "__ObjC.__NSConstantString_tag",
+            "usr": "c:@S@__NSConstantString_tag"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__NSConstantString",
+        "moduleName": "__ObjC",
+        "declAttributes": [
+          "Unsafe"
+        ]
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly16x4_t",
+        "printedName": "__Poly16x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4\u003CSwift.UInt16\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt16",
+                "printedName": "Swift.UInt16",
+                "usr": "s:s6UInt16V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly16x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly16x8_t",
+        "printedName": "__Poly16x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8\u003CSwift.UInt16\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt16",
+                "printedName": "Swift.UInt16",
+                "usr": "s:s6UInt16V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly16x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly64x2_t",
+        "printedName": "__Poly64x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2\u003CSwift.UInt\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly64x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly8x16_t",
+        "printedName": "__Poly8x16_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD16",
+            "printedName": "Swift.SIMD16\u003CSwift.UInt8\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt8",
+                "printedName": "Swift.UInt8",
+                "usr": "s:s5UInt8V"
+              }
+            ],
+            "usr": "s:s6SIMD16V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly8x16_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Poly8x8_t",
+        "printedName": "__Poly8x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8\u003CSwift.UInt8\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt8",
+                "printedName": "Swift.UInt8",
+                "usr": "s:s5UInt8V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Poly8x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint16x4_t",
+        "printedName": "__Uint16x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4\u003CSwift.UInt16\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt16",
+                "printedName": "Swift.UInt16",
+                "usr": "s:s6UInt16V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint16x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint16x8_t",
+        "printedName": "__Uint16x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8\u003CSwift.UInt16\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt16",
+                "printedName": "Swift.UInt16",
+                "usr": "s:s6UInt16V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint16x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint32x2_t",
+        "printedName": "__Uint32x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2\u003CSwift.UInt32\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint32x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint32x4_t",
+        "printedName": "__Uint32x4_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD4",
+            "printedName": "Swift.SIMD4\u003CSwift.UInt32\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt32",
+                "printedName": "Swift.UInt32",
+                "usr": "s:s6UInt32V"
+              }
+            ],
+            "usr": "s:s5SIMD4V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint32x4_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint64x2_t",
+        "printedName": "__Uint64x2_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD2",
+            "printedName": "Swift.SIMD2\u003CSwift.UInt\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt",
+                "printedName": "Swift.UInt",
+                "usr": "s:Su"
+              }
+            ],
+            "usr": "s:s5SIMD2V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint64x2_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint8x16_t",
+        "printedName": "__Uint8x16_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD16",
+            "printedName": "Swift.SIMD16\u003CSwift.UInt8\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt8",
+                "printedName": "Swift.UInt8",
+                "usr": "s:s5UInt8V"
+              }
+            ],
+            "usr": "s:s6SIMD16V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint8x16_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__Uint8x8_t",
+        "printedName": "__Uint8x8_t",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SIMD8",
+            "printedName": "Swift.SIMD8\u003CSwift.UInt8\u003E",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UInt8",
+                "printedName": "Swift.UInt8",
+                "usr": "s:s5UInt8V"
+              }
+            ],
+            "usr": "s:s5SIMD8V"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__Uint8x8_t",
+        "moduleName": "__ObjC"
+      },
+      {
+        "kind": "TypeAlias",
+        "name": "__builtin_ms_va_list",
+        "printedName": "__builtin_ms_va_list",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UnsafeMutablePointer",
+            "printedName": "Swift.UnsafeMutablePointer\u003CSwift.CChar\u003E",
+            "children": [
+              {
+                "kind": "TypeNameAlias",
+                "name": "CChar",
+                "printedName": "Swift.CChar",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int8",
+                    "printedName": "Swift.Int8",
+                    "usr": "s:s4Int8V"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sp"
+          }
+        ],
+        "declKind": "TypeAlias",
+        "usr": "c:@T@__builtin_ms_va_list",
+        "moduleName": "__ObjC",
+        "declAttributes": [
+          "Unsafe"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BKEntry",
+        "printedName": "BKEntry",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "name",
+            "printedName": "name",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:objc(cs)BKEntry(py)name",
+            "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKEntry.h:4:49",
+            "moduleName": "BKStatic",
+            "isOpen": true,
+            "objc_name": "name",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:objc(cs)BKEntry(im)name",
+                "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKEntry.h:4:49",
+                "moduleName": "BKStatic",
+                "isOpen": true,
+                "objc_name": "name",
+                "declAttributes": [
+                  "DiscardableResult",
+                  "ObjC",
+                  "Dynamic"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(named:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BKEntry",
+                "printedName": "BKStatic.BKEntry",
+                "usr": "c:objc(cs)BKEntry"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)BKEntry(cm)entryNamed:",
+            "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKEntry.h:5:1",
+            "moduleName": "BKStatic",
+            "objc_name": "entryNamed:",
+            "declAttributes": [
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "ConvenienceFactory"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BKEntry",
+                "printedName": "BKStatic.BKEntry",
+                "usr": "c:objc(cs)BKEntry"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)NSObject(im)init",
+            "location": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/usr/include/objc/NSObject.h:66:1",
+            "moduleName": "BKStatic",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "tag",
+            "printedName": "tag()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)BKEntry(im)tag",
+            "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKEntry.h:9:1",
+            "moduleName": "BKStatic",
+            "isOpen": true,
+            "objc_name": "tag",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)BKEntry",
+        "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKEntry.h:3:12",
+        "moduleName": "BKStatic",
+        "isOpen": true,
+        "objc_name": "BKEntry",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "BKStaticVersion",
+        "printedName": "BKStaticVersion()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "c:@F@BKStaticVersion",
+        "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKEntry.h:11:29",
+        "moduleName": "BKStatic",
+        "declAttributes": [
+          "DiscardableResult"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BKGhost",
+        "printedName": "BKGhost",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "boo",
+            "printedName": "boo()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)BKGhost(im)boo",
+            "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKGhost.h:5:1",
+            "moduleName": "BKStatic",
+            "isOpen": true,
+            "objc_name": "boo",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BKGhost",
+                "printedName": "BKStatic.BKGhost",
+                "usr": "c:objc(cs)BKGhost"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)NSObject(im)init",
+            "location": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/usr/include/objc/NSObject.h:66:1",
+            "moduleName": "BKStatic",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)BKGhost",
+        "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKGhost.h:4:12",
+        "moduleName": "BKStatic",
+        "isOpen": true,
+        "objc_name": "BKGhost",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "BKPlugin",
+        "printedName": "BKPlugin",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "pluginName",
+            "printedName": "pluginName()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:objc(cs)BKPlugin(im)pluginName",
+            "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKPlugin.h:5:1",
+            "moduleName": "BKStatic",
+            "isOpen": true,
+            "objc_name": "pluginName",
+            "declAttributes": [
+              "DiscardableResult",
+              "ObjC",
+              "Dynamic"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BKPlugin",
+                "printedName": "BKStatic.BKPlugin",
+                "usr": "c:objc(cs)BKPlugin"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:objc(cs)NSObject(im)init",
+            "location": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/usr/include/objc/NSObject.h:66:1",
+            "moduleName": "BKStatic",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Override",
+              "ObjC",
+              "Dynamic"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)BKPlugin",
+        "location": "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/BKStatic.framework/Headers/BKPlugin.h:4:12",
+        "moduleName": "BKStatic",
+        "isOpen": true,
+        "objc_name": "BKPlugin",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "NSObjectProtocol",
+            "printedName": "NSObjectProtocol",
+            "usr": "c:objc(pl)NSObject"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8,
+    "tool_arguments": [
+      "-dump-sdk",
+      "-module",
+      "BKStatic",
+      "-o",
+      "<repo>/.work/dev/BinKit/out/api/BKStatic.api.json",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk",
+      "-target",
+      "arm64-apple-ios17.0-simulator",
+      "-I",
+      "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator",
+      "-I",
+      "<repo>/.work/dev/BinKit/work/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator",
+      "-F",
+      "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator",
+      "-F",
+      "<repo>/.work/dev/BinKit/work/dd/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+      "-Xcc",
+      "-fmodule-map-file=<repo>/.work/dev/BinKit/work/dd/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/BinKitWrapper.modulemap",
+      "-I",
+      "<repo>/.work/dev/BinKit/work/src/BinPkg/Sources/BinKitWrapper/include",
+      "-sdk-version",
+      "23E237"
+    ]
+  }
+}

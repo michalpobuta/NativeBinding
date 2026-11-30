@@ -1,0 +1,1030 @@
+{
+ "passed": 179,
+ "total": 179,
+ "librariesComplete": 21,
+ "libraries": {
+  "Stripe": {
+   "passed": 13,
+   "total": 13,
+   "items": [
+    {
+     "pattern": "^PaymentSheet\\.Configuration\\.init\\(\\)$",
+     "ok": true,
+     "path": "PaymentSheet.Configuration.init()"
+    },
+    {
+     "pattern": "^StripeAPI\\.defaultPublishableKey$",
+     "ok": true,
+     "path": "StripeAPI.defaultPublishableKey"
+    },
+    {
+     "pattern": "^PaymentSheet\\.init\\(paymentIntentClientSecret:configuration:\\)$",
+     "ok": true,
+     "path": "PaymentSheet.init(paymentIntentClientSecret:configuration:)"
+    },
+    {
+     "pattern": "^PaymentSheet\\.init\\(setupIntentClientSecret:configuration:\\)$",
+     "ok": true,
+     "path": "PaymentSheet.init(setupIntentClientSecret:configuration:)"
+    },
+    {
+     "pattern": "^PaymentSheet\\.init\\(intentConfiguration:configuration:\\)$",
+     "ok": true,
+     "path": "PaymentSheet.init(intentConfiguration:configuration:)"
+    },
+    {
+     "pattern": "^PaymentSheet\\.IntentConfiguration\\.init\\(mode:",
+     "ok": true,
+     "path": "PaymentSheet.IntentConfiguration.init(mode:paymentMethodTypes:onBehalfOf:paymentMethodConfigurationId:confirmHandler:requireCVCRecollection:)"
+    },
+    {
+     "pattern": "^PaymentSheet\\.present\\(from:completion:\\)$",
+     "ok": true,
+     "path": "PaymentSheet.present(from:completion:)"
+    },
+    {
+     "pattern": "^PaymentSheet\\.FlowController\\.create\\(",
+     "ok": true,
+     "path": "PaymentSheet.FlowController.create(paymentIntentClientSecret:configuration:completion:)"
+    },
+    {
+     "pattern": "^PaymentSheet\\.FlowController\\.presentPaymentOptions\\(",
+     "ok": true,
+     "path": "PaymentSheet.FlowController.presentPaymentOptions(from:completion:)"
+    },
+    {
+     "pattern": "^PaymentSheet\\.FlowController\\.confirm\\(",
+     "ok": true,
+     "path": "PaymentSheet.FlowController.confirm(from:completion:)"
+    },
+    {
+     "pattern": "^CustomerSheet\\.init\\(",
+     "ok": true,
+     "path": "CustomerSheet.init(configuration:customer:)"
+    },
+    {
+     "pattern": "^CustomerSheet\\.present\\(",
+     "ok": true,
+     "path": "CustomerSheet.present(from:)"
+    },
+    {
+     "pattern": "^EmbeddedPaymentElement\\.create\\(",
+     "ok": true,
+     "path": "EmbeddedPaymentElement.create(intentConfiguration:configuration:)"
+    }
+   ]
+  },
+  "RevenueCat": {
+   "passed": 12,
+   "total": 12,
+   "items": [
+    {
+     "pattern": "^Purchases\\.configure\\(withAPIKey:\\)$",
+     "ok": true,
+     "path": "Purchases.configure(withAPIKey:)"
+    },
+    {
+     "pattern": "^Purchases\\.configure\\(withAPIKey:appUserID:\\)$",
+     "ok": true,
+     "path": "Purchases.configure(withAPIKey:appUserID:)"
+    },
+    {
+     "pattern": "^Purchases\\.shared$",
+     "ok": true,
+     "path": "Purchases.shared"
+    },
+    {
+     "pattern": "^Purchases\\.delegate$",
+     "ok": true,
+     "path": "Purchases.delegate"
+    },
+    {
+     "pattern": "^Purchases\\.getOfferings\\(completion:\\)$",
+     "ok": true,
+     "path": "Purchases.getOfferings(completion:)"
+    },
+    {
+     "pattern": "^Purchases\\.purchase\\(package:completion:\\)$",
+     "ok": true,
+     "path": "Purchases.purchase(package:completion:)"
+    },
+    {
+     "pattern": "^Purchases\\.getCustomerInfo\\(completion:\\)$",
+     "ok": true,
+     "path": "Purchases.getCustomerInfo(completion:)"
+    },
+    {
+     "pattern": "^Purchases\\.restorePurchases\\(completion:\\)$",
+     "ok": true,
+     "path": "Purchases.restorePurchases(completion:)"
+    },
+    {
+     "pattern": "^Purchases\\.logIn\\(_:completion:\\)$",
+     "ok": true,
+     "path": "Purchases.logIn(_:completion:)"
+    },
+    {
+     "pattern": "^PaywallViewController\\.init\\(offering:",
+     "ok": true,
+     "path": "PaywallViewController.init(offering:displayCloseButton:shouldBlockTouchEvents:dismissRequestedHandler:)"
+    },
+    {
+     "pattern": "^PaywallViewController\\.delegate$",
+     "ok": true,
+     "path": "PaywallViewController.delegate"
+    },
+    {
+     "pattern": "^PaywallViewControllerDelegate$",
+     "ok": true,
+     "path": "PaywallViewControllerDelegate"
+    }
+   ]
+  },
+  "StreamChat": {
+   "passed": 11,
+   "total": 11,
+   "items": [
+    {
+     "pattern": "^ChatClientConfig\\.init\\(apiKeyString:\\)$",
+     "ok": true,
+     "path": "ChatClientConfig.init(apiKeyString:)"
+    },
+    {
+     "pattern": "^ChatClient\\.init\\(config:",
+     "ok": true,
+     "path": "ChatClient.init(config:)"
+    },
+    {
+     "pattern": "^ChatClient\\.connectUser\\(userInfo:token:completion:\\)$",
+     "ok": true,
+     "path": "ChatClient.connectUser(userInfo:token:completion:)"
+    },
+    {
+     "pattern": "^ChatClient\\.channelListController\\(query:",
+     "ok": true,
+     "path": "ChatClient.channelListController(query:)"
+    },
+    {
+     "pattern": "^ChatClient\\.channelController\\(for:",
+     "ok": true,
+     "path": "ChatClient.channelController(for:channelListQuery:messageOrdering:)"
+    },
+    {
+     "pattern": "^ChatChannelListVC\\.make\\(with:",
+     "ok": true,
+     "path": "ChatChannelListVC.make(with:storyboard:storyboardId:)"
+    },
+    {
+     "pattern": "^ChatChannelListVC\\.controller$",
+     "ok": true,
+     "path": "ChatChannelListVC.controller"
+    },
+    {
+     "pattern": "^ChatChannelVC\\.channelController$",
+     "ok": true,
+     "path": "ChatChannelVC.channelController"
+    },
+    {
+     "pattern": "^ChatChannelController\\.createNewMessage\\(",
+     "ok": true,
+     "path": "ChatChannelController.createNewMessage(messageId:text:pinning:isSilent:attachments:mentionedUserIds:mentionedHere:mentionedChannel:mentionedGroupIds:mentionedRoles:quotedMessageId:skipPush:skipEnrichUrl:restrictedVisibility:location:extraData:completion:)"
+    },
+    {
+     "pattern": "^ChatChannelController\\.messages$",
+     "ok": true,
+     "path": "ChatChannelController.messages"
+    },
+    {
+     "pattern": "^Components\\.default$",
+     "ok": true,
+     "path": "Components.default"
+    }
+   ]
+  },
+  "Lottie": {
+   "passed": 6,
+   "total": 6,
+   "items": [
+    {
+     "pattern": "^LottieAnimationView\\.init\\(name:",
+     "ok": true,
+     "path": "LottieAnimationView.init(name:bundle:subdirectory:imageProvider:animationCache:configuration:)"
+    },
+    {
+     "pattern": "^LottieAnimationView\\.play\\(",
+     "ok": true,
+     "path": "LottieAnimationView.play(_:completion:)"
+    },
+    {
+     "pattern": "^LottieAnimationView\\.stop\\(\\)$",
+     "ok": true,
+     "path": "LottieAnimationView.stop()"
+    },
+    {
+     "pattern": "^LottieAnimationView\\.loopMode$",
+     "ok": true,
+     "path": "LottieAnimationView.loopMode"
+    },
+    {
+     "pattern": "^LottieAnimationView\\.animation$",
+     "ok": true,
+     "path": "LottieAnimationView.animation"
+    },
+    {
+     "pattern": "^LottieAnimation\\.named\\(",
+     "ok": true,
+     "path": "LottieAnimation.named(_:bundle:subdirectory:animationCache:)"
+    }
+   ]
+  },
+  "FloatingPanel": {
+   "passed": 9,
+   "total": 9,
+   "items": [
+    {
+     "pattern": "^FloatingPanelController\\.init\\(delegate:\\)$",
+     "ok": true,
+     "path": "FloatingPanelController.init(delegate:)"
+    },
+    {
+     "pattern": "^FloatingPanelController\\.delegate$",
+     "ok": true,
+     "path": "FloatingPanelController.delegate"
+    },
+    {
+     "pattern": "^FloatingPanelController\\.layout$",
+     "ok": true,
+     "path": "FloatingPanelController.layout"
+    },
+    {
+     "pattern": "^FloatingPanelController\\.set\\(contentViewController:\\)$",
+     "ok": true,
+     "path": "FloatingPanelController.set(contentViewController:)"
+    },
+    {
+     "pattern": "^FloatingPanelController\\.addPanel\\(toParent:",
+     "ok": true,
+     "path": "FloatingPanelController.addPanel(toParent:at:animated:completion:)"
+    },
+    {
+     "pattern": "^FloatingPanelController\\.track\\(scrollView:\\)$",
+     "ok": true,
+     "path": "FloatingPanelController.track(scrollView:)"
+    },
+    {
+     "pattern": "^FloatingPanelController\\.move\\(to:",
+     "ok": true,
+     "path": "FloatingPanelController.move(to:animated:completion:)"
+    },
+    {
+     "pattern": "^FloatingPanelControllerDelegate$",
+     "ok": true,
+     "path": "FloatingPanelControllerDelegate"
+    },
+    {
+     "pattern": "^FloatingPanelLayout$",
+     "ok": true,
+     "path": "FloatingPanelLayout"
+    }
+   ]
+  },
+  "WhatsNewKit": {
+   "passed": 3,
+   "total": 3,
+   "items": [
+    {
+     "pattern": "^WhatsNew\\.init\\(",
+     "ok": true,
+     "path": "WhatsNew.init(version:title:features:primaryAction:secondaryAction:)"
+    },
+    {
+     "pattern": "^WhatsNew\\.Feature\\.init\\(",
+     "ok": true,
+     "path": "WhatsNew.Feature.init(image:title:subtitle:)"
+    },
+    {
+     "pattern": "^WhatsNewViewController\\.init\\(whatsNew:",
+     "ok": true,
+     "path": "WhatsNewViewController.init(whatsNew:layout:)"
+    }
+   ]
+  },
+  "Mantis": {
+   "passed": 5,
+   "total": 5,
+   "items": [
+    {
+     "pattern": "^cropViewController\\(image:",
+     "ok": true,
+     "path": "cropViewController(image:config:cropToolbar:rotationControlView:)"
+    },
+    {
+     "pattern": "^CropViewController\\.crop\\(\\)$",
+     "ok": true,
+     "path": "CropViewController.crop()"
+    },
+    {
+     "pattern": "^CropViewController\\.delegate$",
+     "ok": true,
+     "path": "CropViewController.delegate"
+    },
+    {
+     "pattern": "^CropViewControllerDelegate$",
+     "ok": true,
+     "path": "CropViewControllerDelegate"
+    },
+    {
+     "pattern": "^Config\\.init\\(\\)$",
+     "ok": true,
+     "path": "Config.init()"
+    }
+   ]
+  },
+  "Kingfisher": {
+   "passed": 6,
+   "total": 6,
+   "items": [
+    {
+     "pattern": "^KingfisherManager\\.shared$",
+     "ok": true,
+     "path": "KingfisherManager.shared"
+    },
+    {
+     "pattern": "^KingfisherManager\\.retrieveImage\\(with:",
+     "ok": true,
+     "path": "KingfisherManager.retrieveImage(with:options:progressBlock:downloadTaskUpdated:completionHandler:)"
+    },
+    {
+     "pattern": "^KingfisherWrapper\\.setImage\\(with:",
+     "ok": true,
+     "path": "KingfisherWrapper.setImage(with:placeholder:options:progressBlock:completionHandler:)"
+    },
+    {
+     "pattern": "^ImageCache\\.default$",
+     "ok": true,
+     "path": "ImageCache.default"
+    },
+    {
+     "pattern": "^ImageCache\\.clearCache\\(",
+     "ok": true,
+     "path": "ImageCache.clearCache(completion:)"
+    },
+    {
+     "pattern": "^ImageDownloader\\.downloadImage\\(with:",
+     "ok": true,
+     "path": "ImageDownloader.downloadImage(with:options:completionHandler:)"
+    }
+   ]
+  },
+  "Alamofire": {
+   "passed": 8,
+   "total": 8,
+   "items": [
+    {
+     "pattern": "^Session\\.default$",
+     "ok": true,
+     "path": "Session.default"
+    },
+    {
+     "pattern": "^Session\\.request\\(_:method:",
+     "ok": true,
+     "path": "Session.request(_:method:parameters:encoding:headers:interceptor:shouldAutomaticallyResume:requestModifier:)"
+    },
+    {
+     "pattern": "^DataRequest\\.validate\\(",
+     "ok": true,
+     "path": "DataRequest.validate(_:)"
+    },
+    {
+     "pattern": "^DataRequest\\.responseData\\(",
+     "ok": true,
+     "path": "DataRequest.responseData(queue:dataPreprocessor:emptyResponseCodes:emptyRequestMethods:completionHandler:)"
+    },
+    {
+     "pattern": "^DataRequest\\.responseString\\(",
+     "ok": true,
+     "path": "DataRequest.responseString(queue:dataPreprocessor:encoding:emptyResponseCodes:emptyRequestMethods:completionHandler:)"
+    },
+    {
+     "pattern": "^Session\\.download\\(",
+     "ok": true,
+     "path": "Session.download(_:method:parameters:encoding:headers:interceptor:shouldAutomaticallyResume:requestModifier:to:)"
+    },
+    {
+     "pattern": "^Session\\.request\\(_:method:parameters:encoding:headers:",
+     "ok": true,
+     "path": "Session.request(_:method:parameters:encoding:headers:interceptor:shouldAutomaticallyResume:requestModifier:)"
+    },
+    {
+     "pattern": "^Session\\.download\\(_:method:parameters:encoding:headers:",
+     "ok": true,
+     "path": "Session.download(_:method:parameters:encoding:headers:interceptor:shouldAutomaticallyResume:requestModifier:to:)"
+    }
+   ]
+  },
+  "Nuke": {
+   "passed": 6,
+   "total": 6,
+   "items": [
+    {
+     "pattern": "^ImagePipeline\\.shared$",
+     "ok": true,
+     "path": "ImagePipeline.shared"
+    },
+    {
+     "pattern": "^ImageRequest\\.init\\(url:",
+     "ok": true,
+     "path": "ImageRequest.init(url:processors:priority:options:userInfo:)"
+    },
+    {
+     "pattern": "^ImagePipeline\\.image\\(for:\\)$",
+     "ok": true,
+     "path": "ImagePipeline.image(for:)"
+    },
+    {
+     "pattern": "^ImagePipeline\\.loadImage\\(with:completion:\\)$",
+     "ok": true,
+     "path": "ImagePipeline.loadImage(with:completion:)"
+    },
+    {
+     "pattern": "^loadImage\\(with:options:into:completion:\\)$",
+     "ok": true,
+     "path": "loadImage(with:options:into:completion:)"
+    },
+    {
+     "pattern": "^LazyImageView\\.url$",
+     "ok": true,
+     "path": "LazyImageView.url"
+    }
+   ]
+  },
+  "Auth0": {
+   "passed": 13,
+   "total": 13,
+   "items": [
+    {
+     "pattern": "^webAuth\\(",
+     "ok": true,
+     "path": "webAuth(session:bundle:)"
+    },
+    {
+     "pattern": "^authentication\\(",
+     "ok": true,
+     "path": "authentication(clientId:domain:session:)"
+    },
+    {
+     "pattern": "^WebAuth\\.scope\\(",
+     "ok": true,
+     "path": "WebAuth.scope(_:)"
+    },
+    {
+     "pattern": "^WebAuth\\.audience\\(",
+     "ok": true,
+     "path": "WebAuth.audience(_:)"
+    },
+    {
+     "pattern": "^WebAuth\\.start\\(",
+     "ok": true,
+     "path": "WebAuth.start(_:)"
+    },
+    {
+     "pattern": "^WebAuth\\.logout\\(",
+     "ok": true,
+     "path": "WebAuth.logout(federated:callback:)"
+    },
+    {
+     "pattern": "^Authentication\\.login\\(",
+     "ok": true,
+     "path": "Authentication.login(passkey:challenge:connection:audience:scope:organization:)"
+    },
+    {
+     "pattern": "^Authentication\\.renew\\(",
+     "ok": true,
+     "path": "Authentication.renew(withRefreshToken:audience:scope:)"
+    },
+    {
+     "pattern": "^Authentication\\.userInfo\\(",
+     "ok": true,
+     "path": "Authentication.userInfo(withAccessToken:tokenType:)"
+    },
+    {
+     "pattern": "^CredentialsManager\\.init\\(authentication:",
+     "ok": true,
+     "path": "CredentialsManager.init(authentication:storeKey:dpopThumbprintKey:sessionExpiryKey:storage:maxRetries:)"
+    },
+    {
+     "pattern": "^CredentialsManager\\.store\\(credentials:\\)$",
+     "ok": true,
+     "path": "CredentialsManager.store(credentials:)"
+    },
+    {
+     "pattern": "^CredentialsManager\\.credentials\\(",
+     "ok": true,
+     "path": "CredentialsManager.credentials(withScope:minTTL:parameters:headers:callback:)"
+    },
+    {
+     "pattern": "^Credentials\\.accessToken$",
+     "ok": true,
+     "path": "Credentials.accessToken"
+    }
+   ]
+  },
+  "KeychainAccess": {
+   "passed": 6,
+   "total": 6,
+   "items": [
+    {
+     "pattern": "^Keychain\\.init\\(service:\\)$",
+     "ok": true,
+     "path": "Keychain.init(service:)"
+    },
+    {
+     "pattern": "^Keychain\\.get\\(_:ignoringAttributeSynchronizable:\\)$",
+     "ok": true,
+     "path": "Keychain.get(_:ignoringAttributeSynchronizable:)"
+    },
+    {
+     "pattern": "^Keychain\\.getString\\(",
+     "ok": true,
+     "path": "Keychain.getString(_:ignoringAttributeSynchronizable:)"
+    },
+    {
+     "pattern": "^Keychain\\.getData\\(",
+     "ok": true,
+     "path": "Keychain.getData(_:ignoringAttributeSynchronizable:)"
+    },
+    {
+     "pattern": "^Keychain\\.set\\(_:key:",
+     "ok": true,
+     "path": "Keychain.set(_:key:ignoringAttributeSynchronizable:)"
+    },
+    {
+     "pattern": "^Keychain\\.remove\\(",
+     "ok": true,
+     "path": "Keychain.remove(_:ignoringAttributeSynchronizable:)"
+    }
+   ]
+  },
+  "Mixpanel": {
+   "passed": 7,
+   "total": 7,
+   "items": [
+    {
+     "pattern": "^Mixpanel\\.initialize\\(token:",
+     "ok": true,
+     "path": "Mixpanel.initialize(token:trackAutomaticEvents:flushInterval:instanceName:optOutTrackingByDefault:useUniqueDistinctId:superProperties:serverURL:useGzipCompression:)"
+    },
+    {
+     "pattern": "^Mixpanel\\.mainInstance\\(\\)$",
+     "ok": true,
+     "path": "Mixpanel.mainInstance()"
+    },
+    {
+     "pattern": "^MixpanelInstance\\.track\\(event:properties:\\)$",
+     "ok": true,
+     "path": "MixpanelInstance.track(event:properties:)"
+    },
+    {
+     "pattern": "^MixpanelInstance\\.identify\\(distinctId:",
+     "ok": true,
+     "path": "MixpanelInstance.identify(distinctId:usePeople:completion:)"
+    },
+    {
+     "pattern": "^MixpanelInstance\\.registerSuperProperties\\(",
+     "ok": true,
+     "path": "MixpanelInstance.registerSuperProperties(_:)"
+    },
+    {
+     "pattern": "^MixpanelInstance\\.flush\\(",
+     "ok": true,
+     "path": "MixpanelInstance.flush(performFullFlush:completion:)"
+    },
+    {
+     "pattern": "^People\\.set\\(properties:\\)$",
+     "ok": true,
+     "path": "People.set(properties:)"
+    }
+   ]
+  },
+  "GoogleMaps": {
+   "passed": 9,
+   "total": 9,
+   "items": [
+    {
+     "pattern": "^GMSServices\\.provideAPIKey\\(_:\\)$",
+     "ok": true,
+     "path": "GMSServices.provideAPIKey(_:)"
+    },
+    {
+     "pattern": "^GMSMapView\\.init\\(options:\\)$",
+     "ok": true,
+     "path": "GMSMapView.init(options:)"
+    },
+    {
+     "pattern": "^GMSMapViewOptions\\.camera$",
+     "ok": true,
+     "path": "GMSMapViewOptions.camera"
+    },
+    {
+     "pattern": "^GMSCameraPosition\\.camera\\(withLatitude:longitude:zoom:\\)$",
+     "ok": true,
+     "path": "GMSCameraPosition.camera(withLatitude:longitude:zoom:)"
+    },
+    {
+     "pattern": "^GMSMarker\\.init\\(position:\\)$",
+     "ok": true,
+     "path": "GMSMarker.init(position:)"
+    },
+    {
+     "pattern": "^GMSOverlay\\.map$",
+     "ok": true,
+     "path": "GMSOverlay.map"
+    },
+    {
+     "pattern": "^GMSMapView\\.delegate$",
+     "ok": true,
+     "path": "GMSMapView.delegate"
+    },
+    {
+     "pattern": "^GMSMapViewDelegate$",
+     "ok": true,
+     "path": "GMSMapViewDelegate"
+    },
+    {
+     "pattern": "^GMSMapViewOptions\\.init\\(\\)$",
+     "ok": true,
+     "path": "GMSMapViewOptions.init()"
+    }
+   ]
+  },
+  "AppsFlyer": {
+   "passed": 8,
+   "total": 8,
+   "items": [
+    {
+     "pattern": "^AppsFlyerLib\\.shared\\(\\)$",
+     "ok": true,
+     "path": "AppsFlyerLib.shared()"
+    },
+    {
+     "pattern": "^AppsFlyerLib\\.initialize\\(devKey:appId:\\)$",
+     "ok": true,
+     "path": "AppsFlyerLib.initialize(devKey:appId:)"
+    },
+    {
+     "pattern": "^AppsFlyerLib\\.start\\(\\)$",
+     "ok": true,
+     "path": "AppsFlyerLib.start()"
+    },
+    {
+     "pattern": "^AppsFlyerLib\\.start\\(completionHandler:\\)$",
+     "ok": true,
+     "path": "AppsFlyerLib.start(completionHandler:)"
+    },
+    {
+     "pattern": "^AppsFlyerLib\\.delegate$",
+     "ok": true,
+     "path": "AppsFlyerLib.delegate"
+    },
+    {
+     "pattern": "^AppsFlyerLibDelegate$",
+     "ok": true,
+     "path": "AppsFlyerLibDelegate"
+    },
+    {
+     "pattern": "^AppsFlyerLib\\.logEvent\\(_:withValues:\\)$",
+     "ok": true,
+     "path": "AppsFlyerLib.logEvent(_:withValues:)"
+    },
+    {
+     "pattern": "^AppsFlyerLib\\.customerUserID$",
+     "ok": true,
+     "path": "AppsFlyerLib.customerUserID"
+    }
+   ]
+  },
+  "OneSignal": {
+   "passed": 11,
+   "total": 11,
+   "items": [
+    {
+     "pattern": "^OneSignal\\.initialize\\(_:withLaunchOptions:\\)$",
+     "ok": true,
+     "path": "OneSignal.initialize(_:withLaunchOptions:)"
+    },
+    {
+     "pattern": "^OneSignal\\.Notifications$",
+     "ok": true,
+     "path": "OneSignal.Notifications"
+    },
+    {
+     "pattern": "^OSNotifications\\.requestPermission\\(_:fallbackToSettings:\\)$",
+     "ok": true,
+     "path": "OSNotifications.requestPermission(_:fallbackToSettings:)"
+    },
+    {
+     "pattern": "^OSNotifications\\.addClickListener\\(_:\\)$",
+     "ok": true,
+     "path": "OSNotifications.addClickListener(_:)"
+    },
+    {
+     "pattern": "^OneSignal\\.login\\(_:\\)$",
+     "ok": true,
+     "path": "OneSignal.login(_:)"
+    },
+    {
+     "pattern": "^OneSignal\\.User$",
+     "ok": true,
+     "path": "OneSignal.User"
+    },
+    {
+     "pattern": "^OSUser\\.addTag\\(key:value:\\)$",
+     "ok": true,
+     "path": "OSUser.addTag(key:value:)"
+    },
+    {
+     "pattern": "^OSDebug\\.setLogLevel\\(_:\\)$",
+     "ok": true,
+     "path": "OSDebug.setLogLevel(_:)"
+    },
+    {
+     "pattern": "^OneSignal\\.Debug$",
+     "ok": true,
+     "path": "OneSignal.Debug"
+    },
+    {
+     "pattern": "^OSUser\\.pushSubscription$",
+     "ok": true,
+     "path": "OSUser.pushSubscription"
+    },
+    {
+     "pattern": "^OSPushSubscription\\.optIn\\(\\)$",
+     "ok": true,
+     "path": "OSPushSubscription.optIn()"
+    }
+   ]
+  },
+  "Firebase": {
+   "passed": 10,
+   "total": 10,
+   "items": [
+    {
+     "pattern": "^FirebaseApp\\.configure\\(\\)$",
+     "ok": true,
+     "path": "FirebaseApp.configure()"
+    },
+    {
+     "pattern": "^Messaging\\.messaging\\(\\)$",
+     "ok": true,
+     "path": "Messaging.messaging()"
+    },
+    {
+     "pattern": "^Messaging\\.delegate$",
+     "ok": true,
+     "path": "Messaging.delegate"
+    },
+    {
+     "pattern": "^MessagingDelegate$",
+     "ok": true,
+     "path": "MessagingDelegate"
+    },
+    {
+     "pattern": "^Messaging\\.token\\(completion:\\)$",
+     "ok": true,
+     "path": "Messaging.token(completion:)"
+    },
+    {
+     "pattern": "^Messaging\\.apnsToken$",
+     "ok": true,
+     "path": "Messaging.apnsToken"
+    },
+    {
+     "pattern": "^Analytics\\.logEvent\\(_:parameters:\\)$",
+     "ok": true,
+     "path": "Analytics.logEvent(_:parameters:)"
+    },
+    {
+     "pattern": "^Auth\\.auth\\(\\)$",
+     "ok": true,
+     "path": "Auth.auth()"
+    },
+    {
+     "pattern": "^Auth\\.signIn\\(withEmail:password:completion:\\)$",
+     "ok": true,
+     "path": "Auth.signIn(withEmail:password:completion:)"
+    },
+    {
+     "pattern": "^Auth\\.addStateDidChangeListener\\(_:\\)$",
+     "ok": true,
+     "path": "Auth.addStateDidChangeListener(_:)"
+    }
+   ]
+  },
+  "GoogleSignIn": {
+   "passed": 9,
+   "total": 9,
+   "items": [
+    {
+     "pattern": "^GIDSignIn\\.sharedInstance$",
+     "ok": true,
+     "path": "GIDSignIn.sharedInstance"
+    },
+    {
+     "pattern": "^GIDConfiguration\\.init\\(clientID:\\)$",
+     "ok": true,
+     "path": "GIDConfiguration.init(clientID:)"
+    },
+    {
+     "pattern": "^GIDSignIn\\.configuration$",
+     "ok": true,
+     "path": "GIDSignIn.configuration"
+    },
+    {
+     "pattern": "^GIDSignIn\\.signIn\\(withPresenting:completion:\\)$",
+     "ok": true,
+     "path": "GIDSignIn.signIn(withPresenting:completion:)"
+    },
+    {
+     "pattern": "^GIDSignIn\\.handle\\(_:\\)$",
+     "ok": true,
+     "path": "GIDSignIn.handle(_:)"
+    },
+    {
+     "pattern": "^GIDSignIn\\.restorePreviousSignIn\\(completion:\\)$",
+     "ok": true,
+     "path": "GIDSignIn.restorePreviousSignIn(completion:)"
+    },
+    {
+     "pattern": "^GIDSignInResult\\.user$",
+     "ok": true,
+     "path": "GIDSignInResult.user"
+    },
+    {
+     "pattern": "^GIDGoogleUser\\.idToken$",
+     "ok": true,
+     "path": "GIDGoogleUser.idToken"
+    },
+    {
+     "pattern": "^GIDSignInButton\\.init\\(frame:\\)$",
+     "ok": true,
+     "path": "GIDSignInButton.init(frame:)"
+    }
+   ]
+  },
+  "Facebook": {
+   "passed": 10,
+   "total": 10,
+   "items": [
+    {
+     "pattern": "^ApplicationDelegate\\.shared$",
+     "ok": true,
+     "path": "ApplicationDelegate.shared"
+    },
+    {
+     "pattern": "^ApplicationDelegate\\.application\\(_:didFinishLaunchingWithOptions:\\)$",
+     "ok": true,
+     "path": "ApplicationDelegate.application(_:didFinishLaunchingWithOptions:)"
+    },
+    {
+     "pattern": "^ApplicationDelegate\\.application\\(_:open:options:\\)$",
+     "ok": true,
+     "path": "ApplicationDelegate.application(_:open:options:)"
+    },
+    {
+     "pattern": "^Settings\\.shared$",
+     "ok": true,
+     "path": "Settings.shared"
+    },
+    {
+     "pattern": "^Settings\\.appID$",
+     "ok": true,
+     "path": "Settings.appID"
+    },
+    {
+     "pattern": "^Settings\\.clientToken$",
+     "ok": true,
+     "path": "Settings.clientToken"
+    },
+    {
+     "pattern": "^AppEvents\\.logEvent\\(_:parameters:\\)$",
+     "ok": true,
+     "path": "AppEvents.logEvent(_:parameters:)"
+    },
+    {
+     "pattern": "^LoginManager\\.logIn\\(permissions:from:handler:\\)$",
+     "ok": true,
+     "path": "LoginManager.logIn(permissions:from:handler:)"
+    },
+    {
+     "pattern": "^FBLoginButton\\.init\\(frame:\\)$",
+     "ok": true,
+     "path": "FBLoginButton.init(frame:)"
+    },
+    {
+     "pattern": "^AccessToken\\.current$",
+     "ok": true,
+     "path": "AccessToken.current"
+    }
+   ]
+  },
+  "Mapbox": {
+   "passed": 9,
+   "total": 9,
+   "items": [
+    {
+     "pattern": "^MapView\\.init\\(frame:mapInitOptions:\\)$",
+     "ok": true,
+     "path": "MapView.init(frame:mapInitOptions:)"
+    },
+    {
+     "pattern": "^MapInitOptions\\.init\\(mapOptions:cameraOptions:",
+     "ok": true,
+     "path": "MapInitOptions.init(mapOptions:cameraOptions:styleURI:styleJSON:antialiasingSampleCount:locationDataModel:)"
+    },
+    {
+     "pattern": "^MapboxOptions\\.accessToken$",
+     "ok": true,
+     "path": "MapboxOptions.accessToken"
+    },
+    {
+     "pattern": "^MapboxMap\\.setCamera\\(to:\\)$",
+     "ok": true,
+     "path": "MapboxMap.setCamera(to:)"
+    },
+    {
+     "pattern": "^MapboxMap\\.loadStyle\\(_:transition:reloadPolicy:completion:\\)$",
+     "ok": true,
+     "path": "MapboxMap.loadStyle(_:transition:reloadPolicy:completion:)"
+    },
+    {
+     "pattern": "^MapboxMap\\.onMapLoaded$",
+     "ok": true,
+     "path": "MapboxMap.onMapLoaded"
+    },
+    {
+     "pattern": "^AnnotationOrchestrator\\.makePointAnnotationManager\\(id:",
+     "ok": true,
+     "path": "AnnotationOrchestrator.makePointAnnotationManager(id:layerPosition:clusterOptions:onClusterTap:onClusterLongPress:)"
+    },
+    {
+     "pattern": "^PointAnnotation\\.init\\(id:coordinate:isSelected:isDraggable:\\)$",
+     "ok": true,
+     "path": "PointAnnotation.init(id:coordinate:isSelected:isDraggable:)"
+    },
+    {
+     "pattern": "^PointAnnotationManager\\.annotations$",
+     "ok": true,
+     "path": "PointAnnotationManager.annotations"
+    }
+   ]
+  },
+  "Intercom": {
+   "passed": 8,
+   "total": 8,
+   "items": [
+    {
+     "pattern": "^Intercom\\.setApiKey\\(_:forAppId:\\)$",
+     "ok": true,
+     "path": "Intercom.setApiKey(_:forAppId:)"
+    },
+    {
+     "pattern": "^Intercom\\.loginUnidentifiedUser\\(completion:\\)$",
+     "ok": true,
+     "path": "Intercom.loginUnidentifiedUser(completion:)"
+    },
+    {
+     "pattern": "^Intercom\\.loginUser\\(with:completion:\\)$",
+     "ok": true,
+     "path": "Intercom.loginUser(with:completion:)"
+    },
+    {
+     "pattern": "^ICMUserAttributes\\.init\\(\\)$",
+     "ok": true,
+     "path": "ICMUserAttributes.init()"
+    },
+    {
+     "pattern": "^Intercom\\.present\\(\\)$",
+     "ok": true,
+     "path": "Intercom.present()"
+    },
+    {
+     "pattern": "^Intercom\\.logEvent\\(withName:metaData:\\)$",
+     "ok": true,
+     "path": "Intercom.logEvent(withName:metaData:)"
+    },
+    {
+     "pattern": "^Intercom\\.setDeviceToken\\(_:failure:\\)$",
+     "ok": true,
+     "path": "Intercom.setDeviceToken(_:failure:)"
+    },
+    {
+     "pattern": "^Intercom\\.handlePushNotification\\(_:\\)$",
+     "ok": true,
+     "path": "Intercom.handlePushNotification(_:)"
+    }
+   ]
+  }
+ },
+ "notRun": [],
+ "regressions": []
+}

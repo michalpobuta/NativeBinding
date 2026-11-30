@@ -1,0 +1,549 @@
+{
+ "_comment": [
+  "Android acceptance list: the declarations an app needs first from each corpus library (getting-started code of",
+  "the vendor's documentation). A pattern is a regex on the Java-level declaration path written by as_is.py",
+  "(package.Outer.Inner.member(param types), constructors as <init>), read from .work/android/libs/<id>/declarations.json.",
+  "It passes when a matching declaration is bound; with usable=true it must also be callable from C# as bound (not a",
+  "suspend function taking a Continuation, not a Flow). Checked by reference/measurement/android/tools/check_entry_points.py.",
+  "Written 2026-11-27 before the first measurement; patterns may be added, never removed or loosened.",
+  "Patterns added after the first run never replace the originals: an original that names an API the pinned version does not have keeps failing with 'no public declaration matches'."
+ ],
+ "JavaShapes": [
+  {
+   "pattern": "^com\\.nbfixture\\.shapes\\.Greeter\\.<init>\\(java\\.lang\\.String\\)$",
+   "what": "constructor"
+  },
+  {
+   "pattern": "^com\\.nbfixture\\.shapes\\.Greeter\\.greet\\(java\\.lang\\.String\\)$",
+   "what": "instance method"
+  },
+  {
+   "pattern": "^com\\.nbfixture\\.shapes\\.Greeter\\.shout\\(java\\.lang\\.String\\)$",
+   "what": "static method"
+  },
+  {
+   "pattern": "^com\\.nbfixture\\.shapes\\.Greeter\\.setListener\\(",
+   "what": "listener"
+  },
+  {
+   "pattern": "^com\\.nbfixture\\.shapes\\.Greeter\\.Companion$",
+   "what": "companion instance"
+  },
+  {
+   "pattern": "^com\\.nbfixture\\.shapes\\.Greeter\\.token\\(\\)$",
+   "what": "member using a dependency type"
+  },
+  {
+   "pattern": "^com\\.nbfixture\\.shapes\\.Box\\.<init>\\(",
+   "what": "generic class constructor"
+  }
+ ],
+ "OkHttp": [
+  {
+   "pattern": "^okhttp3\\.OkHttpClient\\.<init>\\(\\)$",
+   "what": "client"
+  },
+  {
+   "pattern": "^okhttp3\\.OkHttpClient\\.Builder\\.build\\(\\)$",
+   "what": "client builder"
+  },
+  {
+   "pattern": "^okhttp3\\.Request\\.Builder\\.url\\(java\\.lang\\.String\\)$",
+   "what": "request url"
+  },
+  {
+   "pattern": "^okhttp3\\.Request\\.Builder\\.build\\(\\)$",
+   "what": "request"
+  },
+  {
+   "pattern": "^okhttp3\\.OkHttpClient\\.newCall\\(okhttp3\\.Request\\)$",
+   "what": "new call"
+  },
+  {
+   "pattern": "^okhttp3\\.Call\\.enqueue\\(okhttp3\\.Callback\\)$",
+   "what": "async call"
+  },
+  {
+   "pattern": "^okhttp3\\.Call\\.execute\\(\\)$",
+   "what": "sync call"
+  },
+  {
+   "pattern": "^okhttp3\\.ResponseBody\\.string\\(\\)$",
+   "what": "body text"
+  },
+  {
+   "pattern": "^okhttp3\\.MediaType\\.(Companion\\.)?get\\(java\\.lang\\.String\\)$",
+   "what": "media type (added after the first run)"
+  },
+  {
+   "pattern": "^okhttp3\\.RequestBody\\.(Companion\\.)?create\\(java\\.lang\\.String,okhttp3\\.MediaType\\)$",
+   "what": "request body (added after the first run)"
+  }
+ ],
+ "Retrofit": [
+  {
+   "pattern": "^retrofit2\\.Retrofit\\.Builder\\.<init>\\(\\)$",
+   "what": "builder"
+  },
+  {
+   "pattern": "^retrofit2\\.Retrofit\\.Builder\\.baseUrl\\(java\\.lang\\.String\\)$",
+   "what": "base url"
+  },
+  {
+   "pattern": "^retrofit2\\.Retrofit\\.Builder\\.addConverterFactory\\(",
+   "what": "converter"
+  },
+  {
+   "pattern": "^retrofit2\\.Retrofit\\.Builder\\.build\\(\\)$",
+   "what": "build"
+  },
+  {
+   "pattern": "^retrofit2\\.Retrofit\\.create\\(java\\.lang\\.Class\\)$",
+   "what": "service proxy"
+  },
+  {
+   "pattern": "^retrofit2\\.Call\\.enqueue\\(retrofit2\\.Callback\\)$",
+   "what": "async call"
+  },
+  {
+   "pattern": "^retrofit2\\.Response\\.body\\(\\)$",
+   "what": "body"
+  }
+ ],
+ "Coil": [
+  {
+   "pattern": "^coil3\\.ImageLoader\\.Builder\\.<init>\\(android\\.content\\.Context\\)$",
+   "what": "loader builder"
+  },
+  {
+   "pattern": "^coil3\\.ImageLoader\\.Builder\\.build\\(\\)$",
+   "what": "loader"
+  },
+  {
+   "pattern": "^coil3\\.SingletonImageLoader\\.get\\(android\\.content\\.Context\\)$",
+   "what": "singleton loader"
+  },
+  {
+   "pattern": "^coil3\\.request\\.ImageRequest\\.Builder\\.<init>\\(android\\.content\\.Context\\)$",
+   "what": "request builder"
+  },
+  {
+   "pattern": "^coil3\\.request\\.ImageRequest\\.Builder\\.data\\(java\\.lang\\.Object\\)$",
+   "what": "request data"
+  },
+  {
+   "pattern": "^coil3\\.request\\.\\w+\\.target\\(coil3\\.request\\.ImageRequest\\.Builder,android\\.widget\\.ImageView\\)$",
+   "what": "target ImageView (extension)"
+  },
+  {
+   "pattern": "^coil3\\.ImageLoader\\.enqueue\\(coil3\\.request\\.ImageRequest\\)$",
+   "what": "enqueue"
+  },
+  {
+   "pattern": "^coil3\\.ImageLoader\\.execute\\(coil3\\.request\\.ImageRequest,",
+   "what": "execute (suspend)",
+   "usable": true
+  }
+ ],
+ "Glide": [
+  {
+   "pattern": "^com\\.bumptech\\.glide\\.Glide\\.with\\(android\\.content\\.Context\\)$",
+   "what": "with context"
+  },
+  {
+   "pattern": "^com\\.bumptech\\.glide\\.RequestManager\\.load\\(java\\.lang\\.String\\)$",
+   "what": "load url"
+  },
+  {
+   "pattern": "^com\\.bumptech\\.glide\\.RequestBuilder\\.into\\(android\\.widget\\.ImageView\\)$",
+   "what": "into view"
+  },
+  {
+   "pattern": "^com\\.bumptech\\.glide\\.request\\.BaseRequestOptions\\.placeholder\\(int\\)$",
+   "what": "placeholder"
+  },
+  {
+   "pattern": "^com\\.bumptech\\.glide\\.Glide\\.get\\(android\\.content\\.Context\\)$",
+   "what": "instance"
+  }
+ ],
+ "Mixpanel": [
+  {
+   "pattern": "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.getInstance\\(android\\.content\\.Context,java\\.lang\\.String,boolean\\)$",
+   "what": "instance"
+  },
+  {
+   "pattern": "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.track\\(java\\.lang\\.String\\)$",
+   "what": "track"
+  },
+  {
+   "pattern": "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.track\\(java\\.lang\\.String,org\\.json\\.JSONObject\\)$",
+   "what": "track with properties"
+  },
+  {
+   "pattern": "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.identify\\(java\\.lang\\.String\\)$",
+   "what": "identify"
+  },
+  {
+   "pattern": "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.getPeople\\(\\)$",
+   "what": "people"
+  },
+  {
+   "pattern": "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.People\\.set\\(java\\.lang\\.String,java\\.lang\\.Object\\)$",
+   "what": "people set"
+  },
+  {
+   "pattern": "^com\\.mixpanel\\.android\\.mpmetrics\\.MixpanelAPI\\.flush\\(\\)$",
+   "what": "flush"
+  },
+  {
+   "pattern": "^com\\.mixpanel\\.android\\.eventbridge\\.MixpanelEventBridge\\.events\\(\\)$",
+   "what": "event flow (Flow; added 2026-11-28)",
+   "usable": true
+  }
+ ],
+ "Amplitude": [
+  {
+   "pattern": "^com\\.amplitude\\.android\\.Amplitude\\.<init>\\(com\\.amplitude\\.android\\.Configuration\\)$",
+   "what": "client"
+  },
+  {
+   "pattern": "^com\\.amplitude\\.android\\.Configuration\\.<init>\\(java\\.lang\\.String,android\\.content\\.Context",
+   "what": "configuration"
+  },
+  {
+   "pattern": "^com\\.amplitude\\.core\\.Amplitude\\.track\\(java\\.lang\\.String",
+   "what": "track"
+  },
+  {
+   "pattern": "^com\\.amplitude\\.(android|core)\\.Amplitude\\.setUserId\\(java\\.lang\\.String",
+   "what": "user id"
+  },
+  {
+   "pattern": "^com\\.amplitude\\.core\\.Amplitude\\.identify\\(com\\.amplitude\\.core\\.events\\.Identify",
+   "what": "identify"
+  },
+  {
+   "pattern": "^com\\.amplitude\\.core\\.Amplitude\\.flush\\(\\)$",
+   "what": "flush"
+  }
+ ],
+ "Auth0": [
+  {
+   "pattern": "^com\\.auth0\\.android\\.Auth0\\.(<init>|getInstance)\\(java\\.lang\\.String,java\\.lang\\.String",
+   "what": "account"
+  },
+  {
+   "pattern": "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.login\\(com\\.auth0\\.android\\.Auth0\\)$",
+   "what": "login builder"
+  },
+  {
+   "pattern": "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.Builder\\.withScheme\\(java\\.lang\\.String\\)$",
+   "what": "scheme"
+  },
+  {
+   "pattern": "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.Builder\\.withScope\\(java\\.lang\\.String\\)$",
+   "what": "scope"
+  },
+  {
+   "pattern": "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.Builder\\.start\\(android\\.content\\.Context,com\\.auth0\\.android\\.callback\\.Callback\\)$",
+   "what": "start with callback"
+  },
+  {
+   "pattern": "^com\\.auth0\\.android\\.provider\\.WebAuthProvider\\.Builder\\.await\\(android\\.content\\.Context",
+   "what": "start (suspend)",
+   "usable": true
+  },
+  {
+   "pattern": "^com\\.auth0\\.android\\.authentication\\.AuthenticationAPIClient\\.<init>\\(com\\.auth0\\.android\\.Auth0\\)$",
+   "what": "API client"
+  },
+  {
+   "pattern": "^com\\.auth0\\.android\\.authentication\\.storage\\.CredentialsManager\\.getCredentials\\(com\\.auth0\\.android\\.callback\\.Callback\\)$",
+   "what": "credentials"
+  }
+ ],
+ "Lottie": [
+  {
+   "pattern": "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.<init>\\(android\\.content\\.Context\\)$",
+   "what": "view"
+  },
+  {
+   "pattern": "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.setAnimation\\(java\\.lang\\.String\\)$",
+   "what": "animation from asset"
+  },
+  {
+   "pattern": "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.setAnimationFromUrl\\(java\\.lang\\.String\\)$",
+   "what": "animation from url"
+  },
+  {
+   "pattern": "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.playAnimation\\(\\)$",
+   "what": "play"
+  },
+  {
+   "pattern": "^com\\.airbnb\\.lottie\\.LottieAnimationView\\.setRepeatCount\\(int\\)$",
+   "what": "repeat"
+  },
+  {
+   "pattern": "^com\\.airbnb\\.lottie\\.LottieCompositionFactory\\.fromAsset\\(android\\.content\\.Context,java\\.lang\\.String\\)$",
+   "what": "composition"
+  }
+ ],
+ "Stripe": [
+  {
+   "pattern": "^com\\.stripe\\.android\\.PaymentConfiguration(\\.Companion)?\\.init\\(android\\.content\\.Context,java\\.lang\\.String",
+   "what": "publishable key"
+  },
+  {
+   "pattern": "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.(<init>\\(androidx\\.activity\\.ComponentActivity,com\\.stripe\\.android\\.paymentsheet\\.PaymentSheetResultCallback\\)|Builder\\.build\\(androidx\\.activity\\.ComponentActivity\\))$",
+   "what": "sheet"
+  },
+  {
+   "pattern": "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.presentWithPaymentIntent\\(java\\.lang\\.String,com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.Configuration\\)$",
+   "what": "present"
+  },
+  {
+   "pattern": "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.Configuration\\.Builder\\.<init>\\(java\\.lang\\.String\\)$",
+   "what": "configuration builder"
+  },
+  {
+   "pattern": "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheetResultCallback\\.onPaymentSheetResult\\(",
+   "what": "result callback"
+  },
+  {
+   "pattern": "^com\\.stripe\\.android\\.paymentsheet\\.PaymentSheet\\.FlowController\\.(Companion\\.)?create\\(",
+   "what": "flow controller"
+  }
+ ],
+ "RevenueCat": [
+  {
+   "pattern": "^com\\.revenuecat\\.purchases\\.Purchases(\\.Companion)?\\.configure\\(com\\.revenuecat\\.purchases\\.PurchasesConfiguration\\)$",
+   "what": "configure"
+  },
+  {
+   "pattern": "^com\\.revenuecat\\.purchases\\.PurchasesConfiguration\\.Builder\\.<init>\\(android\\.content\\.Context,java\\.lang\\.String\\)$",
+   "what": "configuration builder"
+  },
+  {
+   "pattern": "^com\\.revenuecat\\.purchases\\.Purchases(\\.Companion)?\\.getSharedInstance\\(\\)$",
+   "what": "shared instance"
+  },
+  {
+   "pattern": "^com\\.revenuecat\\.purchases\\.Purchases\\.getOfferings\\(com\\.revenuecat\\.purchases\\.interfaces\\.ReceiveOfferingsCallback\\)$",
+   "what": "offerings (callback)"
+  },
+  {
+   "pattern": "^com\\.revenuecat\\.purchases\\.Purchases\\.purchase\\(com\\.revenuecat\\.purchases\\.PurchaseParams,",
+   "what": "purchase"
+  },
+  {
+   "pattern": "^com\\.revenuecat\\.purchases\\.Purchases\\.getCustomerInfo\\(com\\.revenuecat\\.purchases\\.interfaces\\.ReceiveCustomerInfoCallback\\)$",
+   "what": "customer info"
+  },
+  {
+   "pattern": "^com\\.revenuecat\\.purchases\\.\\w+\\.awaitOfferings\\(",
+   "what": "offerings (suspend)",
+   "usable": true
+  },
+  {
+   "pattern": "^com\\.revenuecat\\.purchases\\.\\w+\\.awaitCustomerInfo\\(",
+   "what": "customer info (suspend; added 2026-11-28)",
+   "usable": true
+  }
+ ],
+ "StreamChat": [
+  {
+   "pattern": "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient\\.Builder\\.<init>\\(java\\.lang\\.String,android\\.content\\.Context\\)$",
+   "what": "client builder"
+  },
+  {
+   "pattern": "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient\\.Builder\\.build\\(\\)$",
+   "what": "client"
+  },
+  {
+   "pattern": "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient(\\.Companion)?\\.instance\\(\\)$",
+   "what": "instance"
+  },
+  {
+   "pattern": "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient\\.connectUser\\(io\\.getstream\\.chat\\.android\\.models\\.User,java\\.lang\\.String",
+   "what": "connect user"
+  },
+  {
+   "pattern": "^io\\.getstream\\.result\\.call\\.Call\\.enqueue\\(io\\.getstream\\.result\\.call\\.Call\\.Callback\\)$",
+   "what": "async call"
+  },
+  {
+   "pattern": "^io\\.getstream\\.chat\\.android\\.client\\.ChatClient\\.channel\\(java\\.lang\\.String,java\\.lang\\.String\\)$",
+   "what": "channel"
+  },
+  {
+   "pattern": "^io\\.getstream\\.chat\\.android\\.ui\\.feature\\.channels\\.list\\.ChannelListView\\.<init>\\(android\\.content\\.Context\\)$",
+   "what": "channel list view"
+  },
+  {
+   "pattern": "^io\\.getstream\\.chat\\.android\\.models\\.User\\.<init>\\(java\\.lang\\.String,",
+   "what": "user (vendor docs: User(id = ..., name = ...)); its shortened default-argument forms bound (added 2026-11-29)",
+   "shortened": true
+  }
+ ],
+ "Adyen": [
+  {
+   "pattern": "^com\\.adyen\\.checkout\\.dropin\\.DropIn\\.registerForDropInResult\\(androidx\\.activity\\.ComponentActivity,com\\.adyen\\.checkout\\.dropin\\.SessionDropInCallback\\)$",
+   "what": "register result"
+  },
+  {
+   "pattern": "^com\\.adyen\\.checkout\\.dropin\\.DropIn\\.startPayment\\(android\\.content\\.Context,androidx\\.activity\\.result\\.ActivityResultLauncher,com\\.adyen\\.checkout\\.sessions\\.core\\.CheckoutSession,",
+   "what": "start payment"
+  },
+  {
+   "pattern": "^com\\.adyen\\.checkout\\.sessions\\.core\\.CheckoutSessionProvider\\.createSession\\(",
+   "what": "create session (suspend)",
+   "usable": true
+  },
+  {
+   "pattern": "^com\\.adyen\\.checkout\\.components\\.core\\.CheckoutConfiguration\\.<init>\\(com\\.adyen\\.checkout\\.core\\.Environment,java\\.lang\\.String",
+   "what": "configuration"
+  },
+  {
+   "pattern": "^com\\.adyen\\.checkout\\.core\\.Environment\\.(TEST|Companion)$",
+   "what": "environment"
+  }
+ ],
+ "GoogleMaps": [
+  {
+   "pattern": "^com\\.google\\.android\\.gms\\.maps\\.MapView\\.<init>\\(android\\.content\\.Context\\)$",
+   "what": "map view"
+  },
+  {
+   "pattern": "^com\\.google\\.android\\.gms\\.maps\\.MapView\\.getMapAsync\\(com\\.google\\.android\\.gms\\.maps\\.OnMapReadyCallback\\)$",
+   "what": "map async"
+  },
+  {
+   "pattern": "^com\\.google\\.android\\.gms\\.maps\\.OnMapReadyCallback\\.onMapReady\\(com\\.google\\.android\\.gms\\.maps\\.GoogleMap\\)$",
+   "what": "ready callback"
+  },
+  {
+   "pattern": "^com\\.google\\.android\\.gms\\.maps\\.GoogleMap\\.addMarker\\(com\\.google\\.android\\.gms\\.maps\\.model\\.MarkerOptions\\)$",
+   "what": "marker"
+  },
+  {
+   "pattern": "^com\\.google\\.android\\.gms\\.maps\\.model\\.MarkerOptions\\.position\\(com\\.google\\.android\\.gms\\.maps\\.model\\.LatLng\\)$",
+   "what": "marker position"
+  },
+  {
+   "pattern": "^com\\.google\\.android\\.gms\\.maps\\.model\\.LatLng\\.<init>\\(double,double\\)$",
+   "what": "LatLng"
+  },
+  {
+   "pattern": "^com\\.google\\.android\\.gms\\.maps\\.CameraUpdateFactory\\.newLatLngZoom\\(com\\.google\\.android\\.gms\\.maps\\.model\\.LatLng,float\\)$",
+   "what": "camera update"
+  },
+  {
+   "pattern": "^com\\.google\\.android\\.gms\\.maps\\.GoogleMap\\.moveCamera\\(com\\.google\\.android\\.gms\\.maps\\.CameraUpdate\\)$",
+   "what": "move camera"
+  }
+ ],
+ "AppsFlyer": [
+  {
+   "pattern": "^com\\.appsflyer\\.AppsFlyerLib\\.getInstance\\(\\)$",
+   "what": "instance"
+  },
+  {
+   "pattern": "^com\\.appsflyer\\.AppsFlyerLib\\.init\\(java\\.lang\\.String,com\\.appsflyer\\.AppsFlyerConversionListener,android\\.content\\.Context\\)$",
+   "what": "init"
+  },
+  {
+   "pattern": "^com\\.appsflyer\\.AppsFlyerLib\\.start\\(android\\.content\\.Context\\)$",
+   "what": "start"
+  },
+  {
+   "pattern": "^com\\.appsflyer\\.AppsFlyerLib\\.logEvent\\(android\\.content\\.Context,java\\.lang\\.String,java\\.util\\.Map\\)$",
+   "what": "log event"
+  },
+  {
+   "pattern": "^com\\.appsflyer\\.AppsFlyerLib\\.setCustomerUserId\\(java\\.lang\\.String\\)$",
+   "what": "user id"
+  },
+  {
+   "pattern": "^com\\.appsflyer\\.AppsFlyerConversionListener\\.onConversionDataSuccess\\(java\\.util\\.Map\\)$",
+   "what": "conversion listener"
+  },
+  {
+   "pattern": "^com\\.appsflyer\\.AppsFlyerLib\\.init\\(java\\.lang\\.String,com\\.appsflyer\\.share\\.AppsFlyerConversionListener,android\\.content\\.Context\\)$",
+   "what": "init (7.x package of the listener; added after the first run)"
+  },
+  {
+   "pattern": "^com\\.appsflyer\\.AppsFlyerLib\\.start\\(\\)$",
+   "what": "start (7.x signature; added after the first run)"
+  },
+  {
+   "pattern": "^com\\.appsflyer\\.share\\.AppsFlyerConversionListener\\.onConversionDataSuccess\\(java\\.util\\.Map\\)$",
+   "what": "conversion listener (7.x package; added after the first run)"
+  }
+ ],
+ "OneSignal": [
+  {
+   "pattern": "^com\\.onesignal\\.OneSignal\\.initWithContext\\(android\\.content\\.Context,java\\.lang\\.String\\)$",
+   "what": "init"
+  },
+  {
+   "pattern": "^com\\.onesignal\\.OneSignal\\.getNotifications\\(\\)$",
+   "what": "notifications"
+  },
+  {
+   "pattern": "^com\\.onesignal\\.notifications\\.INotificationsManager\\.requestPermission\\(boolean,",
+   "what": "request permission (suspend)",
+   "usable": true
+  },
+  {
+   "pattern": "^com\\.onesignal\\.notifications\\.INotificationsManager\\.addClickListener\\(com\\.onesignal\\.notifications\\.INotificationClickListener\\)$",
+   "what": "click listener"
+  },
+  {
+   "pattern": "^com\\.onesignal\\.OneSignal\\.login\\(java\\.lang\\.String\\)$",
+   "what": "login"
+  },
+  {
+   "pattern": "^com\\.onesignal\\.OneSignal\\.getDebug\\(\\)$",
+   "what": "debug"
+  },
+  {
+   "pattern": "^com\\.onesignal\\.debug\\.IDebugManager\\.setLogLevel\\(com\\.onesignal\\.debug\\.LogLevel\\)$",
+   "what": "log level"
+  }
+ ],
+ "Firebase": [
+  {
+   "pattern": "^com\\.google\\.firebase\\.messaging\\.FirebaseMessaging\\.getInstance\\(\\)$",
+   "what": "messaging"
+  },
+  {
+   "pattern": "^com\\.google\\.firebase\\.messaging\\.FirebaseMessaging\\.getToken\\(\\)$",
+   "what": "token"
+  },
+  {
+   "pattern": "^com\\.google\\.firebase\\.messaging\\.FirebaseMessaging\\.subscribeToTopic\\(java\\.lang\\.String\\)$",
+   "what": "topic"
+  },
+  {
+   "pattern": "^com\\.google\\.firebase\\.messaging\\.FirebaseMessagingService\\.onMessageReceived\\(com\\.google\\.firebase\\.messaging\\.RemoteMessage\\)$",
+   "what": "service callback"
+  },
+  {
+   "pattern": "^com\\.google\\.firebase\\.analytics\\.FirebaseAnalytics\\.getInstance\\(android\\.content\\.Context\\)$",
+   "what": "analytics"
+  },
+  {
+   "pattern": "^com\\.google\\.firebase\\.analytics\\.FirebaseAnalytics\\.logEvent\\(java\\.lang\\.String,android\\.os\\.Bundle\\)$",
+   "what": "log event"
+  },
+  {
+   "pattern": "^com\\.google\\.firebase\\.auth\\.FirebaseAuth\\.getInstance\\(\\)$",
+   "what": "auth"
+  },
+  {
+   "pattern": "^com\\.google\\.firebase\\.auth\\.FirebaseAuth\\.signInWithEmailAndPassword\\(java\\.lang\\.String,java\\.lang\\.String\\)$",
+   "what": "sign in"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="NativeBinding.Build" Version="0.1.0" />
+  <!-- A corpus library (Mixpanel 8.13.0, Maven Central) declared with JavaAdditions. Mixpanel's binding leaves out two
+       public fields whose names are also the names of nested types (MixpanelFlagVariant.source / Source,
+       Source.Fallback.reason / Reason; report.json: dropped); the additions read them from Java. The checks build flag
+       variants locally: no Mixpanel instance, no token, no network. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <ApplicationId>dev.nbexp.mixpanelxadditions</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>android-arm64</RuntimeIdentifier>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Id MixpanelX: its own cache entries next to the supply-chain steps' "Mixpanel" ones -->
+    <NativeBindingMavenDependency Include="com.mixpanel.android:mixpanel-android" Version="8.13.0" Id="MixpanelX"
+                                  JavaAdditions="Native/MixpanelAdditions" />
+  </ItemGroup>
+</Project>
