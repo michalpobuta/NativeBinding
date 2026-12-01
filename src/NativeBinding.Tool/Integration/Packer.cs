@@ -96,6 +96,12 @@ public static class Packer
                 <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
                 <NoWarn>$(NoWarn);NU5100;NU5128;NU5104</NoWarn>
                 <Deterministic>true</Deterministic>
+                <!-- the package is not built from the repository the output folder is in: without these the nuspec
+                     named that repository's commit (<repository type="git" commit="..." />) -->
+                <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+                <SourceRevisionId></SourceRevisionId>
+                <RepositoryCommit></RepositoryCommit>
+                <PublishRepositoryUrl>false</PublishRepositoryUrl>
                 <EnableDefaultItems>false</EnableDefaultItems>
                 <GenerateDocumentationFile>false</GenerateDocumentationFile>
               </PropertyGroup>

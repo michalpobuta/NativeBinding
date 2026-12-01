@@ -8,7 +8,7 @@
 # What it runs (all from the repository, no invented flags; checked against scripts/verify.sh and the argument parser of
 # scripts/verify.py on 2026-11-28):
 #   job unit-tests    : dotnet test tests/NativeBinding.Tool.Tests
-#                       (404 passed on the Mac on 2026-11-30)
+#                       (405 passed on the Mac on 2026-11-30)
 #   job verify-subset : scripts/verify.sh --only toy,KeychainAccess --no-runtime --no-unit
 #                       = generate ToyLib and KeychainAccess 4.2.2 with nbtool, compile wrapper and binding, check entry points.
 #                       Generation time in the recorded run: ToyLib 8.8 s, KeychainAccess 11.8 s.

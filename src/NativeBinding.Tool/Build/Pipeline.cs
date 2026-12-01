@@ -958,7 +958,7 @@ public sealed partial class Pipeline(PipelineOptions o)
             : "";
 
     /// <summary>The binding project around ApiDefinition.cs / StructsAndEnums.cs (<paramref name="refs"/>: NativeReference lines).</summary>
-    void WriteBindingProject(string dir, string id, string refs)
+    internal void WriteBindingProject(string dir, string id, string refs)
     {
         // stop MSBuild from importing the repository's Directory.Build.props: the project is standalone
         File.WriteAllText(Path.Combine(dir, "Directory.Build.props"), "<Project />\n");
@@ -986,6 +986,12 @@ public sealed partial class Pipeline(PipelineOptions o)
                 <DebugSymbols>false</DebugSymbols>
                 <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
                 <PathMap>$(MSBuildProjectDirectory)=/_/{id}.Binding</PathMap>
+                <!-- nothing of the repository the cache directory happens to be in: the SDK asks git for the commit
+                     and appends it to the informational version (measured: the same declaration gave other bytes
+                     after a commit); an environment variable SourceRevisionId would do the same -->
+                <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+                <SourceRevisionId></SourceRevisionId>
+                <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
               </PropertyGroup>
               <ItemGroup>
                 <ObjcBindingApiDefinition Include="ApiDefinition.cs" />

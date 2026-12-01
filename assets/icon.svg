@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- NativeBinding package icon: two interlocked frames, the native library (warm) and its C# binding (cool). -->
+  <defs>
+    <linearGradient id="native" gradientUnits="userSpaceOnUse" x1="84" y1="84" x2="316" y2="316">
+      <stop offset="0" stop-color="#FFB547"/>
+      <stop offset="1" stop-color="#FF5F6D"/>
+    </linearGradient>
+    <linearGradient id="managed" gradientUnits="userSpaceOnUse" x1="196" y1="196" x2="428" y2="428">
+      <stop offset="0" stop-color="#5B9BFF"/>
+      <stop offset="1" stop-color="#A45CFF"/>
+    </linearGradient>
+    <rect id="a" x="84" y="84" width="232" height="232" rx="58"/>
+    <rect id="b" x="196" y="196" width="232" height="232" rx="58"/>
+    <clipPath id="over-b"><rect x="270" y="150" width="92" height="92"/></clipPath>
+    <clipPath id="over-a"><rect x="150" y="270" width="92" height="92"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#171B36"/>
+  <g fill="none" stroke-linejoin="round">
+    <use href="#a" stroke="url(#native)" stroke-width="44"/>
+    <!-- the binding passes over the library at the upper crossing ... -->
+    <use href="#b" stroke="#171B36" stroke-width="68" clip-path="url(#over-b)"/>
+    <use href="#b" stroke="url(#managed)" stroke-width="44"/>
+    <!-- ... and under it at the lower one -->
+    <use href="#a" stroke="#171B36" stroke-width="68" clip-path="url(#over-a)"/>
+    <use href="#a" stroke="url(#native)" stroke-width="44" clip-path="url(#over-a)"/>
+  </g>
+</svg>

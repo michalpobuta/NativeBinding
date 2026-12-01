@@ -5,7 +5,7 @@ What this repository's own test run needs and does. Users of the package do not 
 
 ## Requirements (this repository's Mac)
 
-Verified on 2026-11-29 (full run from a clean `.work/`, exit 0, and the vendor apps) on (`verification/summary.json`, `toolchain`, records what a run used):
+Verified on 2026-11-30 (full run from a clean `.work/`, exit 0, and the vendor apps) on (`verification/summary.json`, `toolchain`, records what a run used):
 
 - Xcode 27.2 (Swift 6.4.2, iOS 27.2 SDK) at `/Applications/Xcode_27.2.app`, selected per process with `DEVELOPER_DIR`
   (`xcode-select` may point elsewhere); iPhone 17 simulator on iOS 27.2
@@ -52,6 +52,13 @@ the library holds is NB1011 and leaves the library's declarations as they are); 
 `tests/declared/AndroidAdditionsApp` (our greeter with Java additions; Debug after an edit, Release with R8) and
 `tests/declared/MixpanelAdditionsApp` (Mixpanel 8.13.0, no token, no network), and checks NB2021, NB2022, NB2023, NB2002 and
 NB2024 (a group, and OkHttp, which Microsoft binds).
+
+Git repositories of the run's own. P6 and the Android determinism step keep a cache directory inside a git repository
+they create under `.work/` (`scratch_commit` in `scripts/verify.py`: `git init` and empty commits, with the user's and the
+system's git configuration switched off and the repository's own `.git` named in every call, so git never looks at the
+checkout). What is generated must not depend on the repository it is generated in, and with a repository of its own the
+check does not depend on the tree being a git checkout or on a commit somebody makes during a run
+(`docs/design-notes.md`, "Nothing of the repository the cache is in").
 
 The package under test. `tests/declared/Directory.Build.props` lists `~/.nuget/packages` as a restore fallback folder (so
 that the workload's packages are not downloaded again), and NuGet looks in the packages folder first, then in the fallback

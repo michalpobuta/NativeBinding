@@ -340,6 +340,29 @@ public class BuildLayerTests
         finally { Directory.Delete(dir, true); }
     }
 
+    /// <summary>The binding project must not let the SDK ask git: with the cache directory inside a repository the
+    /// assembly carried that repository's commit ("1.0.0+&lt;commit&gt;"), so one declaration gave other bytes after a
+    /// commit (found on 2026-11-30; proven on built assemblies by scripts/verify.py, P6 and A).</summary>
+    [Fact]
+    public void Binding_project_takes_nothing_from_the_repository_it_is_built_in()
+    {
+        var dir = Temp("bindingproj");
+        try
+        {
+            new Pipeline(new PipelineOptions { Id = "Mini", Products = new() { "Mini" }, OutDir = dir, WorkDir = dir })
+                .WriteBindingProject(dir, "Mini", "");
+            var proj = File.ReadAllText(Path.Combine(dir, "Mini.Binding.csproj"));
+            Assert.Contains("<EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>", proj);
+            Assert.Contains("<SourceRevisionId></SourceRevisionId>", proj);
+            Assert.Contains("<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>", proj);
+            Assert.Contains("<Deterministic>true</Deterministic>", proj);
+            Assert.Contains("<DebugType>none</DebugType>", proj);
+            // standalone: nothing of a Directory.Build.props above the cache directory either
+            Assert.Equal("<Project />\n", File.ReadAllText(Path.Combine(dir, "Directory.Build.props")));
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
     [Fact]
     public void Pack_refuses_an_entry_that_does_not_verify_or_lacks_licences()
     {
