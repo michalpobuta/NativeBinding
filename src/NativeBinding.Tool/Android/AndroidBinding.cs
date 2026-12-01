@@ -321,6 +321,11 @@ public sealed partial class AndroidBinding(AndroidBindingOptions o)
         // no PDB and no debug directory: the assembly then names no path of the machine it was built on (measured: the
         // PDB path with the user name and the process id was in every binding assembly); source paths mapped as well
         sb.Append("    <DebugType>none</DebugType>\n    <DebugSymbols>false</DebugSymbols>\n    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>\n");
+        // nothing of the repository the cache directory happens to be in: the SDK asks git for the commit and appends it
+        // to the informational version (measured on the iOS side: the same declaration gave other bytes after a commit);
+        // an environment variable SourceRevisionId would do the same
+        sb.Append("    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>\n    <SourceRevisionId></SourceRevisionId>\n");
+        sb.Append("    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>\n");
         sb.Append("    <NoWarn>$(NoWarn);CS0618;CS0612;CS0108;CS0114;CS0109;CS8600;CS8601;CS8602;CS8603;CS8604;CS8605;CS8618;CS8625;CS8765;CS8767</NoWarn>\n");
         sb.Append($"    <RestorePackagesPath>{Esc(o.PackagesDir)}</RestorePackagesPath>\n");
         // no globbing of **/*.java (AndroidJavaSource, compiled by the SDK's javac without -proc:none) or **/*.jar, **/*.aar:

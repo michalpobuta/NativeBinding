@@ -1,8 +1,8 @@
 # Verification summary
 
-Run: 2026-11-30T12:06:35 → 2026-11-30T13:52:02 on Xcode 27.2 Build version 27B52 (Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)), dotnet 11.0.100, iOS packs Microsoft.iOS.Ref.net11.0_27.2/27.2.11039, simulator FA8FF5FF-7ECF-4CC6-89B2-C00D32140FEC (iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-27-2). Command: `scripts/verify.sh --coreclr --sdks --android-corpus --android-runtime`
+Run: 2026-11-30T21:41:59 → 2026-11-30T23:25:47 on Xcode 27.2 Build version 27B52 (Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)), dotnet 11.0.100, iOS packs Microsoft.iOS.Ref.net11.0_27.2/27.2.11039, simulator FA8FF5FF-7ECF-4CC6-89B2-C00D32140FEC (iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-27-2). Command: `scripts/verify.sh --coreclr --sdks --android-corpus --android-runtime`
 
-Unit tests: **PASS** (393 passed, 0 failed)
+Unit tests: **PASS** (405 passed, 0 failed)
 
 P0 (toy end to end on the simulator): **PASS**
 
@@ -60,14 +60,14 @@ Members = public callable members (functions, initializers, properties, subscrip
 
 | SDK | Version | Modules | Library builds | Wrapper compiles | Binding compiles | Members | Emitted | Skipped by rule | Dropped by fallback (Swift / C#) | C# fallback iterations | Entry points | Seconds | Lowest free disk |
 |---|---|---|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|
-| GoogleMaps | 11.4.0 | GoogleMaps (binary) | yes | yes | yes | 470 | 457 | 13 | 0 / 0 | 0 | 9/9 | 36.6 | 30.54 GB |
-| AppsFlyer | 7.0.4 | AppsFlyerLib (binary) | yes | yes | yes | 244 | 242 | 2 | 0 / 0 | 0 | 8/8 | 55.5 | 30.05 GB |
-| OneSignal | 5.8.1 | OneSignalFramework (binary), OneSignalUser (binary), OneSignalNotifications (binary), OneSignalLiveActivities (binary), OneSignalExtension (binary), OneSignalOutcomes (binary), OneSignalOSCore (binary), OneSignalCore (binary) | yes | yes | yes | 1057 | 952 | 105 | 0 / 0 | 0 | 11/11 | 49.0 | 30.46 GB |
-| Firebase | 13.2.0 | FirebaseCore (clang), FirebaseMessaging (clang), FirebaseAnalytics (binary), FirebaseAuth (swift), FirebaseAuthInternal (clang) | yes | yes | yes | 510 | 484 | 24 | 2 / 0 | 0 | 10/10 | 101.8 | 28.79 GB |
-| GoogleSignIn | 10.1.0 | GoogleSignIn (clang) | yes | yes | yes | 79 | 63 | 16 | 0 / 0 | 0 | 9/9 | 24.9 | 30.46 GB |
-| Facebook | 19.0.1 | FBAEMKit (binary), FBSDKCoreKit_Basics (binary), FBSDKCoreKit (binary), FBSDKLoginKit (binary) | yes | yes | yes | 1076 | 812 | 264 | 0 / 0 | 0 | 10/10 | 95.0 | 30.13 GB |
-| Mapbox | 11.26.0 | MapboxMaps (swift), MapboxCommon (binary), MapboxCoreMaps (binary), Turf (binary) | yes | yes | yes | 4158 | 3360 | 752 | 35 / 0 | 0 | 9/9 | 199.2 | 29.58 GB |
-| Intercom | 19.13.0 | Intercom (binary) | yes | yes | yes | 119 | 106 | 13 | 0 / 0 | 0 | 8/8 | 17.2 | 30.62 GB |
+| GoogleMaps | 11.4.0 | GoogleMaps (binary) | yes | yes | yes | 470 | 457 | 13 | 0 / 0 | 0 | 9/9 | 39.9 | 34.39 GB |
+| AppsFlyer | 7.0.4 | AppsFlyerLib (binary) | yes | yes | yes | 244 | 242 | 2 | 0 / 0 | 0 | 8/8 | 41.9 | 33.86 GB |
+| OneSignal | 5.8.1 | OneSignalFramework (binary), OneSignalUser (binary), OneSignalNotifications (binary), OneSignalLiveActivities (binary), OneSignalExtension (binary), OneSignalOutcomes (binary), OneSignalOSCore (binary), OneSignalCore (binary) | yes | yes | yes | 1057 | 952 | 105 | 0 / 0 | 0 | 11/11 | 47.8 | 34.32 GB |
+| Firebase | 13.2.0 | FirebaseCore (clang), FirebaseMessaging (clang), FirebaseAnalytics (binary), FirebaseAuth (swift), FirebaseAuthInternal (clang) | yes | yes | yes | 510 | 484 | 24 | 2 / 0 | 0 | 10/10 | 104.5 | 32.63 GB |
+| GoogleSignIn | 10.1.0 | GoogleSignIn (clang) | yes | yes | yes | 79 | 63 | 16 | 0 / 0 | 0 | 9/9 | 23.8 | 34.32 GB |
+| Facebook | 19.0.1 | FBAEMKit (binary), FBSDKCoreKit_Basics (binary), FBSDKCoreKit (binary), FBSDKLoginKit (binary) | yes | yes | yes | 1076 | 812 | 264 | 0 / 0 | 0 | 10/10 | 93.4 | 33.99 GB |
+| Mapbox | 11.26.0 | MapboxMaps (swift), MapboxCommon (binary), MapboxCoreMaps (binary), Turf (binary) | yes | yes | yes | 4158 | 3360 | 752 | 35 / 0 | 0 | 9/9 | 184.3 | 33.41 GB |
+| Intercom | 19.13.0 | Intercom (binary) | yes | yes | yes | 119 | 106 | 13 | 0 / 0 | 0 | 8/8 | 17.8 | 34.46 GB |
 - **AppsFlyer** carried: resources ['AppsFlyerLib.framework/PrivacyInfo.xcprivacy'], dynamic frameworks []
 - **OneSignal** carried: resources [], dynamic frameworks ['OneSignalFramework.xcframework', 'OneSignalUser.xcframework', 'OneSignalNotifications.xcframework', 'OneSignalLiveActivities.xcframework', 'OneSignalExtension.xcframework', 'OneSignalOutcomes.xcframework', 'OneSignalOSCore.xcframework', 'OneSignalCore.xcframework']
 - **Facebook** carried: resources [], dynamic frameworks ['FBSDKCoreKit.xcframework', 'FBAEMKit.xcframework', 'FBSDKCoreKit_Basics.xcframework', 'FBSDKLoginKit.xcframework']
@@ -245,7 +245,7 @@ CHECK super properties read back PASS expected=blue/42/1 actual=blue/42/1
 CHECK track(event:properties:) returns PASS
 CHECK a non-conforming value fails visibly and nothing reaches the library PASS value for key 'nb_view': a value of type UIView does not conform to Mixpanel.MixpanelType
 CHECK reset completion block called PASS
-CHECK reset gives a new distinct id PASS distinctId=$device:8219F3F5-AE6C-4463-BE44-33018ECFC6B3
+CHECK reset gives a new distinct id PASS distinctId=$device:153FFA14-56DA-4AF1-81E6-76679C024E9D
 DONE pass=15 fail=0
 ```
 ### Auth0 (Auth0App): PASS
@@ -295,7 +295,7 @@ CHECK screen presented PASS
 CHECK SwiftUI content laid out PASS subviews=3
 CHECK SwiftUI factory returns a UIHostingController of WhatsNewView PASS class=_TtGC7SwiftUI19UIHostingControllerV11WhatsNewKit12WhatsNewView_
 CHECK SwiftUI screen presented PASS
-LOG objc[15608]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.DIxLpo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x17b5d0398) and /private/var/run/com.apple.security.cryptexd
+LOG objc[67273]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.DIxLpo/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x15b24c398) and /private/var/run/com.apple.security.cryptexd
 CHECK hosting view on screen renders WhatsNewView PASS class=_TtGC7SwiftUI14_UIHostingViewV11WhatsNewKit12WhatsNewView_ window=True
 CHECK hosting view laid out PASS frame={{0, 0}, {402, 812}}
 INFO accessibility labels: Continue | NativeBinding | Generated, Presented from C#
@@ -326,43 +326,47 @@ Every build below is a plain `dotnet build -v:n` of a project in `tests/declared
 
 | Step | Result | Seconds | Cache miss / hit | nbtool processes | xcodebuild in log | Errors |
 |---|---|---:|---|---:|---:|---|
-| pack NativeBinding.Build into .work/feed | PASS | 2.3 | – / – | – | – | – |
-| first build, cold cache (Mantis + KeychainAccess generated) | PASS | 38.3 | 2 / 0 | 32 | 8 | – |
-| second build, nothing changed (no process started by nbtool, no xcodebuild in the log) | PASS | 1.5 | 0 / 2 | 0 | 0 | – |
-| rebuild after deleting the app's obj/ and bin/ | PASS | 6.4 | 0 / 2 | 0 | 0 | – |
-| rebuild after a C# edit (C# recompiled, binding from the cache) | PASS | 2.4 | 0 / 2 | 0 | 0 | – |
+| pack NativeBinding.Build into .work/feed | PASS | 1.9 | – / – | – | – | – |
+| first build, cold cache (Mantis + KeychainAccess generated) | PASS | 40.8 | 2 / 0 | 32 | 8 | – |
+| second build, nothing changed (no process started by nbtool, no xcodebuild in the log) | PASS | 1.6 | 0 / 2 | 0 | 0 | – |
+| rebuild after deleting the app's obj/ and bin/ | PASS | 7.4 | 0 / 2 | 0 | 0 | – |
+| rebuild after a C# edit (C# recompiled, binding from the cache) | PASS | 2.7 | 0 / 2 | 0 | 0 | – |
 | DeclaredApp on the simulator (crop screen + keychain round trip) | PASS | – | – / – | – | – | – |
 | dotnet clean keeps the cache | PASS | 0.4 | – / – | – | – | – |
 | design-time build with a cache entry gets the references | PASS | 0.4 | – / – | 0 | – | – |
 | design-time build without a cache entry: no reference, no error, nothing generated | PASS | 0.4 | – / – | 0 | – | – |
-| multi-targeted net11.0;net11.0-ios library: only the iOS build resolves the package | PASS | 0.9 | 0 / 1 | 0 | 0 | – |
-| local package: first build generates | PASS | 18.8 | 1 / 0 | 18 | 5 | – |
-| local package: unchanged source is a cache hit | PASS | 1.4 | 0 / 1 | 0 | 0 | – |
-| local package: changed source regenerates and the new Swift API is callable from C# | PASS | 12.6 | 1 / 0 | 16 | 4 | – |
-| two concurrent builds of the same key: one generates, the other waits for the lock and uses the entry | PASS | 16.9 | – / – | – | – | – |
-| failed generation: one MSBuild error NB1001 with the log path | PASS | 5.9 | 1 / 0 | 5 | 3 | error NB1001: Mini (local ./.work/declared/fixture/BrokenPkg): generating the binding failed: library build failed (stage library-build). First error: ./.work/n |
+| multi-targeted net11.0;net11.0-ios library: only the iOS build resolves the package | PASS | 1.0 | 0 / 1 | 0 | 0 | – |
+| local package: first build generates | PASS | 21.3 | 1 / 0 | 18 | 5 | – |
+| local package: unchanged source is a cache hit | PASS | 1.6 | 0 / 1 | 0 | 0 | – |
+| local package: changed source regenerates and the new Swift API is callable from C# | PASS | 14.5 | 1 / 0 | 16 | 4 | – |
+| two concurrent builds of the same key: one generates, the other waits for the lock and uses the entry | PASS | 19.4 | – / – | – | – | – |
+| failed generation: one MSBuild error NB1001 with the log path | PASS | 5.8 | 1 / 0 | 5 | 3 | error NB1001: Mini (local ./.work/declared/fixture/BrokenPkg): generating the binding failed: library build failed (stage library-build). First error: ./.work/n |
 | invalid declaration: one MSBuild error NB1002 | PASS | 0.7 | 0 / 0 | 0 | 0 | error NB1002: 'https://github.com/guoyingtao/Mantis': Version '3.1' is not an exact version, ranges and branches are not supported (use x.y.z) [./.work/declared |
-| device build -r ios-arm64 (device slice generated; compiled and linked, not signed) | PASS | 68.6 | 2 / 0 | 44 | 10 | – |
-| .NET MAUI app with the same declarations builds (bindings from the cache) | PASS | 10.6 | 0 / 2 | 0 | 0 | – |
+| device build -r ios-arm64 (device slice generated; compiled and linked, not signed) | PASS | 66.4 | 2 / 0 | 44 | 10 | – |
+| .NET MAUI app with the same declarations builds (bindings from the cache) | PASS | 12.3 | 0 / 2 | 0 | 0 | – |
 | MAUI app on the simulator | PASS | – | – / – | – | – | – |
-| Objective-C package declared in the project (tests/fixtures/ObjcPkg): generated and built | PASS | 17.9 | 1 / 0 | 19 | 4 | – |
+| Objective-C package declared in the project (tests/fixtures/ObjcPkg): generated and built | PASS | 21.0 | 1 / 0 | 19 | 4 | – |
 | ObjcDeclaredApp on the simulator (UIView subclass, C# delegate, NSError, metatype, C function) | PASS | – | – / – | – | – | – |
-| SwiftAdditions: KeychainAccess (git) with Native/KeychainAdditions: generated as one binding; the additions' members bound and flagged in report.json, the library's numbers the same as without additions, its tuple / nested-collection members still skipped | PASS | 19.6 | 1 / 0 | 19 | 4 | – |
+| SwiftAdditions: KeychainAccess (git) with Native/KeychainAdditions: generated as one binding; the additions' members bound and flagged in report.json (the four members of the extension of Keychain on Keychain), the library's numbers and declarations the same as without additions, its tuple / nested-collection members still skipped | PASS | 21.3 | 1 / 0 | 19 | 4 | – |
 | AdditionsApp on the simulator: the additions called with the library's own C# types (Keychain, ItemClass), structs instead of tuples | PASS | – | – / – | – | – | – |
-| SwiftAdditions: second build is a cache hit and starts no process | PASS | 1.5 | 0 / 1 | 0 | 0 | – |
-| SwiftAdditions: an edited file regenerates the binding and the new Swift function is callable from C# | PASS | 15.3 | 1 / 0 | 19 | 4 | – |
+| AdditionsApp on the simulator: the members of the additions' extension of Keychain called on the library's C# type (Keychain.Shared, keychain.AllEntries(), keychain.EntryCount, keychain.SameService(other)): five checks pass | PASS | – | – / – | – | – | – |
+| SwiftAdditions: second build is a cache hit and starts no process | PASS | 1.6 | 0 / 1 | 0 | 0 | – |
+| SwiftAdditions: an edited file regenerates the binding and the new Swift function is callable from C# | PASS | 16.5 | 1 / 0 | 19 | 4 | – |
 | AdditionsApp after the edit on the simulator: the new function returns its value | PASS | – | – / – | – | – | – |
-| SwiftAdditions with a compile error: one MSBuild error NB1010 naming the file as declared, its line and column and the compiler's message; nothing cached | PASS | 7.3 | 1 / 0 | 5 | 3 | error NB1010: Mini (local ./.work/declared/fixture-additions/MiniPkg): the SwiftAdditions (../adds-broken) do not compile: ../adds-broken/Sub/Broken.swift:4:12: |
-| SwiftAdditions with a generic function and an extension of a library type: built; warning NB1011 for each, naming the declaration and the reason | PASS | 19.3 | 1 / 0 | 21 | 5 | – |
+| SwiftAdditions with a compile error: one MSBuild error NB1010 naming the file as declared, its line and column and the compiler's message; nothing cached | PASS | 7.8 | 1 / 0 | 5 | 3 | error NB1010: Mini (local ./.work/declared/fixture-additions/MiniPkg): the SwiftAdditions (../adds-broken) do not compile: ../adds-broken/Sub/Broken.swift:4:12: |
+| MiniPkg without additions (the reference of the next steps): built | PASS | 9.9 | 0 / 1 | 2 | 1 | – |
+| SwiftAdditions with extensions of library types: their members bound as members of the library's C# types (Engine.twice(), Config.describe(); the app calls e.Twice() and c.Describe()); warning NB1011 for each shape without a rule (generic function, generic member, type inside an extension, extension of an SDK type, of a library protocol, an added conformance), naming the declaration and the reason; the library's declarations the same as without additions | PASS | 21.8 | 1 / 0 | 21 | 5 | – |
+| SwiftAdditions whose extension members Swift cannot tell from the library's inside the binding (Engine.run(times:) with the library's signature; static make(), which the binding's call of the library's make(name:retries:) without its defaulted arguments would silently reach): one MSBuild error NB1010 naming both declarations; nothing cached, no library member dropped | PASS | 10.7 | 1 / 0 | 12 | 3 | error NB1010: Mini (local ./.work/declared/fixture-additions/MiniPkg): the SwiftAdditions (../adds-clash) cannot be used: the SwiftAdditions declare members the |
+| SwiftAdditions with an extension member whose C# name (Run) the library's Engine.run(times:) holds: built; the library's member keeps its name and stays bound, the additions' member is not bound with NB1011 naming the reason; the library's declarations the same as without additions | PASS | 21.8 | 1 / 0 | 21 | 5 | – |
 | SwiftAdditions naming a directory that does not exist: one MSBuild error NB1002 | PASS | 0.7 | 0 / 0 | 0 | 0 | error NB1002: '../MiniPkg': SwiftAdditions '../adds-missing': the directory ./.work/declared/fixture-additions/adds-missing does not exist [./.work/declared/fix |
-| SwiftAdditions on a declaration that must be bound together with another (FeatureA + FeatureB share SharedCore): refused with NB1006 | PASS | 28.5 | 2 / 0 | 43 | 10 | error NB1006: FeatureA + FeatureB link the same code (SharedCore) and must be bound together in one framework, but FeatureA declares SwiftAdditions (../adds-gro |
+| SwiftAdditions on a declaration that must be bound together with another (FeatureA + FeatureB share SharedCore): refused with NB1006 | PASS | 33.0 | 2 / 0 | 43 | 10 | error NB1006: FeatureA + FeatureB link the same code (SharedCore) and must be bound together in one framework, but FeatureA declares SwiftAdditions (../adds-gro |
 | every build of this phase used this tree's NativeBinding.Build (extracted under .work/, file for file the package in .work/feed) | PASS | – | – / – | – | – | – |
 - pack NativeBinding.Build into .work/feed: `{"userNameInPackage": []}`
 - DeclaredApp on the simulator (crop screen + keychain round trip): `{"reason": ""}`
 - design-time build with a cache entry gets the references: `{"bindingReferences": ["KeychainAccess.Binding.dll", "Mantis.Binding.dll"]}`
 - design-time build without a cache entry: no reference, no error, nothing generated: `{"bindingReferences": []}`
 - multi-targeted net11.0;net11.0-ios library: only the iOS build resolves the package: `{"nativeBindingTargetRuns": [{"tfm": "net11.0-ios", "rid": "iossimulator-arm64", "configuration": "Debug", "lookupOnly": false}]}`
-- two concurrent builds of the same key: one generates, the other waits for the lock and uses the entry: `{"newEntries": ["Mini-292239db16174ce3e6a7"], "builds": [{"exitCode": 0, "misses": 1, "hits": 0, "waited": 0, "log": ".work/declared/logs/12-concurrent-a.log"}, {"exitCode": 0, "misses": 0, "hits": 1, "waited": 1, "log": ".work/declared/logs/12-concurrent-b.log"}]}`
+- two concurrent builds of the same key: one generates, the other waits for the lock and uses the entry: `{"newEntries": ["Mini-dc778787dbd40ec7073b"], "builds": [{"exitCode": 0, "misses": 1, "hits": 0, "waited": 0, "log": ".work/declared/logs/12-concurrent-a.log"}, {"exitCode": 0, "misses": 0, "hits": 1, "waited": 1, "log": ".work/declared/logs/12-concurrent-b.log"}]}`
 - device build -r ios-arm64 (device slice generated; compiled and linked, not signed): `{"binaries": {"DeclaredApp": "arm64 platform=2", "Frameworks/NBMantis.framework/NBMantis": "arm64 platform=2", "Frameworks/NBKeychainAccess.framework/NBKeychainAccess": "arm64 platform=2", "codesign": ["./.work/declared/DeclaredApp/bin/Debug/net11.0-ios/ios-arm64/DeclaredApp.app: code object is not signed at all"]}}`
 - MAUI app on the simulator: `{"reason": ""}`
 - ObjcDeclaredApp on the simulator (UIView subclass, C# delegate, NSError, metatype, C function): `{"reason": ""}`
@@ -414,7 +418,7 @@ CHECK declared: C enum value without a case round-trips PASS expected=8 color=8 
 DONE pass=8 fail=0
 ```
 
-Package content: `NativeBinding.Build.nuspec`, `Sdk/Sdk.props`, `Sdk/Sdk.targets`, `THIRD-PARTY-NOTICES.txt`, `build/NativeBinding.Build.props`, `build/NativeBinding.Build.targets`, `tools/net11.0/nbtool.deps.json`, `tools/net11.0/nbtool.dll`, `tools/net11.0/nbtool.runtimeconfig.json`. Cache size after the step: 40.6 MB.
+Package content: `NativeBinding.Build.nuspec`, `Sdk/Sdk.props`, `Sdk/Sdk.targets`, `THIRD-PARTY-NOTICES.txt`, `build/NativeBinding.Build.props`, `build/NativeBinding.Build.targets`, `tools/net11.0/nbtool.deps.json`, `tools/net11.0/nbtool.dll`, `tools/net11.0/nbtool.runtimeconfig.json`. Cache size after the step: 41.2 MB.
 
 ## A: Android, declared Maven libraries of our own code (`NativeBindingMavenDependency`)
 
@@ -422,58 +426,60 @@ Package content: `NativeBinding.Build.nuspec`, `Sdk/Sdk.props`, `Sdk/Sdk.targets
 |---|---|---:|---|---:|---|
 | our own Maven repository built with javac (dev.nbexp.fixture:core, :greeter, :coroutines, :procbait, :baited) | PASS | 3.8 | – / – | – | – |
 | control: javac without -proc:none runs the annotation processor registered in dev.nbexp.fixture:procbait | PASS | – | – / – | – | – |
-| pack NativeBinding.Build into .work/feed | PASS | 0.7 | – / – | – | – |
-| Android app, two NativeBindingMavenDependency items: the build generates the bindings | PASS | 24.6 | 3 / 3 | 9 | – |
-| Android app: second build is a cache hit and starts no process | PASS | 1.2 | 0 / 3 | 0 | – |
+| pack NativeBinding.Build into .work/feed | PASS | 0.8 | – / – | – | – |
+| Android app, two NativeBindingMavenDependency items: the build generates the bindings | PASS | 27.6 | 3 / 3 | 9 | – |
+| Android app: second build is a cache hit and starts no process | PASS | 1.3 | 0 / 3 | 0 | – |
 | Android lock file written at the first restore (resolved modules and SHA-256 of every downloaded file) | PASS | – | – / – | – | – |
 | Android lock file: a recorded SHA-256 that does not match the bytes is NB2011 (fail closed) | PASS | 0.4 | 0 / 0 | 0 | error NB2011: Coroutines (dev.nbexp.fixture:coroutines:1.0.0): org.jetbrains.kotlin:kotlin-stdlib:2.1.0/kotlin-stdlib-2.1.0.module from https://repo1.maven.org/ |
-| supply chain: Mixpanel 8.13.0 (Maven Central, bundled) declared in an app; binding generated, lock written | PASS | 43.3 | 1 / 1 | 3 | – |
+| supply chain: Mixpanel 8.13.0 (Maven Central, bundled) declared in an app; binding generated, lock written | PASS | 43.6 | 1 / 1 | 3 | – |
 | supply chain: the lock records the .aar by coordinate/file with its repository and SHA-256 | PASS | – | – / – | – | – |
-| supply chain: a valid modified cached .aar, plan cache kept, binding cache removed -> NB2011, nothing generated, cached, referenced or packaged | PASS | 1.5 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): the cached file ./.work/nbcache/android/v1/maven/central/com/mixpanel/android/mixpanel-an |
-| supply chain: a valid modified cached .aar with its download record rewritten to match, plan cache kept, binding cache removed -> NB2011, nothing generated, cached, referenced or packaged | PASS | 1.0 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): com.mixpanel.android:mixpanel-android:8.13.0/mixpanel-android-8.13.0.aar from https://rep |
-| supply chain: the right bytes back, the next build succeeds without manual cleaning | PASS | 17.3 | 1 / 1 | 3 | – |
-| supply chain: modified .aar with the plan cache removed -> NB2011 at restore, no plan cached from the wrong bytes | PASS | 0.4 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): the cached file ./.work/nbcache/android/v1/maven/central/com/mixpanel/android/mixpanel-an |
-| supply chain: the right bytes back after that, the next build succeeds without manual cleaning | PASS | 9.1 | 0 / 1 | 0 | – |
+| supply chain: a valid modified cached .aar, plan cache kept, binding cache removed -> NB2011, nothing generated, cached, referenced or packaged | PASS | 1.1 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): the cached file ./.work/nbcache/android/v1/maven/central/com/mixpanel/android/mixpanel-an |
+| supply chain: a valid modified cached .aar with its download record rewritten to match, plan cache kept, binding cache removed -> NB2011, nothing generated, cached, referenced or packaged | PASS | 1.1 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): com.mixpanel.android:mixpanel-android:8.13.0/mixpanel-android-8.13.0.aar from https://rep |
+| supply chain: the right bytes back, the next build succeeds without manual cleaning | PASS | 19.6 | 1 / 1 | 3 | – |
+| supply chain: modified .aar with the plan cache removed -> NB2011 at restore, no plan cached from the wrong bytes | PASS | 0.5 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): the cached file ./.work/nbcache/android/v1/maven/central/com/mixpanel/android/mixpanel-an |
+| supply chain: the right bytes back after that, the next build succeeds without manual cleaning | PASS | 10.9 | 0 / 1 | 0 | – |
 | supply chain: a file the lock records from another repository -> NB2011 | PASS | 0.4 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): com.mixpanel.android:mixpanel-android:8.13.0/mixpanel-android-8.13.0.aar comes from https |
 | supply chain: a file the lock has no record of -> NB2011 (not silently added) | PASS | 0.4 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): com.mixpanel.android:mixpanel-android:8.13.0/mixpanel-android-8.13.0.aar is read from htt |
 | supply chain: NativeBindingLockMode=locked with no record -> NB2011 and the lock file is not written | PASS | 0.4 | 0 / 0 | 0 | error NB2011: Mixpanel (com.mixpanel.android:mixpanel-android:8.13.0): the lock file has no record of Mixpanel (NativeBindingLockMode=locked records nothing), l |
 | supply chain: update mode (the default) records the entry again and builds | PASS | 1.3 | 0 / 1 | 0 | – |
 | determinism: the same plans generated in two cache directories give byte-identical lib/ files (DLL, .aar) without local paths | PASS | – | – / – | – | – |
-| control: an .aar's consumer rules reach R8 in a Release build (plain AndroidLibrary item): the class only its -keep rule names is in the dex, a class no rule names is not | PASS | 10.7 | 0 / 0 | 0 | – |
-| recorded: the .NET for Android SDK skips the whole ProGuard file of an .aar that has the global option -printconfiguration (XA4322): no file written, and the file's -keep rule is lost (no class of the .aar in the dex) | PASS | 9.9 | 0 / 0 | 0 | – |
-| the same .aar declared with NativeBindingMavenDependency, Release build with R8: no file written; report.json and the build list the removed option, the permission, the provider, the service and the native library | PASS | 12.4 | 1 / 1 | 1 | – |
+| recorded: the first of the two cache directories is inside a git repository of the run's own, and a plain class library built there names its commit (the SDK's default) | PASS | 0.6 | – / – | – | – |
+| no lib/ file of either cache names a commit (of the cache's repository or of this checkout) | PASS | – | – / – | – | – |
+| control: an .aar's consumer rules reach R8 in a Release build (plain AndroidLibrary item): the class only its -keep rule names is in the dex, a class no rule names is not | PASS | 11.9 | 0 / 0 | 0 | – |
+| recorded: the .NET for Android SDK skips the whole ProGuard file of an .aar that has the global option -printconfiguration (XA4322): no file written, and the file's -keep rule is lost (no class of the .aar in the dex) | PASS | 11.2 | 0 / 0 | 0 | – |
+| the same .aar declared with NativeBindingMavenDependency, Release build with R8: no file written; report.json and the build list the removed option, the permission, the provider, the service and the native library | PASS | 12.7 | 1 / 1 | 1 | – |
 | the same build: the .aar's -keep rule still reaches R8 (the non-public class only that rule names is in the dex), and the SDK skips no ProGuard file (no XA4322) | PASS | – | – / – | – | – |
-| recorded: the SDK skips the whole ProGuard file of an .aar that has -dontobfuscate (XA4322, plain AndroidLibrary item, Release with R8), and the file's -keep rule is lost (the non-public class it names is not in the dex) | PASS | 10.1 | 0 / 0 | 0 | – |
-| the same .aar through NativeBindingMavenDependency: -dontobfuscate is removed from the bundled copy (report.json lists it with the reason, the build message names it), the SDK skips no ProGuard file (no XA4322) and the -keep rule reaches R8 (Hidden is in the dex) | PASS | 11.6 | 1 / 1 | 1 | – |
-| recorded: the same .aar as a plain AndroidLibrary item, Release with R8: the include of a file that does not exist reaches R8 and the build fails on it | PASS | 6.1 | 0 / 0 | 0 | – |
-| the same .aar through NativeBindingMavenDependency: exactly the include is removed and listed, the annotation-based keep rules stay (both non-public classes they name are in the dex) and the build succeeds | PASS | 12.0 | 1 / 1 | 1 | – |
-| NB2018: a bundled .aar's manifest uses ${nbexpHost} and the app gives no value: one error naming it (not the built-in applicationId), the build stops before the SDK's manifest merger (no XAAMM0000, no merged manifest), nothing generated | PASS | 1.1 | 0 / 0 | 0 | error NB2018: Placeholder: dev.nbexp.fixture:placeholder:1.0.0 uses manifest placeholders that the app does not give a value for: nbexpHost (application, meta-d |
+| recorded: the SDK skips the whole ProGuard file of an .aar that has -dontobfuscate (XA4322, plain AndroidLibrary item, Release with R8), and the file's -keep rule is lost (the non-public class it names is not in the dex) | PASS | 11.4 | 0 / 0 | 0 | – |
+| the same .aar through NativeBindingMavenDependency: -dontobfuscate is removed from the bundled copy (report.json lists it with the reason, the build message names it), the SDK skips no ProGuard file (no XA4322) and the -keep rule reaches R8 (Hidden is in the dex) | PASS | 13.2 | 1 / 1 | 1 | – |
+| recorded: the same .aar as a plain AndroidLibrary item, Release with R8: the include of a file that does not exist reaches R8 and the build fails on it | PASS | 6.0 | 0 / 0 | 0 | – |
+| the same .aar through NativeBindingMavenDependency: exactly the include is removed and listed, the annotation-based keep rules stay (both non-public classes they name are in the dex) and the build succeeds | PASS | 12.7 | 1 / 1 | 1 | – |
+| NB2018: a bundled .aar's manifest uses ${nbexpHost} and the app gives no value: one error naming it (not the built-in applicationId), the build stops before the SDK's manifest merger (no XAAMM0000, no merged manifest), nothing generated | PASS | 1.0 | 0 / 0 | 0 | error NB2018: Placeholder: dev.nbexp.fixture:placeholder:1.0.0 uses manifest placeholders that the app does not give a value for: nbexpHost (application, meta-d |
 | NB2018 follows the SDK's split: two pairs passed with -p: and %3B are one pair (key nbexpOther), so nbexpHost has no value | PASS | 0.9 | 0 / 0 | 0 | error NB2018: Placeholder: dev.nbexp.fixture:placeholder:1.0.0 uses manifest placeholders that the app does not give a value for: nbexpHost (application, meta-d |
-| the value given in AndroidManifestPlaceholders (made up): the app builds, the merged manifest has it and the app's ApplicationId for ${applicationId}; report.json lists both placeholders; the build says which names it checked (no value in nbtool's output) | PASS | 5.0 | 1 / 1 | 1 | – |
-| the value changed: the app builds, the binding is a cache hit (the values are in no key), the merged manifest has the new value | PASS | 3.6 | 0 / 1 | 0 | – |
-| recorded: the same .aar as a plain AndroidLibrary item without the property: the SDK's manifest merger fails (XAAMM0000, no value for <nbexpHost>) | PASS | 1.7 | 0 / 0 | 0 | – |
-| NB2019: a bundled .aar whose AndroidManifest.xml is not well-formed XML stops the build with its coordinate (it used to be bundled with nothing reported); nothing generated | PASS | 0.9 | 0 / 0 | 0 | error NB2019: Badmanifest: the bundled dev.nbexp.fixture:badmanifest:1.0.0 (badmanifest-1.0.0.aar) cannot be read: its AndroidManifest.xml is not well-formed XM |
+| the value given in AndroidManifestPlaceholders (made up): the app builds, the merged manifest has it and the app's ApplicationId for ${applicationId}; report.json lists both placeholders; the build says which names it checked (no value in nbtool's output) | PASS | 5.6 | 1 / 1 | 1 | – |
+| the value changed: the app builds, the binding is a cache hit (the values are in no key), the merged manifest has the new value | PASS | 4.1 | 0 / 1 | 0 | – |
+| recorded: the same .aar as a plain AndroidLibrary item without the property: the SDK's manifest merger fails (XAAMM0000, no value for <nbexpHost>) | PASS | 1.8 | 0 / 0 | 0 | – |
+| NB2019: a bundled .aar whose AndroidManifest.xml is not well-formed XML stops the build with its coordinate (it used to be bundled with nothing reported); nothing generated | PASS | 1.0 | 0 / 0 | 0 | error NB2019: Badmanifest: the bundled dev.nbexp.fixture:badmanifest:1.0.0 (badmanifest-1.0.0.aar) cannot be read: its AndroidManifest.xml is not well-formed XM |
 | NB2003: a referenced project's binding bundles the same Maven module as the app's own declaration (both declare greeter) | PASS | 1.4 | 0 / 1 | 0 | error NB2003: Greeter: dev.nbexp.fixture:core:1.0.0, dev.nbexp.fixture:greeter:1.0.0 would be bundled but the app already gets the binding Greeter.Binding of a  |
 | every declaration removed: the next restore no longer references the Microsoft packages they added (generated props removed) | PASS | – | – / – | – | – |
 | the cache entry keeps what was compiled: binding-src has the C# additions (Async wrappers, coroutine runtime) next to the facades and Metadata.xml | PASS | – | – / – | – | – |
-| Android app: obj/ and bin/ wiped, the binding comes from the cache | PASS | 8.1 | 0 / 3 | 0 | – |
+| Android app: obj/ and bin/ wiped, the binding comes from the cache | PASS | 9.5 | 0 / 3 | 0 | – |
 | Android design-time build against an empty cache: nothing is resolved or generated, no error | PASS | 0.4 | – / – | – | – |
-| .NET MAUI Android app with the same declarations (bindings from the cache) | PASS | 23.8 | 0 / 3 | 0 | – |
-| one project declaring a Swift package and a Maven library, multi-targeting net11.0;net11.0-ios;net11.0-android | PASS | 3.8 | 0 / 2 | 1 | – |
+| .NET MAUI Android app with the same declarations (bindings from the cache) | PASS | 27.0 | 0 / 3 | 0 | – |
+| one project declaring a Swift package and a Maven library, multi-targeting net11.0;net11.0-ios;net11.0-android | PASS | 3.7 | 0 / 2 | 1 | – |
 | a version range is refused with NB2002 | PASS | 0.4 | 0 / 0 | 0 | error NB2002: 'com.squareup.okhttp3:okhttp': Version '[5.0,6.0)' is not an exact release version, ranges and snapshots are not supported [./.work/android/baddec |
-| a Maven declaration with NativeBinding.Build as a PackageReference is NB2010 (the SDK form is required) | PASS | 0.5 | 0 / 0 | 0 | error NB2010: NativeBindingMavenDependency needs NativeBinding.Build as an MSBuild SDK: replace the PackageReference with <Sdk Name="NativeBinding.Build" Versio |
-| a declared library whose dependency registers an annotation processor: app built, the processor did not run (nbtool's javac has -proc:none; the registration is removed from the bundled copy) | PASS | 5.9 | 1 / 1 | 3 | – |
-| JavaAdditions: greeter with Native/GreeterAdditions (companion facade off): one binding; the additions' members usable and flagged, Greeter's companion members still dropped in the library's part, the sources not compiled a second time by the app's own javac, the lock record the same as without additions | PASS | 7.0 | 1 / 1 | 3 | – |
-| JavaAdditions: second build is a cache hit and starts no process | PASS | 1.2 | 0 / 1 | 0 | – |
-| JavaAdditions: an edited file regenerates the binding and the new Java method is callable from C# | PASS | 6.1 | 1 / 1 | 3 | – |
-| JavaAdditions, Release with R8: the SDK's own keep rules name the additions' bound members, and they are in the dex (R8 ran: the library's private field is renamed) | PASS | 10.0 | 0 / 1 | 0 | – |
-| JavaAdditions with a javac error: NB2021 with the file as declared, its line, javac's message and the missing symbol; nothing cached | PASS | 1.4 | 1 / 0 | 2 | error NB2021: Greeter (dev.nbexp.fixture:greeter:1.0.0): javac rejected the JavaAdditions (Adds): Adds/dev/nbexp/extras/Bad.java:3: error: cannot find symbol (s |
-| JavaAdditions declaring a class of the closure (dev.nbexp.core.Calc): NB2022 naming the class and the module that has it; nothing cached | PASS | 1.4 | 1 / 0 | 2 | error NB2022: Greeter (dev.nbexp.fixture:greeter:1.0.0): the JavaAdditions (Adds) declare classes that already exist: dev.nbexp.core.Calc (also in dev.nbexp.fix |
-| JavaAdditions with a public method whose return type is not public: built, the method reported not bound and warning NB2023 names it | PASS | 5.6 | 1 / 1 | 4 | – |
+| a Maven declaration with NativeBinding.Build as a PackageReference is NB2010 (the SDK form is required) | PASS | 0.6 | 0 / 0 | 0 | error NB2010: NativeBindingMavenDependency needs NativeBinding.Build as an MSBuild SDK: replace the PackageReference with <Sdk Name="NativeBinding.Build" Versio |
+| a declared library whose dependency registers an annotation processor: app built, the processor did not run (nbtool's javac has -proc:none; the registration is removed from the bundled copy) | PASS | 6.5 | 1 / 1 | 3 | – |
+| JavaAdditions: greeter with Native/GreeterAdditions (companion facade off): one binding; the additions' members usable and flagged, Greeter's companion members still dropped in the library's part, the sources not compiled a second time by the app's own javac, the lock record the same as without additions | PASS | 8.0 | 1 / 1 | 3 | – |
+| JavaAdditions: second build is a cache hit and starts no process | PASS | 1.3 | 0 / 1 | 0 | – |
+| JavaAdditions: an edited file regenerates the binding and the new Java method is callable from C# | PASS | 6.6 | 1 / 1 | 3 | – |
+| JavaAdditions, Release with R8: the SDK's own keep rules name the additions' bound members, and they are in the dex (R8 ran: the library's private field is renamed) | PASS | 11.3 | 0 / 1 | 0 | – |
+| JavaAdditions with a javac error: NB2021 with the file as declared, its line, javac's message and the missing symbol; nothing cached | PASS | 1.5 | 1 / 0 | 2 | error NB2021: Greeter (dev.nbexp.fixture:greeter:1.0.0): javac rejected the JavaAdditions (Adds): Adds/dev/nbexp/extras/Bad.java:3: error: cannot find symbol (s |
+| JavaAdditions declaring a class of the closure (dev.nbexp.core.Calc): NB2022 naming the class and the module that has it; nothing cached | PASS | 1.5 | 1 / 0 | 2 | error NB2022: Greeter (dev.nbexp.fixture:greeter:1.0.0): the JavaAdditions (Adds) declare classes that already exist: dev.nbexp.core.Calc (also in dev.nbexp.fix |
+| JavaAdditions with a public method whose return type is not public: built, the method reported not bound and warning NB2023 names it | PASS | 6.8 | 1 / 1 | 4 | – |
 | JavaAdditions naming a directory that does not exist: NB2002 | PASS | 0.4 | 0 / 0 | 0 | error NB2002: 'dev.nbexp.fixture:greeter': JavaAdditions 'Missing': the directory ./.work/android/addmissingjapp/Missing does not exist [./.work/android/addmiss |
 | JavaAdditions on a declaration generated together with another one (greeter and core share the bundled core module): NB2024 | PASS | 0.4 | 0 / 0 | 0 | error NB2024: Greeter (dev.nbexp.fixture:greeter:1.0.0): JavaAdditions (Adds) cannot be used here: Core, Greeter share bundled modules and are generated into on |
-| JavaAdditions on a library Microsoft binds (OkHttp 5.5.1, nothing is generated): NB2024 naming the remedy MicrosoftPackage="false" | PASS | 9.1 | 0 / 0 | 0 | error NB2024: Okhttp (com.squareup.okhttp3:okhttp:5.5.1): JavaAdditions (Adds) cannot be used here: Microsoft publishes a binding package for this library, so N |
-| corpus: Mixpanel 8.13.0 with JavaAdditions reading MixpanelFlagVariant.source and Source.Fallback.reason (dropped by the binding): built; the library's numbers equal the binding without additions (supply-chain app), the additions' members usable | PASS | 19.6 | 1 / 1 | 4 | – |
+| JavaAdditions on a library Microsoft binds (OkHttp 5.5.1, nothing is generated): NB2024 naming the remedy MicrosoftPackage="false" | PASS | 9.2 | 0 / 0 | 0 | error NB2024: Okhttp (com.squareup.okhttp3:okhttp:5.5.1): JavaAdditions (Adds) cannot be used here: Microsoft publishes a binding package for this library, so N |
+| corpus: Mixpanel 8.13.0 with JavaAdditions reading MixpanelFlagVariant.source and Source.Fallback.reason (dropped by the binding): built; the library's numbers equal the binding without additions (supply-chain app), the additions' members usable | PASS | 21.0 | 1 / 1 | 4 | – |
 | dev.nbexp.androiddeclared on the read-only emulator: checks compare values computed in Java | PASS | – | – / – | – | – |
 | dev.nbexp.mauiandroiddeclared on the read-only emulator: checks compare values computed in Java | PASS | – | – / – | – | – |
 | read-only emulator shut down | PASS | – | – / – | – | – |
@@ -499,25 +505,25 @@ NBEXP CHECK companion facade: version PASS version=7
 NBEXP CHECK companion facade: join PASS a+b
 NBEXP CHECK listener-java-thread PASS signalled=True value=82 thread=nbexp-worker
 NBEXP CHECK exception PASS divide by zero
-NBEXP CHECK suspend: delayed result PASS sum=5 after 245 ms
+NBEXP CHECK suspend: delayed result PASS sum=5 after 217 ms
 NBEXP CHECK suspend: returns without suspending PASS now!
 NBEXP CHECK suspend from a pool thread: Kotlin resumes on Dispatchers.Default PASS DefaultDispatcher-worker-1
 NBEXP CHECK suspend: exception after suspending PASS IllegalStateException: nbexp: later
 NBEXP CHECK suspend: exception before suspending PASS IllegalArgumentException: nbexp: now
-NBEXP CHECK suspend: cancellation PASS canceled after 164 ms; Kotlin saw JobCancellationException
+NBEXP CHECK suspend: cancellation PASS canceled after 367 ms; Kotlin saw JobCancellationException
 NBEXP CHECK suspend: a token cancelled before the call: Canceled, Kotlin not started PASS canceled=True started 0 -> 0
-NBEXP CHECK suspend: work Kotlin does not cancel: the Task gets its result, not Canceled PASS result=done error=none after 312 ms, token cancelled at 50 ms
-NBEXP CHECK suspend: Canceled only after Kotlin's cleanup ran; Cancel() does not run it PASS canceled=True Cancel() took 0 ms, Task canceled 401 ms after it; cleanup on DefaultDispatcher-worker-1, ended 0 ms before
-NBEXP CHECK suspend without kotlinx.coroutines: a cancelled token does not stop Kotlin, the Task gets the result PASS result=x! error=none after 203 ms; resumed on nbexp-plain
+NBEXP CHECK suspend: work Kotlin does not cancel: the Task gets its result, not Canceled PASS result=done error=none after 307 ms, token cancelled at 50 ms
+NBEXP CHECK suspend: Canceled only after Kotlin's cleanup ran; Cancel() does not run it PASS canceled=True Cancel() took 0 ms, Task canceled 402 ms after it; cleanup on DefaultDispatcher-worker-1, ended 1 ms before
+NBEXP CHECK suspend without kotlinx.coroutines: a cancelled token does not stop Kotlin, the Task gets the result PASS result=x! error=none after 207 ms; resumed on nbexp-plain
 NBEXP CHECK suspend without kotlinx.coroutines: Task.WaitAsync(token) stops waiting PASS abandoned=True after 30 ms
 NBEXP CHECK suspend: withTimeout, work in time PASS in time
 NBEXP CHECK suspend: withTimeout expires PASS kotlinx.coroutines.TimeoutCancellationException
 NBEXP CHECK flow: flowOf items in order PASS 10,20,30,40,50
 NBEXP CHECK flow: MutableSharedFlow from another thread, in order PASS 1,2,3,4,5
 NBEXP CHECK flow: MutableStateFlow current value then update PASS first,second
-NBEXP CHECK flow: cancellation ends the iteration PASS ended=True after 153 ms
+NBEXP CHECK flow: cancellation ends the iteration PASS ended=True after 151 ms
 NBEXP CHECK flow: back-pressure (the collector waits for the consumer) PASS items 1,2,3; produced 4 of 1000 while the consumer took 3 slowly
-NBEXP CHECK flow: collected on Dispatchers.Default, not on the consumer's thread PASS producer thread DefaultDispatcher-worker-2
+NBEXP CHECK flow: collected on Dispatchers.Default, not on the consumer's thread PASS producer thread DefaultDispatcher-worker-1
 NBEXP CHECK flow: bounded buffer of 4 PASS produced 6 while the consumer held item 1 for 300 ms
 NBEXP CHECK flow: leaving the loop stops the producer PASS produced 6, then 6 300 ms later
 NBEXP CHECK flow: an exception of the flow ends the loop after the items before it PASS items 1,2,3; nbexp: item 4
@@ -544,25 +550,25 @@ NBEXP CHECK companion facade: version PASS version=7
 NBEXP CHECK companion facade: join PASS a+b
 NBEXP CHECK listener-java-thread PASS signalled=True value=82 thread=nbexp-worker
 NBEXP CHECK exception PASS divide by zero
-NBEXP CHECK suspend: delayed result PASS sum=5 after 185 ms
+NBEXP CHECK suspend: delayed result PASS sum=5 after 194 ms
 NBEXP CHECK suspend: returns without suspending PASS now!
 NBEXP CHECK suspend from a pool thread: Kotlin resumes on Dispatchers.Default PASS DefaultDispatcher-worker-1
 NBEXP CHECK suspend: exception after suspending PASS IllegalStateException: nbexp: later
 NBEXP CHECK suspend: exception before suspending PASS IllegalArgumentException: nbexp: now
-NBEXP CHECK suspend: cancellation PASS canceled after 235 ms; Kotlin saw JobCancellationException
+NBEXP CHECK suspend: cancellation PASS canceled after 130 ms; Kotlin saw JobCancellationException
 NBEXP CHECK suspend: a token cancelled before the call: Canceled, Kotlin not started PASS canceled=True started 0 -> 0
-NBEXP CHECK suspend: work Kotlin does not cancel: the Task gets its result, not Canceled PASS result=done error=none after 338 ms, token cancelled at 50 ms
-NBEXP CHECK suspend: Canceled only after Kotlin's cleanup ran; Cancel() does not run it PASS canceled=True Cancel() took 0 ms, Task canceled 402 ms after it; cleanup on DefaultDispatcher-worker-1, ended 1 ms before
-NBEXP CHECK suspend without kotlinx.coroutines: a cancelled token does not stop Kotlin, the Task gets the result PASS result=x! error=none after 214 ms; resumed on nbexp-plain
+NBEXP CHECK suspend: work Kotlin does not cancel: the Task gets its result, not Canceled PASS result=done error=none after 305 ms, token cancelled at 50 ms
+NBEXP CHECK suspend: Canceled only after Kotlin's cleanup ran; Cancel() does not run it PASS canceled=True Cancel() took 0 ms, Task canceled 447 ms after it; cleanup on DefaultDispatcher-worker-1, ended 6 ms before
+NBEXP CHECK suspend without kotlinx.coroutines: a cancelled token does not stop Kotlin, the Task gets the result PASS result=x! error=none after 229 ms; resumed on nbexp-plain
 NBEXP CHECK suspend without kotlinx.coroutines: Task.WaitAsync(token) stops waiting PASS abandoned=True after 30 ms
 NBEXP CHECK suspend: withTimeout, work in time PASS in time
 NBEXP CHECK suspend: withTimeout expires PASS kotlinx.coroutines.TimeoutCancellationException
 NBEXP CHECK flow: flowOf items in order PASS 10,20,30,40,50
 NBEXP CHECK flow: MutableSharedFlow from another thread, in order PASS 1,2,3,4,5
 NBEXP CHECK flow: MutableStateFlow current value then update PASS first,second
-NBEXP CHECK flow: cancellation ends the iteration PASS ended=True after 148 ms
+NBEXP CHECK flow: cancellation ends the iteration PASS ended=True after 153 ms
 NBEXP CHECK flow: back-pressure (the collector waits for the consumer) PASS items 1,2,3; produced 4 of 1000 while the consumer took 3 slowly
-NBEXP CHECK flow: collected on Dispatchers.Default, not on the consumer's thread PASS producer thread DefaultDispatcher-worker-1
+NBEXP CHECK flow: collected on Dispatchers.Default, not on the consumer's thread PASS producer thread DefaultDispatcher-worker-2
 NBEXP CHECK flow: bounded buffer of 4 PASS produced 6 while the consumer held item 1 for 300 ms
 NBEXP CHECK flow: leaving the loop stops the producer PASS produced 6, then 6 300 ms later
 NBEXP CHECK flow: an exception of the flow ends the loop after the items before it PASS items 1,2,3; nbexp: item 4
@@ -575,22 +581,22 @@ NBEXP DONE 35/35 (maui)
 
 | Library | Build | APK | Seconds | Declaration | Mode | Members | Usable | of which through the companion facade | of which full parameter list only | of which with shortened forms (overloads) | Bound, not usable | Not bound | Entry points |
 |---|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| OkHttp | PASS | yes | 26 | Okhttp | microsoft-package | 2124 | 987 | 0 | 11 | 0 (0) | 0 | 1137 | 10/10 |
-| Retrofit | PASS | yes | 33 | Retrofit | microsoft-package | 109 | 103 | 0 | 0 | 0 (0) | 4 | 2 | 7/7 |
-| Coil | PASS | yes | 66 | Coil_CoilNetworkOkhttp | generate | 925 | 836 | 0 | 16 | 28 (131) | 0 | 89 | 8/8 |
-| Glide | PASS | yes | 59 | Glide | microsoft-package | 1865 | 1725 | 0 | 0 | 0 (0) | 0 | 140 | 5/5 |
-| Mixpanel | PASS | yes | 47 | MixpanelAndroid | generate | 551 | 549 | 0 | 0 | 13 (21) | 0 | 2 | 8/8 |
-| Amplitude | PASS | yes | 54 | AnalyticsAndroid | generate | 1926 | 1831 | 25 | 33 | 46 (121) | 0 | 95 | 6/6 |
-| Auth0 | PASS | yes | 83 | Auth0 | generate | 1619 | 1515 | 52 | 24 | 82 (292) | 0 | 104 | 5/8 |
-| Lottie | PASS | yes | 53 | Lottie | microsoft-package | 1336 | 1291 | 0 | 0 | 0 (0) | 0 | 45 | 6/6 |
-| Stripe | PASS | yes | 210 | Paymentsheet | generate | 16864 | 12295 | 346 | 240 | 391 (1277) | 1 | 4568 | 6/6 |
-| RevenueCat | PASS | yes | 79 | Purchases | generate | 5193 | 4227 | 439 | 70 | 158 (589) | 0 | 966 | 8/8 |
-| StreamChat | PASS | yes | 229 | StreamChatAndroidUiComponents | generate | 13852 | 12196 | 127 | 144 | 643 (2975) | 0 | 1656 | 8/8 |
-| Adyen | PASS | yes | 222 | DropIn | generate | 7846 | 6763 | 30 | 79 | 383 (1173) | 0 | 1083 | 4/5 |
-| GoogleMaps | PASS | yes | 36 | PlayServicesMaps | microsoft-package | 2062 | 1000 | 0 | 0 | 0 (0) | 0 | 1062 | 8/8 |
-| AppsFlyer | PASS | yes | 53 | AfAndroidSdk | generate | 1977 | 1730 | 2 | 11 | 7 (23) | 0 | 247 | 6/9 |
-| OneSignal | PASS | yes | 97 | OneSignal | generate | 2231 | 2043 | 29 | 44 | 75 (161) | 0 | 188 | 7/7 |
-| Firebase | PASS | yes | 93 | FirebaseAnalytics | microsoft-package | 0 | 0 | 0 | 0 | 0 (0) | 0 | 0 | 6/8 |
+| OkHttp | PASS | yes | 29 | Okhttp | microsoft-package | 2124 | 987 | 0 | 11 | 0 (0) | 0 | 1137 | 10/10 |
+| Retrofit | PASS | yes | 34 | Retrofit | microsoft-package | 109 | 103 | 0 | 0 | 0 (0) | 4 | 2 | 7/7 |
+| Coil | PASS | yes | 68 | Coil_CoilNetworkOkhttp | generate | 925 | 836 | 0 | 16 | 28 (131) | 0 | 89 | 8/8 |
+| Glide | PASS | yes | 54 | Glide | microsoft-package | 1865 | 1725 | 0 | 0 | 0 (0) | 0 | 140 | 5/5 |
+| Mixpanel | PASS | yes | 43 | MixpanelAndroid | generate | 551 | 549 | 0 | 0 | 13 (21) | 0 | 2 | 8/8 |
+| Amplitude | PASS | yes | 49 | AnalyticsAndroid | generate | 1926 | 1831 | 25 | 33 | 46 (121) | 0 | 95 | 6/6 |
+| Auth0 | PASS | yes | 71 | Auth0 | generate | 1619 | 1515 | 52 | 24 | 82 (292) | 0 | 104 | 5/8 |
+| Lottie | PASS | yes | 52 | Lottie | microsoft-package | 1336 | 1291 | 0 | 0 | 0 (0) | 0 | 45 | 6/6 |
+| Stripe | PASS | yes | 207 | Paymentsheet | generate | 16864 | 12295 | 346 | 240 | 391 (1277) | 1 | 4568 | 6/6 |
+| RevenueCat | PASS | yes | 75 | Purchases | generate | 5193 | 4227 | 439 | 70 | 158 (589) | 0 | 966 | 8/8 |
+| StreamChat | PASS | yes | 207 | StreamChatAndroidUiComponents | generate | 13852 | 12196 | 127 | 144 | 643 (2975) | 0 | 1656 | 8/8 |
+| Adyen | PASS | yes | 202 | DropIn | generate | 7846 | 6763 | 30 | 79 | 383 (1173) | 0 | 1083 | 4/5 |
+| GoogleMaps | PASS | yes | 35 | PlayServicesMaps | microsoft-package | 2062 | 1000 | 0 | 0 | 0 (0) | 0 | 1062 | 8/8 |
+| AppsFlyer | PASS | yes | 51 | AfAndroidSdk | generate | 1977 | 1730 | 2 | 11 | 7 (23) | 0 | 247 | 6/9 |
+| OneSignal | PASS | yes | 83 | OneSignal | generate | 2231 | 2043 | 29 | 44 | 75 (161) | 0 | 188 | 7/7 |
+| Firebase | PASS | yes | 77 | FirebaseAnalytics | microsoft-package | 0 | 0 | 0 | 0 | 0 (0) | 0 | 0 | 6/8 |
 |  |  |  |  | FirebaseAuth | microsoft-package | 3292 | 663 | 0 | 0 | 0 (0) | 0 | 2629 |  |
 |  |  |  |  | FirebaseMessaging | microsoft-package | 345 | 337 | 0 | 0 | 0 (0) | 0 | 8 |  |
 - **OkHttp** annotation processor registrations in the 141 downloaded/restored archives: none
@@ -638,15 +644,15 @@ Android entry points (`scripts/check_android_entry_points.py`, `reference/measur
 
 | Library | Build | APK | Seconds | Declaration | Mode | Members | Usable | of which through the companion facade | of which full parameter list only | of which with shortened forms (overloads) | Bound, not usable | Not bound | Entry points |
 |---|---|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GoogleSignIn | PASS | yes | 58 | Credentials | microsoft-package | 1133 | 886 | 0 | 63 | 0 (0) | 6 | 241 | 8/8 |
+| GoogleSignIn | PASS | yes | 47 | Credentials | microsoft-package | 1133 | 886 | 0 | 63 | 0 (0) | 6 | 241 | 8/8 |
 |  |  |  |  | CredentialsPlayServicesAuth | microsoft-package | 29 | 20 | 0 | 0 | 0 (0) | 0 | 9 |  |
 |  |  |  |  | Googleid | microsoft-package | 123 | 53 | 0 | 1 | 0 (0) | 0 | 70 |  |
-| MLKit | PASS | yes | 69 | BarcodeScanning | microsoft-package | 1386 | 99 | 0 | 0 | 0 (0) | 0 | 1287 | 0/8 |
+| MLKit | PASS | yes | 58 | BarcodeScanning | microsoft-package | 1386 | 99 | 0 | 0 | 0 (0) | 0 | 1287 | 0/8 |
 |  |  |  |  | FaceDetection | microsoft-package | 1000 | 103 | 0 | 0 | 0 (0) | 0 | 897 |  |
 |  |  |  |  | TextRecognition | microsoft-package | 3 | 3 | 0 | 0 | 0 (0) | 0 | 0 |  |
-| Facebook | PASS | yes | 72 | FacebookCore_FacebookLogin | generate | 4161 | 3483 | 53 | 22 | 21 (45) | 0 | 678 | 8/8 |
-| Mapbox | PASS | yes | 262 | Android | generate | 4781 | 4360 | 31 | 51 | 32 (141) | 0 | 421 | 5/8 |
-| Intercom | FAIL | no | 248 | IntercomSdk | generate | 2777 | 2301 | 18 | 33 | 42 (98) | 0 | 476 | 8/8 |
+| Facebook | PASS | yes | 64 | FacebookCore_FacebookLogin | generate | 4161 | 3483 | 53 | 22 | 21 (45) | 0 | 678 | 8/8 |
+| Mapbox | PASS | yes | 258 | Android | generate | 4781 | 4360 | 31 | 51 | 32 (141) | 0 | 421 | 5/8 |
+| Intercom | FAIL | no | 201 | IntercomSdk | generate | 2777 | 2301 | 18 | 33 | 42 (98) | 0 | 476 | 8/8 |
 - **GoogleSignIn** annotation processor registrations in the 158 downloaded/restored archives: none
 - **GoogleSignIn** (Credentials) top reasons for members that are not usable: not bound in Microsoft's package (Xamarin.AndroidX.Credentials.dll) (151); companion member: the generator skipped the Companion field (BG8401) and no facade method could be generated (90); suspend function: bound as is, no Kotlin runtime in the closure (6)
 - **GoogleSignIn** (CredentialsPlayServicesAuth) top reasons for members that are not usable: not bound in Microsoft's package (Xamarin.AndroidX.Credentials.PlayServicesAuth.dll) (9)
@@ -679,7 +685,7 @@ NBEXP CHECK identify read back PASS distinctId=nbexp-test-user
 NBEXP CHECK super properties read back (JSONObject through the binding) PASS {"nbexp_answer":42,"nbexp_name":"binding"}
 NBEXP CHECK track an event PASS no exception
 NBEXP CHECK timed event: elapsed time computed in Java PASS elapsed=2 s after 2.2 s
-NBEXP CHECK Flow of the library: MixpanelEventBridge.events() delivers a tracked event (typed items, loop left early) PASS nbexp_flow_event n=2 after 2 track call(s)
+NBEXP CHECK Flow of the library: MixpanelEventBridge.events() delivers a tracked event (typed items, loop left early) PASS nbexp_flow_event n=1 after 1 track call(s)
 NBEXP CHECK opt out read back PASS hasOptedOutTracking=True
 NBEXP DONE 8/8
 ```
@@ -753,7 +759,7 @@ NBEXP CHECK amp user id set through the SDK's own coroutine PASS userId=nb-user-
 NBEXP CHECK defaults: extension function, String default "" (RemoteConfigClientKt.getString(map, key)) PASS missing='' full='' present='v'
 NBEXP CHECK defaults: extension function, List default emptyList() PASS list=count 0
 NBEXP CHECK defaults: constructor, Boolean default true (NetworkTrackingOptions(captureRules)) PASS ignoreAmplitudeRequests=True ignoreHosts=0 equalsFull=True twoArgs=True/1
-NBEXP CHECK defaults: constructor, long default currentTimeMillis() (ClickInfo(x, y)) PASS timestamp within [1796043073537,1796043073538]: True; x=1.5 y=2.5
+NBEXP CHECK defaults: constructor, long default currentTimeMillis() (ClickInfo(x, y)) PASS timestamp within [1796077496772,1796077496772]: True; x=1.5 y=2.5
 NBEXP CHECK defaults: instance method, defaults read from the receiver (data class copy) PASS copy()==original: True; copy("w"): userId=w deviceId=d props=1
 NBEXP CHECK defaults: constructor with a null default (RevenueCat PurchasesError(code), VirtualCurrency(balance, name, code)) PASS error=UnknownError message=Unknown error. Check the underlying error for more details.; currency=Gems balance=5
 NBEXP CHECK suspend after GC PASS read=9
@@ -785,7 +791,7 @@ NBEXP CHECK amp user id set through the SDK's own coroutine PASS userId=nb-user-
 NBEXP CHECK defaults: extension function, String default "" (RemoteConfigClientKt.getString(map, key)) PASS missing='' full='' present='v'
 NBEXP CHECK defaults: extension function, List default emptyList() PASS list=count 0
 NBEXP CHECK defaults: constructor, Boolean default true (NetworkTrackingOptions(captureRules)) PASS ignoreAmplitudeRequests=True ignoreHosts=0 equalsFull=True twoArgs=True/1
-NBEXP CHECK defaults: constructor, long default currentTimeMillis() (ClickInfo(x, y)) PASS timestamp within [1796043113149,1796043113149]: True; x=1.5 y=2.5
+NBEXP CHECK defaults: constructor, long default currentTimeMillis() (ClickInfo(x, y)) PASS timestamp within [1796077536659,1796077536660]: True; x=1.5 y=2.5
 NBEXP CHECK defaults: instance method, defaults read from the receiver (data class copy) PASS copy()==original: True; copy("w"): userId=w deviceId=d props=1
 NBEXP CHECK defaults: constructor with a null default (RevenueCat PurchasesError(code), VirtualCurrency(balance, name, code)) PASS error=UnknownError message=Unknown error. Check the underlying error for more details.; currency=Gems balance=5
 NBEXP CHECK suspend after GC PASS read=9
@@ -798,26 +804,26 @@ docs/research/shared-dependencies.md. Logs in `.work/declared/logs/p5-*`.
 
 | Step | Result | Seconds | Cache miss / hit | nbtool processes | Errors |
 |---|---|---:|---|---:|---|
-| FeatureA + FeatureB (both depend on SharedCore): generated alone, overlap detected, bound in one framework | PASS | 35.3 | 2 / 0 | 47 | – |
+| FeatureA + FeatureB (both depend on SharedCore): generated alone, overlap detected, bound in one framework | PASS | 44.3 | 2 / 0 | 47 | – |
 | Debug app: the native code is the Debug build (strings of the framework binary) | PASS | – | – / – | – | – |
 | SharedDepsApp on the simulator (one SharedCore: state, casts, resource; no duplicate class) | PASS | – | – / – | – | – |
-| second build: members and group from the cache, no process started | PASS | 1.5 | 0 / 3 | 0 | – |
+| second build: members and group from the cache, no process started | PASS | 1.6 | 0 / 3 | 0 | – |
 | design-time build: references come from the group entry, nothing generated | PASS | 0.4 | – / – | – | – |
-| Release app: generated under another key, the framework binary holds only the Release marker | PASS | 53.0 | 2 / 0 | 44 | – |
+| Release app: generated under another key, the framework binary holds only the Release marker | PASS | 64.7 | 2 / 0 | 44 | – |
 | Release SharedDepsApp on the simulator (13 checks + native configuration = Release) | PASS | – | – / – | – | – |
-| device build (ios-arm64) of the group: one framework, platform IOS, arm64 | PASS | 63.8 | 2 / 0 | 65 | – |
-| FeatureA + FeatureB + FeatureD: one group of three | PASS | 27.6 | 1 / 2 | 32 | – |
+| device build (ios-arm64) of the group: one framework, platform IOS, arm64 | PASS | 72.4 | 2 / 0 | 65 | – |
+| FeatureA + FeatureB + FeatureD: one group of three | PASS | 35.2 | 1 / 2 | 32 | – |
 | SharedDeps3App on the simulator (state and a token shared by three members) | PASS | – | – / – | – | – |
-| SharedCore + FeatureA + FeatureB: one group, FeatureA's and FeatureB's bindings reference SharedCore's binding for SCToken | PASS | 27.2 | 1 / 2 | 30 | – |
+| SharedCore + FeatureA + FeatureB: one group, FeatureA's and FeatureB's bindings reference SharedCore's binding for SCToken | PASS | 32.7 | 1 / 2 | 30 | – |
 | SharedTypedApp on the simulator (a SharedCoreBinding.Token from A's binding into B's, one managed type) | PASS | – | – / – | – | – |
-| two builds of the same group at once: one generates it, the other takes the entry (waiting on the lock if it was still being built) | PASS | 44.8 | – / – | – | – |
-| FeatureA + FeatureC (an embedded copy of SCToken outside the graph): NB1006, build stops before C# compile | PASS | 16.5 | 1 / 1 | 21 | error NB1006: FeatureA (framework NBFeatureA) and FeatureC (framework NBFeatureC) both contain 1 type(s) (objc:SCToken) that are not shared through the SwiftPM graph (for example a vendor binary that embeds the same libr |
-| Mantis + KeychainAccess (no shared code): one framework each, no group | PASS | 6.4 | 0 / 2 | 0 | – |
+| two builds of the same group at once: one generates it, the other takes the entry (waiting on the lock if it was still being built) | PASS | 49.1 | – / – | – | – |
+| FeatureA + FeatureC (an embedded copy of SCToken outside the graph): NB1006, build stops before C# compile | PASS | 16.6 | 1 / 1 | 21 | error NB1006: FeatureA (framework NBFeatureA) and FeatureC (framework NBFeatureC) both contain 1 type(s) (objc:SCToken) that are not shared through the SwiftPM graph (for example a vendor binary that embeds the same libr |
+| Mantis + KeychainAccess (no shared code): one framework each, no group | PASS | 8.0 | 0 / 2 | 0 | – |
 | DeclaredApp on the simulator (no duplicate class) | PASS | – | – / – | – | – |
 | every build of this phase used this tree's NativeBinding.Build (extracted under .work/, file for file the package in .work/feed) | PASS | – | – / – | – | – |
 - FeatureA + FeatureB (both depend on SharedCore): generated alone, overlap detected, bound in one framework: `{"frameworks": ["NBFeatureA_FeatureB.framework"], "groupMessage": ["NativeBinding: FeatureA, FeatureB link the same code (SharedCore): bound together in one framework NBFeatureA_FeatureB. Report: ./.work/declared/SharedDepsApp/obj/Debug/net11.0-ios/iossimulator-arm64/nativebinding/group-FeatureA_FeatureB/report.json"]}`
 - SharedDepsApp on the simulator (one SharedCore: state, casts, resource; no duplicate class): `{"reason": ""}`
-- design-time build: references come from the group entry, nothing generated: `{"bindingReferences": ["group-FeatureA_FeatureB-44a880e3ffd698489b46/lib/FeatureA.Binding.dll", "group-FeatureA_FeatureB-44a880e3ffd698489b46/lib/FeatureB.Binding.dll"]}`
+- design-time build: references come from the group entry, nothing generated: `{"bindingReferences": ["group-FeatureA_FeatureB-b712e4536bfb4ba65691/lib/FeatureA.Binding.dll", "group-FeatureA_FeatureB-b712e4536bfb4ba65691/lib/FeatureB.Binding.dll"]}`
 - Release SharedDepsApp on the simulator (13 checks + native configuration = Release): `{"reason": ""}`
 - SharedDeps3App on the simulator (state and a token shared by three members): `{"reason": ""}`
 - SharedTypedApp on the simulator (a SharedCoreBinding.Token from A's binding into B's, one managed type): `{"reason": ""}`
@@ -828,7 +834,7 @@ SharedDepsApp on the simulator: **PASS**
 ```
 INFO SharedCore image seen by A: /Frameworks/NBFeatureA_FeatureB.framework, by B: /Frameworks/NBFeatureA_FeatureB.framework
 INFO resource bundle seen by A: /SharedCore_SharedCore.bundle, by B: /SharedCore_SharedCore.bundle
-INFO Token class metadata seen by A: 718c290594efedd8, by B: 718c290594efedd8
+INFO Token class metadata seen by A: 914b64716efab997, by B: 914b64716efab997
 CHECK native code compiled in the configuration that matches the app's PASS expected=NB_SWIFT_DEBUG_BUILD actual=NB_SWIFT_DEBUG_BUILD
 CHECK SharedCore code in one image PASS expected=/Frameworks/NBFeatureA_FeatureB.framework actual=/Frameworks/NBFeatureA_FeatureB.framework
 CHECK global state shared: Counter.shared after A.bump + B.bump (A B) PASS expected=2 2 actual=2 2
@@ -836,7 +842,7 @@ CHECK token from A is an SCToken PASS expected=SCToken actual=SCToken
 CHECK C# type of the token from A PASS expected=Foundation.NSObject actual=Foundation.NSObject
 CHECK A takes its own token back PASS expected=1 actual=1
 CHECK tokens created seen by A and B PASS expected=1 1 actual=1 1
-CHECK same Token class metadata in A and B PASS expected=718c290594efedd8 actual=718c290594efedd8
+CHECK same Token class metadata in A and B PASS expected=914b64716efab997 actual=914b64716efab997
 CHECK B's Swift cast (object is Token) accepts A's token PASS
 CHECK A's token passed into B's API PASS expected=t1#1 actual=t1#1
 CHECK registry: B registers A's token, A and B count it PASS expected=1 1 actual=1 1

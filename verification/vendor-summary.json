@@ -1,5 +1,5 @@
 {
- "finished": "2026-11-30T14:13:48",
+ "finished": "2026-11-30T23:47:09",
  "toolchain": {
   "xcode": "Xcode 27.2 Build version 27B52",
   "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
@@ -155,7 +155,7 @@
    "findings": {
     "objcException": 3
    },
-   "buildSeconds": 42.9,
+   "buildSeconds": 43.9,
    "cache": [
     "cache miss"
    ],
@@ -163,13 +163,13 @@
    "reason": "",
    "findingSamples": {
     "objcException": [
-     "2026-11-30 13:53:46.009 GoogleMapsApp[37589:3427980] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
-     "2026-11-30 13:53:46.015 GoogleMapsApp[37589:3427991] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
+     "2026-11-30 23:27:47.421 GoogleMapsApp[91454:4660251] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
+     "2026-11-30 23:27:47.430 GoogleMapsApp[91454:4660175] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
      "(CoreFoundation) *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray"
     ]
    },
    "crashReports": [],
-   "runSeconds": 68.2
+   "runSeconds": 81.2
   },
   {
    "app": "AppsFlyerApp",
@@ -254,7 +254,7 @@
     {
      "name": "AppsFlyer UID after start",
      "ok": true,
-     "detail": "value=1796043305807-1044324"
+     "detail": "value=1796077727201-2777634"
     },
     {
      "name": "start completion handler (C# block) called by the SDK",
@@ -265,7 +265,7 @@
    "findings": {
     "keyOrConfig": 1
    },
-   "buildSeconds": 64.1,
+   "buildSeconds": 45.1,
    "cache": [
     "cache miss"
    ],
@@ -277,7 +277,7 @@
     ]
    },
    "crashReports": [],
-   "runSeconds": 19.4
+   "runSeconds": 20.3
   },
   {
    "app": "OneSignalApp",
@@ -368,7 +368,7 @@
    "findings": {
     "keyOrConfig": 9
    },
-   "buildSeconds": 58.8,
+   "buildSeconds": 63.1,
    "cache": [
     "cache miss"
    ],
@@ -376,13 +376,13 @@
    "reason": "",
    "findingSamples": {
     "keyOrConfig": [
-     "2026-11-30 13:56:26.566 OneSignalApp[39041:3438662] VERBOSE: setAppId called with appId: 00000000-0000-4000-8000-000000000b01!",
-     "2026-11-30 13:56:26.570 OneSignalApp[39041:3438662] VERBOSE: launchOptions is set and appId of 00000000-0000-4000-8000-000000000b01 is set, initializing OneSignal...",
-     "2026-11-30 13:56:26.705 OneSignalApp[39041:3438784] DEBUG: FeatureFlagsBackendService.fetchRemoteFeatureFlags(appId=00000000-0000-4000-8000-000000000b01)"
+     "2026-11-30 23:30:14.091 OneSignalApp[92847:4670445] VERBOSE: setAppId called with appId: 00000000-0000-4000-8000-000000000b01!",
+     "2026-11-30 23:30:14.097 OneSignalApp[92847:4670445] VERBOSE: launchOptions is set and appId of 00000000-0000-4000-8000-000000000b01 is set, initializing OneSignal...",
+     "2026-11-30 23:30:14.248 OneSignalApp[92847:4670555] DEBUG: FeatureFlagsBackendService.fetchRemoteFeatureFlags(appId=00000000-0000-4000-8000-000000000b01)"
     ]
    },
    "crashReports": [],
-   "runSeconds": 19.1
+   "runSeconds": 20.3
   },
   {
    "app": "FirebaseApp",
@@ -508,7 +508,7 @@
    "findings": {
     "keyOrConfig": 9
    },
-   "buildSeconds": 97.8,
+   "buildSeconds": 100.7,
    "cache": [
     "cache miss"
    ],
@@ -517,12 +517,12 @@
    "findingSamples": {
     "keyOrConfig": [
      "Request       : GoogleService-Info type: plist",
-     "[com.google.firebase:[FirebaseInstallations]] 13.2.0 - [FirebaseInstallations][I-FIS001001] Sending request: <NSMutableURLRequest: 0x\u2026> { URL: https://firebaseinstallations.googleapis.com/v1/projects/nbexp-fake-project/installations/ }, body:{\"appId\":\"1:000000000001:ios:0000000000000001\",\"fid\":\"ejU9tGu7SUMahOSykvaySI\",\"authVersion\":\"FIS_v2\",\"sdkVersion\":\"i:13.2.0\"}, headers: {",
+     "[com.google.firebase:[FirebaseInstallations]] 13.2.0 - [FirebaseInstallations][I-FIS001001] Sending request: <NSMutableURLRequest: 0x\u2026> { URL: https://firebaseinstallations.googleapis.com/v1/projects/nbexp-fake-project/installations/ }, body:{\"appId\":\"1:000000000001:ios:0000000000000001\",\"fid\":\"e8lrCXi8kE5JoNShOuzb10\",\"authVersion\":\"FIS_v2\",\"sdkVersion\":\"i:13.2.0\"}, headers: {",
      "\"X-Goog-Api-Key\" = AIzaSyNBexp0000FakeFirebaseKey000000000;"
     ]
    },
    "crashReports": [],
-   "runSeconds": 19.1
+   "runSeconds": 20.3
   },
   {
    "app": "FirebaseSplitApp",
@@ -573,7 +573,7 @@
    "findings": {
     "keyOrConfig": 6
    },
-   "buildSeconds": 379.6,
+   "buildSeconds": 362.3,
    "cache": [
     "cache miss"
    ],
@@ -587,7 +587,7 @@
     ]
    },
    "crashReports": [],
-   "runSeconds": 18.3
+   "runSeconds": 19.3
   },
   {
    "app": "MultiSdkApp",
@@ -674,7 +674,7 @@
     "objcException": 3,
     "keyOrConfig": 6
    },
-   "buildSeconds": 9.4,
+   "buildSeconds": 8.5,
    "cache": [
     "cache hit"
    ],
@@ -682,8 +682,8 @@
    "reason": "",
    "findingSamples": {
     "objcException": [
-     "2026-11-30 14:05:30.786 MultiSdkApp[49147:3483463] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
-     "2026-11-30 14:05:30.791 MultiSdkApp[49147:3483488] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
+     "2026-11-30 23:39:05.318 MultiSdkApp[3387:4710456] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
+     "2026-11-30 23:39:05.325 MultiSdkApp[3387:4710474] *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray",
      "(CoreFoundation) *** -[NSMutableArray addObjectsFromArray:]: array argument is not an NSArray"
     ],
     "keyOrConfig": [
@@ -693,7 +693,7 @@
     ]
    },
    "crashReports": [],
-   "runSeconds": 19.6
+   "runSeconds": 19.3
   },
   {
    "app": "GoogleSignInApp",
@@ -789,7 +789,7 @@
    "findings": {
     "keyOrConfig": 6
    },
-   "buildSeconds": 103.8,
+   "buildSeconds": 92.3,
    "cache": [
     "cache hit",
     "cache miss"
@@ -804,7 +804,7 @@
     ]
    },
    "crashReports": [],
-   "runSeconds": 18.3
+   "runSeconds": 19.3
   },
   {
    "app": "FacebookApp",
@@ -839,7 +839,7 @@
     {
      "name": "AppEvents.shared.anonymousID",
      "ok": true,
-     "detail": "value=XZ86A4362D-DB6A-4DA2-A6A7-F885BCC2B333"
+     "detail": "value=XZC116D72A-FF9F-4F46-8ECE-A59487C64A50"
     },
     {
      "name": "AppEvents.shared.logEvent(.completedRegistration)",
@@ -898,7 +898,7 @@
     }
    ],
    "findings": {},
-   "buildSeconds": 110.9,
+   "buildSeconds": 109.2,
    "cache": [
     "cache miss"
    ],
@@ -906,7 +906,7 @@
    "reason": "",
    "findingSamples": {},
    "crashReports": [],
-   "runSeconds": 18.3
+   "runSeconds": 19.3
   },
   {
    "app": "MapboxApp",
@@ -982,7 +982,7 @@
    "findings": {
     "keyOrConfig": 2
    },
-   "buildSeconds": 159.1,
+   "buildSeconds": 154.2,
    "cache": [
     "cache miss"
    ],
@@ -995,7 +995,7 @@
     ]
    },
    "crashReports": [],
-   "runSeconds": 20.3
+   "runSeconds": 20.4
   },
   {
    "app": "IntercomApp",
@@ -1076,7 +1076,7 @@
    "findings": {
     "missingResource": 1
    },
-   "buildSeconds": 28.2,
+   "buildSeconds": 30.4,
    "cache": [
     "cache miss"
    ],
@@ -1088,7 +1088,7 @@
     ]
    },
    "crashReports": [],
-   "runSeconds": 19.0
+   "runSeconds": 20.6
   }
  ]
 }

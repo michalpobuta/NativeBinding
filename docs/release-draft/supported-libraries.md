@@ -6,32 +6,32 @@ This page lists what the repository's own verification run recorded for each lib
 
 ## Provenance
 
-- Run: `scripts/verify.sh --coreclr --sdks --android-corpus --android-runtime`, started 2026-11-30T12:06:35, finished 2026-11-30T13:52:02.
+- Run: `scripts/verify.sh --coreclr --sdks --android-corpus --android-runtime`, started 2026-11-30T21:41:59, finished 2026-11-30T23:25:47.
 - Toolchain of that run: Xcode 27.2 Build version 27B52 (Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)), .NET SDK 11.0.100, iOS packs Microsoft.iOS.Ref.net11.0_27.2/27.2.11039, Android packs Microsoft.Android.Ref.37/37.2.31, Android JDK 21.0.8, simulator FA8FF5FF-7ECF-4CC6-89B2-C00D32140FEC (iPhone 17, com.apple.CoreSimulator.SimRuntime.iOS-27-2), macOS 27.2.1.
-- Unit tests in that run: 393 passed, 0 failed.
+- Unit tests in that run: 405 passed, 0 failed.
 - Entry points: 179/179 iOS entry points bound (`verification/entry-points.json`, checked by `scripts/check_entry_points.py`). An entry point is a call the vendor's getting-started documentation needs first; a pattern that is not marked `"full": true` also passes when only a shortened default-argument variant is bound.
 - One machine: the verification ran on one Mac. Nothing here was run on a physical device, on Windows or on Linux.
-- Vendor SDK sample apps: `scripts/verify_vendor.py`, finished 2026-11-30T14:13:48 (`verification/vendor-summary.json`); made-up keys only.
+- Vendor SDK sample apps: `scripts/verify_vendor.py`, finished 2026-11-30T23:47:09 (`verification/vendor-summary.json`); made-up keys only.
 
 ## iOS: Swift packages built from source
 
 | Library | Version | Products | Wrapper compiles | Binding compiles | Members emitted / total | of which only shortened default-argument variants | Skipped (no rule) | Dropped by compiler fallback | Entry points | Runtime on the simulator | Generation, seconds |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | KeychainAccess | 4.2.2 | KeychainAccess | yes | yes | 87 / 96 (90.6 %) | 3 | 9 | 0 | 6/6 | PASS (6/6 checks, app KeychainApp) | 11.8 |
-| Mixpanel | 7.1.1 | Mixpanel | yes | yes | 171 / 172 (99.4 %) | 1 | 1 | 0 | 7/7 | PASS (15/15 checks, app MixpanelApp) | 23.8 |
-| Amplitude | 1.20.1 | AmplitudeSwift | yes | yes | 715 / 745 (96.0 %) | 2 | 28 | 2 | no entry-point list | no run recorded | 35.8 |
-| Auth0 | 3.3.1 | Auth0 | yes | yes | 401 / 551 (72.8 %) | 8 | 148 | 2 | 13/13 | PASS (6/6 checks, app Auth0App) | 30.7 |
-| Alamofire | 5.12.2 | Alamofire | yes | yes | 584 / 915 (63.8 %) | 39 | 331 | 0 | 8/8 | no run recorded | 24.5 |
-| Nuke | 13.2.3 | Nuke, NukeUI, NukeExtensions | yes | yes | 357 / 430 (83.0 %) | 7 | 73 | 0 | 6/6 | no run recorded | 27.9 |
-| Kingfisher | 8.16.0 | Kingfisher | yes | yes | 610 / 736 (82.9 %) | 3 | 126 | 0 | 6/6 | no run recorded | 26.7 |
-| Mantis | 3.1.1 | Mantis | yes | yes | 282 / 331 (85.2 %) | 0 | 49 | 0 | 5/5 | PASS (5/5 checks, app MantisApp) | 18.5 |
-| FloatingPanel | 3.2.4 | FloatingPanel | yes | yes | 123 / 136 (90.4 %) | 2 | 13 | 0 | 9/9 | PASS (10/10 checks, app FloatingPanelApp) | 13.5 |
-| WhatsNewKit | 2.2.1 | WhatsNewKit | yes | yes | 75 / 99 (75.8 %) | 8 | 24 | 0 | 3/3 | PASS (8/8 checks, app WhatsNewApp) | 12.1 |
-| Lottie | 4.6.1 | Lottie | yes | yes | 348 / 451 (77.2 %) | 9 | 103 | 0 | 6/6 | no run recorded | 49.9 |
-| RevenueCat | 5.104.0 | RevenueCat, RevenueCatUI | yes | yes | 813 / 962 (84.5 %) | 5 | 146 | 3 | 12/12 | no run recorded | 152.1 |
-| Stripe | 26.16.1 | StripePaymentSheet | yes | yes | 1612 / 1657 (97.3 %) | 8 | 44 | 1 | 13/13 | PASS (10/10 checks, app StripeApp) | 91.0 |
-| Adyen | 5.27.0 | Adyen, AdyenDropIn, AdyenSession | yes | yes | 605 / 663 (91.3 %) | 3 | 58 | 0 | no entry-point list | no run recorded | 81.4 |
-| StreamChat | 5.18.0 | StreamChat, StreamChatUI | yes | yes | 5615 / 6362 (88.3 %) | 36 | 742 | 5 | 11/11 | no run recorded | 171.1 |
+| Mixpanel | 7.1.1 | Mixpanel | yes | yes | 171 / 172 (99.4 %) | 1 | 1 | 0 | 7/7 | PASS (15/15 checks, app MixpanelApp) | 22.7 |
+| Amplitude | 1.20.1 | AmplitudeSwift | yes | yes | 715 / 745 (96.0 %) | 2 | 28 | 2 | no entry-point list | no run recorded | 34.4 |
+| Auth0 | 3.3.1 | Auth0 | yes | yes | 401 / 551 (72.8 %) | 8 | 148 | 2 | 13/13 | PASS (6/6 checks, app Auth0App) | 27.8 |
+| Alamofire | 5.12.2 | Alamofire | yes | yes | 584 / 915 (63.8 %) | 39 | 331 | 0 | 8/8 | no run recorded | 22.9 |
+| Nuke | 13.2.3 | Nuke, NukeUI, NukeExtensions | yes | yes | 357 / 430 (83.0 %) | 7 | 73 | 0 | 6/6 | no run recorded | 22.8 |
+| Kingfisher | 8.16.0 | Kingfisher | yes | yes | 610 / 736 (82.9 %) | 3 | 126 | 0 | 6/6 | no run recorded | 25.8 |
+| Mantis | 3.1.1 | Mantis | yes | yes | 282 / 331 (85.2 %) | 0 | 49 | 0 | 5/5 | PASS (5/5 checks, app MantisApp) | 18.7 |
+| FloatingPanel | 3.2.4 | FloatingPanel | yes | yes | 123 / 136 (90.4 %) | 2 | 13 | 0 | 9/9 | PASS (10/10 checks, app FloatingPanelApp) | 13.7 |
+| WhatsNewKit | 2.2.1 | WhatsNewKit | yes | yes | 75 / 99 (75.8 %) | 8 | 24 | 0 | 3/3 | PASS (8/8 checks, app WhatsNewApp) | 12.4 |
+| Lottie | 4.6.1 | Lottie | yes | yes | 348 / 451 (77.2 %) | 9 | 103 | 0 | 6/6 | no run recorded | 54.9 |
+| RevenueCat | 5.104.0 | RevenueCat, RevenueCatUI | yes | yes | 813 / 962 (84.5 %) | 5 | 146 | 3 | 12/12 | no run recorded | 142.9 |
+| Stripe | 26.16.1 | StripePaymentSheet | yes | yes | 1612 / 1657 (97.3 %) | 8 | 44 | 1 | 13/13 | PASS (10/10 checks, app StripeApp) | 88.2 |
+| Adyen | 5.27.0 | Adyen, AdyenDropIn, AdyenSession | yes | yes | 605 / 663 (91.3 %) | 3 | 58 | 0 | no entry-point list | no run recorded | 86.5 |
+| StreamChat | 5.18.0 | StreamChat, StreamChatUI | yes | yes | 5615 / 6362 (88.3 %) | 36 | 742 | 5 | 11/11 | no run recorded | 193.2 |
 
 Sum over the 15 libraries above: 14306 members, 12398 emitted (86.7 %), 134 of those only as shortened default-argument variants, 1895 skipped by rule, 13 dropped by the compile fallback.
 `verification/summary.json` states the same figures in its own totals; this repository's own test packages (`ToyLib`, `Rules`, `ObjcKit`, `BinKit`) are not counted in either.
@@ -68,14 +68,14 @@ Taken from `topSkipReasons` (the most frequent skip reasons, with their counts) 
 
 | SDK | Version | Modules found (kind: target) | Wrapper compiles | Binding compiles | Members emitted / total | Skipped (no rule) | Entry points | Runtime | Generation, seconds |
 |---|---|---|---|---|---|---|---|---|---|
-| GoogleMaps | 11.4.0 | GoogleMaps: binary (target GoogleMaps) | yes | yes | 457 / 470 (97.2 %) | 13 | 9/9 | PASS (25/25 checks, app GoogleMapsApp, made-up keys) | 36.6 |
-| AppsFlyer | 7.0.4 | AppsFlyerLib: binary (target AppsFlyerLib) | yes | yes | 242 / 244 (99.2 %) | 2 | 8/8 | PASS (17/17 checks, app AppsFlyerApp, made-up keys) | 55.5 |
-| OneSignal | 5.8.1 | OneSignalFramework: binary (target OneSignalFramework); OneSignalUser: binary (target OneSignalUser); OneSignalNotifications: binary (target OneSignalNotifications); OneSignalLiveActivities: binary (target OneSignalLiveActivities); OneSignalExtension: binary (target OneSignalExtension); OneSignalOutcomes: binary (target OneSignalOutcomes); OneSignalOSCore: binary (target OneSignalOSCore); OneSignalCore: binary (target OneSignalCore) | yes | yes | 952 / 1057 (90.1 %) | 105 | 11/11 | PASS (16/16 checks, app OneSignalApp, made-up keys) | 49.0 |
-| Firebase | 13.2.0 | FirebaseCore: clang (target FirebaseCore); FirebaseMessaging: clang (target FirebaseMessaging); FirebaseAnalytics: binary (target FirebaseAnalytics); FirebaseAuth: swift (target FirebaseAuth); FirebaseAuthInternal: clang (target FirebaseAuthInternal) | yes | yes | 484 / 510 (94.9 %) | 24 | 10/10 | PASS (23/23 checks, app FirebaseApp, made-up keys) | 101.8 |
-| GoogleSignIn | 10.1.0 | GoogleSignIn: clang (target GoogleSignIn) | yes | yes | 63 / 79 (79.7 %) | 16 | 9/9 | PASS (17/17 checks, app GoogleSignInApp, made-up keys) | 24.9 |
-| Facebook | 19.0.1 | FBAEMKit: binary (target FBAEMKit); FBSDKCoreKit_Basics: binary (target FBSDKCoreKit_Basics); FBSDKCoreKit: binary (target FBSDKCoreKit); FBSDKLoginKit: binary (target FBSDKLoginKit) | yes | yes | 812 / 1076 (75.5 %) | 264 | 10/10 | PASS (17/17 checks, app FacebookApp, made-up keys) | 95.0 |
-| Mapbox | 11.26.0 | MapboxMaps: swift (target MapboxMaps); MapboxCommon: binary (target MapboxCommon); MapboxCoreMaps: binary (target MapboxCoreMaps); Turf: binary (target Turf) | yes | yes | 3360 / 4158 (80.8 %) | 752 | 9/9 | PASS (13/13 checks, app MapboxApp, made-up keys) | 199.2 |
-| Intercom | 19.13.0 | Intercom: binary (target Intercom) | yes | yes | 106 / 119 (89.1 %) | 13 | 8/8 | PASS (14/14 checks, app IntercomApp, made-up keys) | 17.2 |
+| GoogleMaps | 11.4.0 | GoogleMaps: binary (target GoogleMaps) | yes | yes | 457 / 470 (97.2 %) | 13 | 9/9 | PASS (25/25 checks, app GoogleMapsApp, made-up keys) | 39.9 |
+| AppsFlyer | 7.0.4 | AppsFlyerLib: binary (target AppsFlyerLib) | yes | yes | 242 / 244 (99.2 %) | 2 | 8/8 | PASS (17/17 checks, app AppsFlyerApp, made-up keys) | 41.9 |
+| OneSignal | 5.8.1 | OneSignalFramework: binary (target OneSignalFramework); OneSignalUser: binary (target OneSignalUser); OneSignalNotifications: binary (target OneSignalNotifications); OneSignalLiveActivities: binary (target OneSignalLiveActivities); OneSignalExtension: binary (target OneSignalExtension); OneSignalOutcomes: binary (target OneSignalOutcomes); OneSignalOSCore: binary (target OneSignalOSCore); OneSignalCore: binary (target OneSignalCore) | yes | yes | 952 / 1057 (90.1 %) | 105 | 11/11 | PASS (16/16 checks, app OneSignalApp, made-up keys) | 47.8 |
+| Firebase | 13.2.0 | FirebaseCore: clang (target FirebaseCore); FirebaseMessaging: clang (target FirebaseMessaging); FirebaseAnalytics: binary (target FirebaseAnalytics); FirebaseAuth: swift (target FirebaseAuth); FirebaseAuthInternal: clang (target FirebaseAuthInternal) | yes | yes | 484 / 510 (94.9 %) | 24 | 10/10 | PASS (23/23 checks, app FirebaseApp, made-up keys) | 104.5 |
+| GoogleSignIn | 10.1.0 | GoogleSignIn: clang (target GoogleSignIn) | yes | yes | 63 / 79 (79.7 %) | 16 | 9/9 | PASS (17/17 checks, app GoogleSignInApp, made-up keys) | 23.8 |
+| Facebook | 19.0.1 | FBAEMKit: binary (target FBAEMKit); FBSDKCoreKit_Basics: binary (target FBSDKCoreKit_Basics); FBSDKCoreKit: binary (target FBSDKCoreKit); FBSDKLoginKit: binary (target FBSDKLoginKit) | yes | yes | 812 / 1076 (75.5 %) | 264 | 10/10 | PASS (17/17 checks, app FacebookApp, made-up keys) | 93.4 |
+| Mapbox | 11.26.0 | MapboxMaps: swift (target MapboxMaps); MapboxCommon: binary (target MapboxCommon); MapboxCoreMaps: binary (target MapboxCoreMaps); Turf: binary (target Turf) | yes | yes | 3360 / 4158 (80.8 %) | 752 | 9/9 | PASS (13/13 checks, app MapboxApp, made-up keys) | 184.3 |
+| Intercom | 19.13.0 | Intercom: binary (target Intercom) | yes | yes | 106 / 119 (89.1 %) | 13 | 8/8 | PASS (14/14 checks, app IntercomApp, made-up keys) | 17.8 |
 
 - **GoogleMaps**: 4 x parent type skipped: generic type; 2 x C typedef CoreGraphics.CGImage; 2 x type from unwrapped module CoreGraphics; 1 x instance member of a class with a generic ancestor (no rule).
 - **AppsFlyer**: 1 x Void parameter; 1 x metatype.
@@ -90,16 +90,16 @@ A "Runtime" cell is the run of the SDK's sample app in `tests/declared/vendor` o
 
 | Vendor sample app | Built | Launched | Result | Build, seconds | Run, seconds |
 |---|---|---|---|---|---|
-| AppsFlyerApp | yes | yes | PASS (17/17 checks, app AppsFlyerApp, made-up keys) | 64.1 | 19.4 |
-| FacebookApp | yes | yes | PASS (17/17 checks, app FacebookApp, made-up keys) | 110.9 | 18.3 |
-| FirebaseApp | yes | yes | PASS (23/23 checks, app FirebaseApp, made-up keys) | 97.8 | 19.1 |
-| FirebaseSplitApp | yes | yes | PASS (8/8 checks, app FirebaseSplitApp, made-up keys) | 379.6 | 18.3 |
-| GoogleMapsApp | yes | yes | PASS (25/25 checks, app GoogleMapsApp, made-up keys) | 42.9 | 68.2 |
-| GoogleSignInApp | yes | yes | PASS (17/17 checks, app GoogleSignInApp, made-up keys) | 103.8 | 18.3 |
-| IntercomApp | yes | yes | PASS (14/14 checks, app IntercomApp, made-up keys) | 28.2 | 19.0 |
-| MapboxApp | yes | yes | PASS (13/13 checks, app MapboxApp, made-up keys) | 159.1 | 20.3 |
-| MultiSdkApp | yes | yes | PASS (15/15 checks, app MultiSdkApp, made-up keys) | 9.4 | 19.6 |
-| OneSignalApp | yes | yes | PASS (16/16 checks, app OneSignalApp, made-up keys) | 58.8 | 19.1 |
+| AppsFlyerApp | yes | yes | PASS (17/17 checks, app AppsFlyerApp, made-up keys) | 45.1 | 20.3 |
+| FacebookApp | yes | yes | PASS (17/17 checks, app FacebookApp, made-up keys) | 109.2 | 19.3 |
+| FirebaseApp | yes | yes | PASS (23/23 checks, app FirebaseApp, made-up keys) | 100.7 | 20.3 |
+| FirebaseSplitApp | yes | yes | PASS (8/8 checks, app FirebaseSplitApp, made-up keys) | 362.3 | 19.3 |
+| GoogleMapsApp | yes | yes | PASS (25/25 checks, app GoogleMapsApp, made-up keys) | 43.9 | 81.2 |
+| GoogleSignInApp | yes | yes | PASS (17/17 checks, app GoogleSignInApp, made-up keys) | 92.3 | 19.3 |
+| IntercomApp | yes | yes | PASS (14/14 checks, app IntercomApp, made-up keys) | 30.4 | 20.6 |
+| MapboxApp | yes | yes | PASS (13/13 checks, app MapboxApp, made-up keys) | 154.2 | 20.4 |
+| MultiSdkApp | yes | yes | PASS (15/15 checks, app MultiSdkApp, made-up keys) | 8.5 | 19.3 |
+| OneSignalApp | yes | yes | PASS (16/16 checks, app OneSignalApp, made-up keys) | 63.1 | 20.3 |
 
 Baseline before Objective-C support (`reference/measurement/binary-objc/results/summary.json`, measurement of 2026-11-27): the tool as it was then, entry points bound / total, against the current run.
 
@@ -180,13 +180,13 @@ Only libraries that appear in a sample project were built through the declaratio
 
 | Step (selection) | Result | Seconds |
 |---|---|---|
-| first build, cold cache (Mantis + KeychainAccess generated) | PASS | 38.3 |
-| second build, nothing changed (no process started by nbtool, no xcodebuild in the log) | PASS | 1.5 |
-| local package: first build generates | PASS | 18.8 |
-| device build -r ios-arm64 (device slice generated; compiled and linked, not signed) | PASS | 68.6 |
-| .NET MAUI app with the same declarations builds (bindings from the cache) | PASS | 10.6 |
+| first build, cold cache (Mantis + KeychainAccess generated) | PASS | 40.8 |
+| second build, nothing changed (no process started by nbtool, no xcodebuild in the log) | PASS | 1.6 |
+| local package: first build generates | PASS | 21.3 |
+| device build -r ios-arm64 (device slice generated; compiled and linked, not signed) | PASS | 66.4 |
+| .NET MAUI app with the same declarations builds (bindings from the cache) | PASS | 12.3 |
 | MAUI app on the simulator | PASS |  |
-| SwiftAdditions: second build is a cache hit and starts no process | PASS | 1.5 |
+| SwiftAdditions: second build is a cache hit and starts no process | PASS | 1.6 |
 
 ## Android: Maven libraries
 
@@ -194,33 +194,33 @@ Each library below was declared in a .NET MAUI Android app and built into an APK
 
 | Library | Declared (group:artifact:version) | Declaration Id | Mode | APK build | Seconds | Members | Usable (emitted) | of which only the full parameter list | of which also in shortened forms (overloads) | Bound, not usable | Not bound | Entry points |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| OkHttp | com.squareup.okhttp3:okhttp:5.5.1 | Okhttp | microsoft-package | PASS | 26 | 2124 | 987 | 11 | 0 (0) | 0 | 1137 | 10/10 |
-| Retrofit | com.squareup.retrofit2:retrofit:3.0.0 | Retrofit | microsoft-package | PASS | 33 | 109 | 103 | 0 | 0 (0) | 4 | 2 | 7/7 |
-| Coil | io.coil-kt.coil3:coil:3.6.3, io.coil-kt.coil3:coil-network-okhttp:3.6.3 | Coil_CoilNetworkOkhttp | generate | PASS | 66 | 925 | 836 | 16 | 28 (131) | 0 | 89 | 8/8 |
-| Glide | com.github.bumptech.glide:glide:5.0.10 | Glide | microsoft-package | PASS | 59 | 1865 | 1725 | 0 | 0 (0) | 0 | 140 | 5/5 |
-| Mixpanel | com.mixpanel.android:mixpanel-android:8.13.0 | MixpanelAndroid | generate | PASS | 47 | 551 | 549 | 0 | 13 (21) | 0 | 2 | 8/8 |
-| Amplitude | com.amplitude:analytics-android:1.37.2 | AnalyticsAndroid | generate | PASS | 54 | 1926 | 1831 | 33 | 46 (121) | 0 | 95 | 6/6 |
-| Auth0 | com.auth0.android:auth0:4.3.1 | Auth0 | generate | PASS | 83 | 1619 | 1515 | 24 | 82 (292) | 0 | 104 | 5/8 |
-| Lottie | com.airbnb.android:lottie:6.7.1 | Lottie | microsoft-package | PASS | 53 | 1336 | 1291 | 0 | 0 (0) | 0 | 45 | 6/6 |
-| Stripe | com.stripe:paymentsheet:23.26.0 | Paymentsheet | generate | PASS | 210 | 16864 | 12295 | 240 | 391 (1277) | 1 | 4568 | 6/6 |
-| RevenueCat | com.revenuecat.purchases:purchases:11.5.0 | Purchases | generate | PASS | 79 | 5193 | 4227 | 70 | 158 (589) | 0 | 966 | 8/8 |
-| StreamChat | io.getstream:stream-chat-android-ui-components:7.13.0 | StreamChatAndroidUiComponents | generate | PASS | 229 | 13852 | 12196 | 144 | 643 (2975) | 0 | 1656 | 8/8 |
-| Adyen | com.adyen.checkout:drop-in:5.22.0 | DropIn | generate | PASS | 222 | 7846 | 6763 | 79 | 383 (1173) | 0 | 1083 | 4/5 |
-| GoogleMaps | com.google.android.gms:play-services-maps:20.1.0 | PlayServicesMaps | microsoft-package | PASS | 36 | 2062 | 1000 | 0 | 0 (0) | 0 | 1062 | 8/8 |
-| AppsFlyer | com.appsflyer:af-android-sdk:7.0.4 | AfAndroidSdk | generate | PASS | 53 | 1977 | 1730 | 11 | 7 (23) | 0 | 247 | 6/9 |
-| OneSignal | com.onesignal:OneSignal:5.11.0 | OneSignal | generate | PASS | 97 | 2231 | 2043 | 44 | 75 (161) | 0 | 188 | 7/7 |
-| Firebase | com.google.firebase:firebase-messaging:26.0.2, com.google.firebase:firebase-analytics:24.0.0, com.google.firebase:firebase-auth:25.0.0 | FirebaseAnalytics | microsoft-package | PASS | 93 | 0 | 0 | 0 | 0 (0) | 0 | 0 | 6/8 |
+| OkHttp | com.squareup.okhttp3:okhttp:5.5.1 | Okhttp | microsoft-package | PASS | 29 | 2124 | 987 | 11 | 0 (0) | 0 | 1137 | 10/10 |
+| Retrofit | com.squareup.retrofit2:retrofit:3.0.0 | Retrofit | microsoft-package | PASS | 34 | 109 | 103 | 0 | 0 (0) | 4 | 2 | 7/7 |
+| Coil | io.coil-kt.coil3:coil:3.6.3, io.coil-kt.coil3:coil-network-okhttp:3.6.3 | Coil_CoilNetworkOkhttp | generate | PASS | 68 | 925 | 836 | 16 | 28 (131) | 0 | 89 | 8/8 |
+| Glide | com.github.bumptech.glide:glide:5.0.10 | Glide | microsoft-package | PASS | 54 | 1865 | 1725 | 0 | 0 (0) | 0 | 140 | 5/5 |
+| Mixpanel | com.mixpanel.android:mixpanel-android:8.13.0 | MixpanelAndroid | generate | PASS | 43 | 551 | 549 | 0 | 13 (21) | 0 | 2 | 8/8 |
+| Amplitude | com.amplitude:analytics-android:1.37.2 | AnalyticsAndroid | generate | PASS | 49 | 1926 | 1831 | 33 | 46 (121) | 0 | 95 | 6/6 |
+| Auth0 | com.auth0.android:auth0:4.3.1 | Auth0 | generate | PASS | 71 | 1619 | 1515 | 24 | 82 (292) | 0 | 104 | 5/8 |
+| Lottie | com.airbnb.android:lottie:6.7.1 | Lottie | microsoft-package | PASS | 52 | 1336 | 1291 | 0 | 0 (0) | 0 | 45 | 6/6 |
+| Stripe | com.stripe:paymentsheet:23.26.0 | Paymentsheet | generate | PASS | 207 | 16864 | 12295 | 240 | 391 (1277) | 1 | 4568 | 6/6 |
+| RevenueCat | com.revenuecat.purchases:purchases:11.5.0 | Purchases | generate | PASS | 75 | 5193 | 4227 | 70 | 158 (589) | 0 | 966 | 8/8 |
+| StreamChat | io.getstream:stream-chat-android-ui-components:7.13.0 | StreamChatAndroidUiComponents | generate | PASS | 207 | 13852 | 12196 | 144 | 643 (2975) | 0 | 1656 | 8/8 |
+| Adyen | com.adyen.checkout:drop-in:5.22.0 | DropIn | generate | PASS | 202 | 7846 | 6763 | 79 | 383 (1173) | 0 | 1083 | 4/5 |
+| GoogleMaps | com.google.android.gms:play-services-maps:20.1.0 | PlayServicesMaps | microsoft-package | PASS | 35 | 2062 | 1000 | 0 | 0 (0) | 0 | 1062 | 8/8 |
+| AppsFlyer | com.appsflyer:af-android-sdk:7.0.4 | AfAndroidSdk | generate | PASS | 51 | 1977 | 1730 | 11 | 7 (23) | 0 | 247 | 6/9 |
+| OneSignal | com.onesignal:OneSignal:5.11.0 | OneSignal | generate | PASS | 83 | 2231 | 2043 | 44 | 75 (161) | 0 | 188 | 7/7 |
+| Firebase | com.google.firebase:firebase-messaging:26.0.2, com.google.firebase:firebase-analytics:24.0.0, com.google.firebase:firebase-auth:25.0.0 | FirebaseAnalytics | microsoft-package | PASS | 77 | 0 | 0 | 0 | 0 (0) | 0 | 0 | 6/8 |
 |  |  | FirebaseAuth | microsoft-package |  |  | 3292 | 663 | 0 | 0 (0) | 0 | 2629 |  |
 |  |  | FirebaseMessaging | microsoft-package |  |  | 345 | 337 | 0 | 0 (0) | 0 | 8 |  |
-| GoogleSignIn | com.google.android.libraries.identity.googleid:googleid:1.2.1, androidx.credentials:credentials:1.6.0, androidx.credentials:credentials-play-services-auth:1.6.0 | Credentials | microsoft-package | PASS | 58 | 1133 | 886 | 63 | 0 (0) | 6 | 241 | 8/8 |
+| GoogleSignIn | com.google.android.libraries.identity.googleid:googleid:1.2.1, androidx.credentials:credentials:1.6.0, androidx.credentials:credentials-play-services-auth:1.6.0 | Credentials | microsoft-package | PASS | 47 | 1133 | 886 | 63 | 0 (0) | 6 | 241 | 8/8 |
 |  |  | CredentialsPlayServicesAuth | microsoft-package |  |  | 29 | 20 | 0 | 0 (0) | 0 | 9 |  |
 |  |  | Googleid | microsoft-package |  |  | 123 | 53 | 1 | 0 (0) | 0 | 70 |  |
-| MLKit | com.google.mlkit:barcode-scanning:17.3.0, com.google.mlkit:text-recognition:16.0.1, com.google.mlkit:face-detection:16.1.7 | BarcodeScanning | microsoft-package | PASS | 69 | 1386 | 99 | 0 | 0 (0) | 0 | 1287 | 0/8 |
+| MLKit | com.google.mlkit:barcode-scanning:17.3.0, com.google.mlkit:text-recognition:16.0.1, com.google.mlkit:face-detection:16.1.7 | BarcodeScanning | microsoft-package | PASS | 58 | 1386 | 99 | 0 | 0 (0) | 0 | 1287 | 0/8 |
 |  |  | FaceDetection | microsoft-package |  |  | 1000 | 103 | 0 | 0 (0) | 0 | 897 |  |
 |  |  | TextRecognition | microsoft-package |  |  | 3 | 3 | 0 | 0 (0) | 0 | 0 |  |
-| Facebook | com.facebook.android:facebook-core:19.0.1, com.facebook.android:facebook-login:19.0.1 | FacebookCore_FacebookLogin | generate | PASS | 72 | 4161 | 3483 | 22 | 21 (45) | 0 | 678 | 8/8 |
-| Mapbox | com.mapbox.maps:android:11.35.3 | Android | generate | PASS | 262 | 4781 | 4360 | 51 | 32 (141) | 0 | 421 | 5/8 |
-| Intercom | io.intercom.android:intercom-sdk:19.0.0 | IntercomSdk | generate | FAIL | 248 | 2777 | 2301 | 33 | 42 (98) | 0 | 476 | 8/8 |
+| Facebook | com.facebook.android:facebook-core:19.0.1, com.facebook.android:facebook-login:19.0.1 | FacebookCore_FacebookLogin | generate | PASS | 64 | 4161 | 3483 | 22 | 21 (45) | 0 | 678 | 8/8 |
+| Mapbox | com.mapbox.maps:android:11.35.3 | Android | generate | PASS | 258 | 4781 | 4360 | 51 | 32 (141) | 0 | 421 | 5/8 |
+| Intercom | io.intercom.android:intercom-sdk:19.0.0 | IntercomSdk | generate | FAIL | 201 | 2777 | 2301 | 33 | 42 (98) | 0 | 476 | 8/8 |
 
 Columns: *Usable* counts members usable from C# as bound or through a facade; *only the full parameter list* are Kotlin functions with default arguments whose shortened forms are not available; *also in shortened forms* are those whose trailing default-argument forms are bound as well, with the number of generated overloads in brackets; *Bound, not usable* are suspend functions and Flows for which no wrapper could be generated; *Not bound* are members dropped by the binder, by the compile fallback or by a rule, or (in `microsoft-package` mode) not bound in Microsoft's package.
 

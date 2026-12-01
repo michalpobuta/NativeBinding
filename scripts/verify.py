@@ -41,6 +41,7 @@ ENV = dict(toolchain.ENV,
            # every NuGet restore of the run (test projects, nested generated projects) goes under .work, never into ~/.nuget
            NUGET_PACKAGES=os.path.join(WORK, "nuget-packages"))
 TOOL = os.path.join(WORK, "build", "NativeBinding.Tool", "bin", "Debug", NET, "nbtool.dll")
+RUN_T0 = time.time()        # files under .work/ older than this were left by an earlier run (--only keeps .work/)
 
 # runtime apps: library id -> (app project, bundle id, timeout seconds)
 APPS = {
@@ -1252,6 +1253,9 @@ def build_layer_step(booted, no_runtime):
     for d in (cache, base):
         shutil.rmtree(d, ignore_errors=True)
     os.makedirs(base)
+    # the cache is inside a git repository of the run's own: one commit now, a second one before the entry is generated
+    # again (scratch_commit)
+    rev_a = scratch_commit(cache, "first generation")
     open(os.path.join(base, "Directory.Build.props"), "w").write(
         '<Project>\n  <Import Project="%s" />\n  <PropertyGroup><NativeBindingCacheDir>%s</NativeBindingCacheDir></PropertyGroup>\n</Project>\n'
         % (os.path.join(DECL_SRC, "Directory.Build.props"), cache))
@@ -1349,6 +1353,7 @@ def build_layer_step(booted, no_runtime):
     if zip_f and os.path.exists(zip_f):
         os.remove(zip_f)
     shutil.rmtree(lock_out, ignore_errors=True)
+    rev_b = scratch_commit(cache, "second generation")
     ev, out = dbuild(lock_app, "p6-3-damaged-entry")
     fws = app_frameworks(os.path.join(lock_out, "bin", "Debug", IOS_TFM, "iossimulator-arm64", "LockApp.app"))
     after = {f: sha256(f) for f in (zip_f, dll_f) if f and os.path.exists(f)}
@@ -1360,6 +1365,26 @@ def build_layer_step(booted, no_runtime):
          dll_f in before and before.get(dll_f) == after.get(dll_f) and before_zip is not None and before_zip == after_zip,
          dll=[before.get(dll_f, "")[:16], after.get(dll_f, "")[:16]], zipFiles=len(before_zip or {}),
          zipArchiveBytesIdentical=before.get(zip_f) == after.get(zip_f))
+    control, csecs = sdk_default_names_commit(cache, rev_b, os.path.join(DLOGS, "p6-3b-sdk-default-control.log"))
+    step("recorded: the two generations were made at two commits of the repository the cache is in, and a plain class library built "
+         "there names its commit (the SDK's default)",
+         rev_a and rev_b and rev_a != rev_b and control, commits=[rev_a[:12], rev_b[:12]], plainLibraryNamesCommit=control, seconds=csecs)
+    known = [rev_a, rev_b, checkout_commit()]
+    # the assemblies this run wrote: all of them after a clean start; with --only the shared cache may also hold entries
+    # of an earlier run (made by another build of the tool, so they say nothing about this one), counted and not gated
+    p6_dlls = sorted(glob_files(cache, "*.Binding.dll"))
+    naming, left_naming, written = {}, 0, 0
+    for f in p6_dlls + sorted(glob_files(NBCACHE, "*.Binding.dll")):
+        mine = os.path.getmtime(f) >= RUN_T0
+        written += mine
+        n = named_commits(open(f, "rb").read(), known)
+        if n and mine:
+            naming[os.path.relpath(f, WORK)] = n
+        elif n:
+            left_naming += 1
+    step("no binding assembly this run wrote to the caches names a commit (of the cache's repository or of this checkout)",
+         rev_a and rev_b and p6_dlls and all(os.path.getmtime(f) >= RUN_T0 for f in p6_dlls) and not naming,
+         assemblies=written, naming=dict(sorted(naming.items())[:10]), namingCount=len(naming), leftByEarlierRunsNamingACommit=left_naming)
     if ev["exitCode"] == 0 and not no_runtime:
         rt = launch(os.path.join(lock_out, "bin", "Debug", IOS_TFM, "iossimulator-arm64", "LockApp.app"), "dev.nbexp.lockapp", "p6-lockapp-runtime")
         step("LockApp on the simulator after the regeneration", rt.get("passed"), lines=rt.get("lines"), reason=rt.get("reason"))
@@ -1518,6 +1543,29 @@ def build_layer_step(booted, no_runtime):
          code == 0 and any(re.fullmatch(r"lib/" + re.escape(IOS_TFM) + r"\d+\.\d+/KeychainAccess\.Binding\.dll", c) for c in contents)
          and any(re.fullmatch(r"lib/" + re.escape(IOS_TFM) + r"\d+\.\d+/KeychainAccess\.Binding\.resources\.zip", c) for c in contents)
          and any(c.startswith("licenses/") for c in contents), seconds=secs, contents=contents)
+    # the same entry packed with the output folder inside the cache's repository: the package is not built from the
+    # repository its output folder is in, so neither package names one (the nuspec had <repository commit="..." />)
+    in_repo = os.path.join(cache, "packed-in-repo")
+    shutil.rmtree(in_repo, ignore_errors=True)
+    code2, _, secs2 = run([DOTNET, TOOL, "pack", "--entry", kc_entries[0] if kc_entries else "missing", "--package-id", "NativeBindingSample.KeychainAccess",
+                           "--version", "4.2.2", "--out", in_repo, "--dotnet", DOTNET], log=os.path.join(DLOGS, "p6-13b-pack-in-repo.log"))
+    pack_naming = {}
+    packages = {"packed": nupkg, "packed-in-repo": os.path.join(in_repo, "NativeBindingSample.KeychainAccess.4.2.2.nupkg")}
+    for label, f in packages.items():
+        if not os.path.exists(f):
+            pack_naming[label] = ["no package"]
+            continue
+        with zipfile.ZipFile(f) as z:
+            for n in z.namelist():
+                data = z.read(n)
+                found = named_commits(data, known)
+                if n.endswith(".nuspec"):
+                    found += sorted(set(re.findall(r"<repository[^>]*>", data.decode("utf-8", "replace"))))
+                if found:
+                    pack_naming.setdefault(label, []).append(n + ": " + ", ".join(found)[:160])
+    shutil.rmtree(in_repo, ignore_errors=True)
+    step("nbtool pack, also with the output folder inside the cache's repository: neither package names a repository or a commit",
+         code == 0 and code2 == 0 and control and not pack_naming, seconds=secs2, naming=pack_naming)
     consumer_dir = os.path.join(base, "PackConsumer")
     consumer = make_app("PackConsumer", "PackConsumer", '<PackageReference Include="NativeBindingSample.KeychainAccess" Version="4.2.2" />', LOCKAPP_MAIN_FULL)
     open(os.path.join(consumer_dir, "nuget.config"), "w").write(f"""<?xml version="1.0" encoding="utf-8"?>
@@ -1573,6 +1621,71 @@ def zip_contents(path):
 def sha256(path):
     import hashlib
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+# A git repository of the run's own around a cache directory. What is generated must not depend on the repository it is
+# generated in: on 2026-11-30 a commit made in this checkout between two generations of one entry changed the binding
+# assembly (the .NET SDK asks git for the commit and appends it to the informational version, "1.0.0+<commit>"; every
+# binding assembly of both platforms carried one, and the packages of nbtool pack named it in their nuspec). With a
+# repository of its own the check does not depend on this tree being a git checkout (a parallel copy is not one) or on
+# what happens to the checkout during the run.
+GIT_ENV = dict(ENV, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
+
+
+def scratch_commit(repo, message):
+    """One more (empty) commit in the run's own git repository at <repo>, which is created when it is not one yet.
+    Returns the commit id, "" when git failed. Every call names the repository's own .git and work tree, so git never
+    searches the parent directories (it would find this checkout), and nothing of the user's or the system's git
+    configuration is read: no hooks, no signing, a made-up identity."""
+    os.makedirs(repo, exist_ok=True)
+    git_dir = os.path.join(repo, ".git")
+    if not os.path.isdir(git_dir):
+        subprocess.run(["git", "init", "-q", repo], env=GIT_ENV, capture_output=True, text=True)
+    if not os.path.isfile(os.path.join(git_dir, "HEAD")):
+        return ""
+    base = ["git", "--git-dir=" + git_dir, "--work-tree=" + repo, "-c", "user.name=nb-verify", "-c", "user.email=nb-verify@example.invalid",
+            "-c", "commit.gpgsign=false", "-c", "core.hooksPath=" + os.devnull]
+    if subprocess.run(base + ["commit", "-q", "--allow-empty", "-m", message], env=GIT_ENV, capture_output=True, text=True).returncode != 0:
+        return ""
+    rev = subprocess.run(base + ["rev-parse", "HEAD"], env=GIT_ENV, capture_output=True, text=True).stdout.strip()
+    return rev if re.fullmatch(r"[0-9a-f]{40}", rev) else ""
+
+
+def checkout_commit():
+    """The commit this tree is at when it is a git checkout, else "" (read only)."""
+    if not os.path.exists(os.path.join(ROOT, ".git")):
+        return ""
+    rev = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], env=GIT_ENV, capture_output=True, text=True).stdout.strip()
+    return rev if re.fullmatch(r"[0-9a-f]{40}", rev) else ""
+
+
+def named_commits(data, commits=()):
+    """What in a file's bytes names a source revision: the suffix the SDK appends to an informational version
+    (x.y.z+<40 hex digits>), or one of the given commit ids as UTF-8 or UTF-16. Sorted, shortened for the report."""
+    found = {m.decode()[:20] for m in re.findall(rb"\d+\.\d+\.\d+\+[0-9a-f]{40}", data)}
+    for c in commits:
+        if c and (c.encode() in data or c.encode("utf-16-le") in data):
+            found.add(c[:12])
+    return sorted(found)
+
+
+def sdk_default_names_commit(repo, commit, log):
+    """The control of the checks that find no commit in a generated file: a plain class library built inside <repo>
+    does carry <commit> (the SDK's default). False means the SDK does not see that repository, and then finding no
+    commit in our files would prove nothing. Returns (carries it, seconds)."""
+    d = os.path.join(repo, "sdk-default-control")
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    for f in ("Directory.Build.props", "Directory.Build.targets"):
+        open(os.path.join(d, f), "w").write("<Project />\n")
+    open(os.path.join(d, "Plain.csproj"), "w").write(
+        '<Project Sdk="Microsoft.NET.Sdk">\n  <PropertyGroup><TargetFramework>%s</TargetFramework></PropertyGroup>\n</Project>\n' % NET)
+    open(os.path.join(d, "Plain.cs"), "w").write("public class Plain { }\n")
+    code, _, secs = run([DOTNET, "build", os.path.join(d, "Plain.csproj"), "-nologo", "-v:q"], log=log, timeout=900)
+    dlls = glob_files(os.path.join(d, "bin"), "Plain.dll")
+    carries = code == 0 and bool(dlls) and bool(commit) and commit.encode() in open(dlls[0], "rb").read()
+    shutil.rmtree(d, ignore_errors=True)
+    return carries, secs
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -2479,8 +2592,13 @@ def android_determinism_step(step, alogs):
     app = os.path.join(DECL_SRC, "AndroidDeclaredApp", "AndroidDeclaredApp.csproj")
     caches = [os.path.join(ANDROID, "det-cache-a"), os.path.join(WORK, "det", "second-cache-dir-b")]
     libs = []
+    rev = ""
     for i, c in enumerate(caches):
         shutil.rmtree(c, ignore_errors=True)
+        if i == 0:
+            # the first cache is inside a git repository of the run's own (scratch_commit), the second is not: the same
+            # bytes in both also means that nothing of the repository a cache is in reaches the binding
+            rev = scratch_commit(c, "android determinism")
         code, out, secs = run([DOTNET, "build", app, "-nologo", "-v:n", f"-p:NativeBindingCacheDir={c}",
                                "-p:NativeBindingLockFile=" + os.path.join(DECL, "AndroidDeclaredApp", "NativeBinding.lock.json")],
                               log=os.path.join(alogs, f"d{i + 1}-determinism.log"), timeout=3600)
@@ -2509,6 +2627,25 @@ def android_determinism_step(step, alogs):
     step("determinism: the same plans generated in two cache directories give byte-identical lib/ files (DLL, .aar) without local paths",
          libs[0][0] == 0 and libs[1][0] == 0 and same and not leaks,
          exitCodes=[libs[0][0], libs[1][0]], files=libs[0][1], differ=differ, leaks=sorted(set(leaks)))
+    control, csecs = sdk_default_names_commit(caches[0], rev, os.path.join(alogs, "d3-sdk-default-control.log"))
+    step("recorded: the first of the two cache directories is inside a git repository of the run's own, and a plain class library built "
+         "there names its commit (the SDK's default)", bool(rev) and control, commit=rev[:12], plainLibraryNamesCommit=control, seconds=csecs)
+    known = [rev, checkout_commit()]
+    naming, scanned = {}, 0
+    for c in caches:
+        for f in sorted(glob.glob(os.path.join(c, "android", "v1", "bindings", "*", "lib", "*"))):
+            data = open(f, "rb").read()
+            scanned += 1
+            found = named_commits(data, known)
+            if f.endswith(".aar"):
+                import zipfile
+                with zipfile.ZipFile(f) as z:
+                    for info in z.infolist():
+                        found += named_commits(z.read(info.filename), known)
+            if found:
+                naming[os.path.relpath(f, WORK)] = sorted(set(found))
+    step("no lib/ file of either cache names a commit (of the cache's repository or of this checkout)",
+         bool(rev) and scanned > 0 and not naming, files=scanned, naming=naming)
     for c in caches:
         shutil.rmtree(c, ignore_errors=True)
 

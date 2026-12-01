@@ -393,6 +393,26 @@ Details, measurements and what is not done: `docs/research/build-layer-hardening
   `.resources.zip` normalized, so one key gives one set of bytes (B2); `licenses/` of the graph; the binding's XML
   documentation (`<Id>.Binding.xml`, from the Swift and Objective-C doc comments) next to the assembly, copied into the
   app's output with the reference.
+- **Nothing of the repository the cache is in** (2026-11-30). The .NET SDK asks git for the commit of the repository a
+  project lies in and appends it to the informational version (`1.0.0+<commit>`), and `dotnet pack` writes it into the
+  nuspec (`<repository type="git" commit="…" />`). The binding project is built under the cache directory, so with a
+  cache inside a git working tree (ours under `.work/`; a user's when they keep the cache in their repository, on CI
+  for example) the binding assembly carried that repository's commit: the same declaration gave other bytes after a
+  commit. With the default cache under the home folder there is usually no repository above it and nothing was
+  appended. Found when a commit was made in this checkout between the two generations of P6's "regenerated entry"
+  step, which failed on it; all 258 binding assemblies the run left (both platforms) named a commit, and the two
+  packages of `nbtool pack` named it in their nuspec. The three generated projects (iOS binding, Android binding, the
+  pack project) now set `EnableSourceControlManagerQueries=false`, an empty `SourceRevisionId` (an environment
+  variable of that name would do the same) and, for the bindings, `IncludeSourceRevisionInInformationalVersion=false`;
+  the pack project also clears `RepositoryCommit`. Proven on built files, not on the project text: P6 keeps its cache
+  in a git repository of the run's own (`scratch_commit` in `scripts/verify.py`, isolated from the user's git
+  configuration and never searching parent directories) and makes a second commit before the entry is generated
+  again, so the byte-identity step always compares two commits; a control step builds a plain class library in that
+  repository and requires it to carry the commit (otherwise finding none in our files would prove nothing); two more
+  steps require that no binding assembly the run wrote and neither package (one packed with its output folder inside
+  that repository) names a commit or a repository. The Android determinism step does the same with the first of its
+  two cache directories. Assemblies an earlier run left in a kept `.work/` (`--only`) are counted, not gated: another
+  build of the tool made them.
 - **Resources**: SwiftPM resource bundles of a declared package are listed in `resources.txt` by `nbtool resolve` and
   added by the targets as the app's own `BundleResource` items, so they land at `<App>.app/<X>.bundle` as in an Xcode
   app (vendor SDKs look there; SwiftPM's `Bundle.module` finds them too). The same layout is used by a packed NuGet
@@ -898,6 +918,8 @@ proof and what is not done: `docs/research/android-supply-chain-round.md`.
 - **Determinism.** Binding project with `DebugType=none` and `PathMap`, inputs copied into the project and referenced by
   relative paths, the SDK's `<Id>.Binding.aar` rewritten with fixed time stamps and sorted entries (the only SDK output
   normalised). Proven: two cache directories, identical SHA-256 for every lib/ file, no home/user/cache path inside.
+  Since 2026-11-30 the first of the two is inside a git repository of the run's own and no lib/ file may name a commit
+  ("Build and cache layer after the review", "Nothing of the repository the cache is in").
 - **Versions.** NB2013 when a Microsoft package binds an older version than declared (with `MicrosoftPackage="false"` to
   generate the declared version) or than a dependency needs (the snapshot has one version per package).
 - **What bundled archives bring.** report.json `bundledContents` and one build message per binding. Measured on .NET 10:
@@ -1145,6 +1167,23 @@ are kept in `.parallel-work/dotnet11-toolchain/net10-baseline/`. What changed an
   4 of 5 and 29 of 40; 7,047 shortened-form overloads for 1,921 members); the 7 corpus apps with 86 checks and one `DONE`
   line each; the 10 vendor apps with 165 of 165 checks and the same findings. `scripts/update_android_baseline.py` added
   nothing (137 patterns); the gates are empty.
+- **Evening run of 2026-11-30, with extensions of library types in `SwiftAdditions` merged and the commit of the cache's
+  repository kept out of the bindings** ("Nothing of the repository the cache is in" above; clean `.work/`, no sleep
+  event in the run's time span; logs and summaries in `.parallel-work/dotnet11-toolchain/full-run-2026-11-30c/`): the
+  same two commands, exit 0 in 1 h 44 min (21:41 to 23:25) and exit 0 in 21 min (to 23:47). The run before it
+  (15:31, before the fix, `full-run-2026-11-30b`) had ended with exit 1 on one step: P6's regenerated entry
+  differed because a commit was made in the checkout between the two generations. What differs from the run of 12:06
+  above: 405 unit tests (12 new); P4 35 of 35 steps (four steps for extensions in additions), P6 25 of 25 and Android
+  step A 63 of 63 (the five repository steps). P6: the regenerated entry is byte-identical at two commits of the run's
+  own repository (assembly `3e5cc1ff…`, the hash the two partial runs of the afternoon gave as well: six commits, three
+  runs, one set of bytes); none of the 34 binding assemblies the run wrote to the caches names a commit; neither
+  package of `nbtool pack` names a repository or a commit; the control library built in that repository carries its
+  commit. Android: the 14 `lib/` files of the two caches are identical and name no commit. Everything else is the same,
+  compared field by field with the summary of the 15:31 run after replacing cache keys, process ids and times: the 19
+  libraries and fixtures and the 8 SDKs (12398 of 14306 members for the 15 Swift libraries, iOS entry points 179 of
+  179), P3, P5 17 of 17, both Android corpus sections in full, the 7 corpus apps on the emulator, the 10 vendor apps
+  with 165 of 165 checks and the same findings. `scripts/update_android_baseline.py` added nothing (137 patterns); the
+  gates are empty.
 - **What the declared steps of the third run of 2026-11-29 really ran** (found on 2026-11-30 by the agent that built the
   additions, confirmed here). `~/.nuget/packages` held a `NativeBinding.Build 0.1.0` created on 2026-11-29 at 17:01 by an
   ad-hoc `dotnet build` of a corpus app that did not set `NUGET_PACKAGES`; its `nbtool.dll` was the tool as built at
