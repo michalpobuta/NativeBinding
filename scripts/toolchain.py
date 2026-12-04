@@ -170,6 +170,84 @@ def leak_user():
     return home if name in HOSTED_CI_ACCOUNTS else name
 
 
+# The one text with the account name that published files and the package may carry: the repository's public address.
+# Its single source is <RepositoryUrl> of the package project (the owner's decision of 2026-12-04, publication on
+# nuget.org); these scripts do not spell it. The checks that search published files and the package remove exactly that
+# address before they search (with or without the https:// scheme, optionally followed by ".git", and only where the
+# address ends: "<address>Other" or "<address>-x" keep the account name in the data and still fail). Everything else
+# (the home-folder root, the account name in any other position) still fails. The checks of generated output (wrapper
+# frameworks, binding assemblies, Android binding files) do not use this: nothing generated may name the repository.
+
+PACKAGE_PROJECT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                               "src", "NativeBinding.Build", "NativeBinding.Build.csproj")
+
+
+def repository_url(project=PACKAGE_PROJECT):
+    """<RepositoryUrl> of the package project when it is an https://github.com/<owner>/<repo> address; otherwise None
+    (then nothing is allowed and the checks stay as strict as before)."""
+    try:
+        text = open(project, encoding="utf-8").read()
+    except OSError:
+        return None
+    m = re.search(r"<RepositoryUrl>\s*(https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+?)\s*</RepositoryUrl>", text)
+    return m.group(1) if m else None
+
+
+def allowed_address_pattern(url=None):
+    """The bytes regex of the allowed repository address, or None without one (see repository_url())."""
+    url = url if url is not None else repository_url()
+    if not url:
+        return None
+    bare = re.escape(url[len("https://"):].encode())
+    # optional scheme, the address, an optional ".git"; then neither a name character nor "." + a name character
+    return re.compile(rb"(?:https://)?" + bare + rb"(?:\.git)?(?![A-Za-z0-9_-])(?!\.[A-Za-z0-9_-])")
+
+
+def without_repository_address(data, url=None):
+    """data (bytes) with every occurrence of the allowed repository address removed; data unchanged without one."""
+    pattern = allowed_address_pattern(url)
+    return pattern.sub(b"", data) if pattern else data
+
+
+def publishable_leak(data, needles, url=None):
+    """True when data (bytes) contains any of needles (str or bytes; empty ones ignored) once the allowed repository
+    address is removed. The gate of the files and the package that are published."""
+    rest = without_repository_address(data, url)
+    return any(n and (n.encode() if isinstance(n, str) else n) in rest for n in needles)
+
+
+def leak_gate_control(users_dir, url=None):
+    """The control of publishable_leak(): (ok, cases). Built from the real address and account name, so it proves the
+    gate that runs, not a copy. The address alone (with and without the scheme, with ".git", in a link, at the end of a
+    sentence, in a nuspec element) must pass; the account name in any other position, the address with a longer
+    repository or owner name, and the home-folder root must fail. On a machine whose account is not the address owner
+    (hosted CI) only the failing half applies. Cases are recorded by label, not by text (no account name in the summary)."""
+    url = url if url is not None else repository_url()
+    user = leak_user()
+    needles = [users_dir, user]
+    passing, failing = [], [("account name in prose", "built by " + user), ("home-folder root", users_dir + "somebody/project")]
+    if url:
+        bare = url[len("https://"):]
+        owner = bare.split("/")[1]
+        failing += [("address, then the account name elsewhere", url + " and " + user),
+                    ("address, then the home-folder root", url + "\n" + users_dir + "somebody")]
+        if owner == user:
+            passing = [("address", url), ("address without scheme", bare), ("address with .git", url + ".git"),
+                       ("address in a link", f"[the repository]({url}/blob/main/README.md)"),
+                       ("address at a sentence end", f"Source: {url}."), ("nuspec element", f'<repository type="git" url="{url}" />')]
+            failing += [("longer repository name", url + "Auto"), ("repository name with a suffix", url + "-fork"),
+                        ("repository name with a dotted suffix", url + ".Build"),
+                        ("longer owner name", url.replace("/" + owner + "/", "/" + owner + "x/", 1)),
+                        ("another host", "gitlab.com/" + owner + "/NativeBinding"),
+                        ("address with an ssh scheme", "git@github.com:" + bare.split("/", 1)[1])]
+    else:
+        failing.append(("account name without a repository address", "https://github.com/" + user))
+    cases = [{"case": label, "mustFail": False, "failed": publishable_leak(t.encode(), needles, url)} for label, t in passing]
+    cases += [{"case": label, "mustFail": True, "failed": publishable_leak(t.encode(), needles, url)} for label, t in failing]
+    ok = all(c["failed"] == c["mustFail"] for c in cases)
+    return ok, cases
+
+
 # ---- the NativeBinding.Build package under test
 #
 # NuGet takes a package from the first place that has it: the packages folder, then the fallback folders, then the

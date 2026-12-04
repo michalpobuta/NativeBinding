@@ -505,9 +505,11 @@ def declared_step(booted, no_runtime):
         import zipfile
         z = zipfile.ZipFile(nupkg)
         res["packageFiles"] = sorted(n for n in z.namelist() if not n.startswith(("_rels", "package/", "[Content")))
-        user = toolchain.leak_user()
-        leaks = [n for n in z.namelist() if user.encode() in z.read(n)]
-    step("pack NativeBinding.Build into .work/feed", code == 0 and os.path.exists(nupkg) and not leaks, seconds=secs, userNameInPackage=leaks)
+        # the account name may appear only inside the repository address of <RepositoryUrl> (toolchain.publishable_leak)
+        needles = [toolchain.leak_user(), USERS_DIR]
+        leaks = [n for n in z.namelist() if toolchain.publishable_leak(z.read(n), needles)]
+    step("pack NativeBinding.Build into .work/feed (no user name outside the repository address, no home-folder root)",
+         code == 0 and os.path.exists(nupkg) and not leaks, seconds=secs, userNameInPackage=leaks)
     if code != 0:
         return res
 
@@ -2797,17 +2799,26 @@ PUBLISHED = ("verification", "scripts", "src", "tests", "docs")
 
 def publishable_leaks():
     """Files under the published folders that contain the home-folder root or the user name (bin/obj build output excluded;
-    the user name as toolchain.leak_user() gives it)."""
-    user = toolchain.leak_user().encode()
+    the user name as toolchain.leak_user() gives it) anywhere but inside the repository address of <RepositoryUrl>
+    (toolchain.publishable_leak; its control is leak_gate_control below)."""
+    needles = [USERS_DIR, toolchain.leak_user()]
     bad = []
     for top in PUBLISHED:
         for dp, dns, fs in os.walk(os.path.join(ROOT, top)):
             dns[:] = [d for d in dns if d not in ("bin", "obj", ".build", ".swiftpm", "__pycache__")]   # git-ignored build output
             for f in fs:
                 data = open(os.path.join(dp, f), "rb").read()
-                if USERS_DIR.encode() in data or (user and user in data):
+                if toolchain.publishable_leak(data, needles):
                     bad.append(os.path.relpath(os.path.join(dp, f), ROOT))
     return sorted(bad)
+
+
+def leak_gate_control():
+    """The control of the gate above and of the package check of P4: synthetic data made of the real repository address,
+    the real account name and the home-folder root; the address alone passes, everything else fails
+    (toolchain.leak_gate_control). A gate that stopped biting fails the run."""
+    ok, cases = toolchain.leak_gate_control(USERS_DIR)
+    return {"ok": ok, "repositoryAddress": bool(toolchain.repository_url()), "cases": cases}
 
 
 def write_summary(summary):
@@ -3198,10 +3209,15 @@ def main():
 
     leaks = publishable_leaks()
     summary["publishableLeaks"] = leaks
+    summary["leakGateControl"] = leak_gate_control()
     write_summary(summary)
     failed = False
     if leaks:
         say(f"files to be published contain the home-folder root or the user name: {leaks}")
+        failed = True
+    if not summary["leakGateControl"]["ok"]:
+        say("control of the leak gate FAILED (the address alone must pass, the user name elsewhere and the home-folder root "
+            f"must fail): {[c['case'] for c in summary['leakGateControl']['cases'] if c['failed'] != c['mustFail']]}")
         failed = True
     if summary.get("unitTests") and not summary["unitTests"]["ok"]:
         say("unit tests FAILED")

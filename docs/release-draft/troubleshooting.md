@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Draft (state of the code on 2026-11-28). `<repository-url>` is the project's public repository. Every code below is emitted by the
+Draft (state of the code on 2026-11-28). The project's public repository is https://github.com/michalpobuta/NativeBinding. Every code below is emitted by the
 tool as an MSBuild error or warning of the form `error NBxxxx: <text>` with `NativeBinding` as the file. One declaration produces at
 most one error; a failed generation is never cached, so the next build tries again. NB1xxx is the iOS side
 (`NativeBindingSwiftPackage`), NB2xxx the Android side (`NativeBindingMavenDependency`).
@@ -185,7 +185,7 @@ declarations bound together`).
 | NB2007 | (not used) | No code in the tool emits it |
 | NB2008 | `<Id> (<group:artifact>): no plan from restore; run a restore ...` | The build ran without the restore that plans the declaration. `dotnet build` restores by default; with `--no-restore` run a restore first. The same code is used when, after a second restore, the planned Microsoft packages are still not in `project.assets.json` (the message then points to the `not in project.assets.json` lines of the build log) |
 | NB2009 | `the Microsoft packages of the NativeBindingMavenDependency items were restored now; some carry MSBuild build files that only the next build imports ... Build again` | The build restored packages late. Run the build again; later builds restore them normally |
-| NB2010 | `NativeBindingMavenDependency needs NativeBinding.Build as an MSBuild SDK: replace the PackageReference with <Sdk Name="..." Version="..." />` | Use the SDK form (`<Sdk Name="<package-id>" Version="<version>" />`). NuGet restores a project without the targets of its packages |
+| NB2010 | `NativeBindingMavenDependency needs NativeBinding.Build as an MSBuild SDK: replace the PackageReference with <Sdk Name="..." Version="..." />` | Use the SDK form (`<Sdk Name="NativeBinding.Build" Version="0.1.0" />`). NuGet restores a project without the targets of its packages |
 | NB2011 | `<Id> (<group:artifact>): ... lock file <path>` or `... Nothing was generated or cached` | **The resolution or a file differs from the lock file, or a cached file was changed after it was downloaded.** The text says which: other modules or Microsoft packages, a file read from another repository, a file the record does not have, other bytes for a recorded file, or a file in the cache that no longer has the SHA-256 it was downloaded with. If the change is intended (new version, other repository), delete the declaration's entry under `android` in the lock file and restore, then commit the file; in `locked` mode nothing is written and a missing record is the same error. If it is not intended, treat it as a supply-chain event: delete the damaged file from `<cache>/android/v1/maven/` (or the whole cache) and build again, and find out who changed it. The lock file itself that cannot be parsed is this error too: delete it to write a new one |
 | NB2012 | `<Id>: <module> needs Android API <n>, the app's SupportedOSPlatformVersion is <m>; raise it to <k>` | A bundled `.aar` declares a higher `minSdkVersion` than your app. Raise `SupportedOSPlatformVersion` |
 | NB2013 (warning) | `<Id>: ...` naming two versions | A Microsoft package that the plan references binds an older version than the one declared (the declared library: `MicrosoftPackage="false"` on the item generates a binding of the declared version instead) or than a dependency's closure needs (a package that binds a newer version is only a build message, not a warning; the snapshot compiled into the tool has one version per package; add a newer published package as your own `PackageReference` if you need it). Every substitution is in `report.json` and the lock file |
@@ -303,6 +303,6 @@ gets the optimized build with `DEBUG` undefined. The two are separate cache entr
 
 ## Reporting a problem
 
-Open an issue at `<repository-url>/issues` with: the `NB` code and text, the declaration, `dotnet --info`, `xcodebuild -version`, the
+Open an issue at https://github.com/michalpobuta/NativeBinding/issues with: the `NB` code and text, the declaration, `dotnet --info`, `xcodebuild -version`, the
 `nbtool.log` of the failure, and the `report.json` lines of any member you expected. Read the logs before attaching them: they contain local
 paths. Do not attach files that contain credentials; see `SECURITY.md` for vulnerabilities.

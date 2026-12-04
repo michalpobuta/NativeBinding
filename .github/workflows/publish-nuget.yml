@@ -1,0 +1,150 @@
+# Publishes NativeBinding.Build to nuget.org when a version tag is pushed (git tag v0.1.0, git push origin v0.1.0).
+# Trusted publishing (GitHub OIDC, no stored API key): the owner's nuget.org account has a policy for this repository and
+# this file name (publish-nuget.yml: renaming the file breaks the policy), and the repository has the secret NUGET_USER
+# (the nuget.org profile name). Without the secret the run ends at the artifact and publishes nothing.
+# Not run yet when this was written (2026-12-04): the first tag is its first run.
+#
+#   job pack    : the tag must be v<Version> of src/NativeBinding.Build; unit tests; dotnet pack; checks of the package
+#                 (version, README, icon, licence, the repository address without a commit in the nuspec, the files of
+#                 the MSBuild integration, no home-folder path in any entry). The package and its SHA-256 sums are the
+#                 artifact "package".
+#   job publish : the only job that may ask for an OIDC token (id-token: write), so nothing that restores packages or
+#                 runs tests can exchange one for a nuget.org key. The temporary key is valid for an hour and is
+#                 requested right before the push. A version on nuget.org cannot be deleted, only unlisted.
+#
+# Image, SDK and workload set are those of verify-macos.yml (its open items 2 and 3): nbtool is compiled against the
+# Android pack of the build host. The SDK writes the commit of the checkout into nbtool.dll's informational version, so
+# the published nbtool.dll names the commit of the tag and differs from a build of the same sources at another commit
+# by that stamp (compared on 2026-12-04 between two commits: 96 bytes in four places).
+
+name: publish-nuget
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+  WORKLOAD_SET: "11.0.100.1"       # the workload set the Mac's runs were made with (verify-macos.yml)
+
+jobs:
+  pack:
+    runs-on: xcode-27              # the hosted image that has Xcode 27.2 (verify-macos.yml, open item 3)
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag is the package version
+        run: |
+          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/NativeBinding.Build/NativeBinding.Build.csproj)"
+          test -n "$version" || { echo "no <Version> in the package project"; exit 1; }
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "the tag $GITHUB_REF_NAME is not v$version"; exit 1; }
+          echo "PACKAGE_VERSION=$version" >> "$GITHUB_ENV"
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json     # SDK 11.0.100, rollForward latestPatch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"             # the package check uses only the standard library
+      - name: Workloads (hosted runner only)
+        run: dotnet workload install ios android --version "$WORKLOAD_SET"
+      - name: Unit tests
+        run: dotnet test tests/NativeBinding.Tool.Tests -nologo -v:q --logger "console;verbosity=normal"
+      - name: Pack
+        run: dotnet pack src/NativeBinding.Build -nologo -o artifacts/packages
+      - name: Check the package
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, zipfile
+
+          version = os.environ["PACKAGE_VERSION"]
+          repository = "https://github.com/" + os.environ["GITHUB_REPOSITORY"]
+          folder = "artifacts/packages"
+          path = f"{folder}/NativeBinding.Build.{version}.nupkg"
+          z = zipfile.ZipFile(path)
+          names = z.namelist()
+          nuspec = z.read("NativeBinding.Build.nuspec").decode("utf-8-sig")
+          print(nuspec)
+
+          problems = []
+          def need(ok, what):
+              if not ok:
+                  problems.append(what)
+
+          need(f"<version>{version}</version>" in nuspec, "the nuspec version is not the tag's")
+          need(f'<repository type="git" url="{repository}" />' in nuspec, "the nuspec does not name this repository, or names a commit")
+          need(f"<projectUrl>{repository}</projectUrl>" in nuspec, "the nuspec has no project URL of this repository")
+          need('<license type="expression">MIT</license>' in nuspec, "the nuspec licence is not the MIT expression")
+          need("<readme>README.md</readme>" in nuspec and "README.md" in names, "no README in the package")
+          need("<icon>icon.png</icon>" in nuspec and "icon.png" in names, "no icon in the package")
+          for name in ("tools/net11.0/nbtool.dll", "tools/net11.0/nbtool.deps.json", "tools/net11.0/nbtool.runtimeconfig.json",
+                       "build/NativeBinding.Build.props", "build/NativeBinding.Build.targets", "Sdk/Sdk.props", "Sdk/Sdk.targets",
+                       "THIRD-PARTY-NOTICES.txt"):
+              need(name in names, f"{name} is missing")
+          # no path of the build machine: the runner's home folder, or any macOS home-folder root
+          home = os.path.expanduser("~").encode()
+          root = ("/" + "Users" + "/").encode()
+          leaks = [n for n in names if home in z.read(n) or root in z.read(n)]
+          need(not leaks, f"entries with a home-folder path: {leaks}")
+
+          sums = [f"{hashlib.sha256(open(path, 'rb').read()).hexdigest()}  {os.path.basename(path)}"]
+          sums += [f"{hashlib.sha256(z.read(n)).hexdigest()}  {os.path.basename(path)}!{n}" for n in sorted(names)]
+          open(f"{folder}/SHA256SUMS.txt", "w").write("\n".join(sums) + "\n")
+          print("\n".join(sums))
+
+          if problems:
+              raise SystemExit("package check FAILED: " + "; ".join(problems))
+          print("package check passed")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: |
+            artifacts/packages/NativeBinding.Build.${{ env.PACKAGE_VERSION }}.nupkg
+            artifacts/packages/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write                # the GitHub OIDC token that nuget.org exchanges for a temporary key
+    env:
+      HAS_NUGET_USER: ${{ secrets.NUGET_USER != '' }}
+    steps:
+      - name: Report skipped push
+        if: env.HAS_NUGET_USER != 'true'
+        run: echo "::notice::NUGET_USER is not set; the package is in the workflow artifacts and was not published."
+
+      - uses: actions/download-artifact@v4
+        if: env.HAS_NUGET_USER == 'true'
+        with:
+          name: package
+          path: artifacts/packages
+
+      - uses: actions/setup-dotnet@v4
+        if: env.HAS_NUGET_USER == 'true'
+        with:
+          dotnet-version: '11.0.x'
+
+      # NuGet/login v1.2.0, pinned to its commit (verify-macos.yml, open item 4)
+      - name: nuget.org login (trusted publishing)
+        id: login
+        if: env.HAS_NUGET_USER == 'true'
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to nuget.org
+        if: env.HAS_NUGET_USER == 'true'
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

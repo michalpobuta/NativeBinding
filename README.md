@@ -24,10 +24,9 @@ rootViewController.PresentViewController(crop, true, null);
 IImageResult result = await loader.ExecuteAsync(request, cancellationToken);
 ```
 
-> **Status: pre-release (0.1.0).** The package is not on nuget.org yet; you build it from this repository with one
-> command (see [Try it](#try-it)). Everything on this page comes from this repository's own test run on one Mac
-> (.NET SDK 11.0.100, Xcode 27.2), on the iOS simulator and an Android emulator. Not yet tried: a physical device, a
-> Windows or Linux host, real vendor keys. Start with a throwaway app.
+> **Status: pre-release (0.1.0).** The package is `NativeBinding.Build` 0.1.0 on nuget.org. Everything on this page
+> comes from this repository's own test run on one Mac (.NET SDK 11.0.100, Xcode 27.2), on the iOS simulator and an
+> Android emulator. Not yet tried: a physical device, a Windows or Linux host, real vendor keys. Start with a throwaway app.
 
 ## Why
 
@@ -71,18 +70,9 @@ NativeBinding does that work during the build, from one line in the project file
 You need .NET SDK 11.0.100 with the `ios`, `android` and `maui` workloads; for iOS a Mac with Xcode 27.2; for Android
 the Android SDK platform 37 and a JDK 21. These are the versions the test run used; nothing else has been tried.
 
-**1. Build the package** (until it is published):
-
-```bash
-dotnet pack src/NativeBinding.Build
-```
-
-This writes `NativeBinding.Build.0.1.0.nupkg` into `.work/feed/`. Add that folder to your app's NuGet sources, for
-example in a `nuget.config` next to the app (the samples use [`tests/declared/nuget.config`](tests/declared/nuget.config)):
-
-```xml
-<add key="nativebinding-local" value="/path/to/this/repository/.work/feed" />
-```
+**1. Reference the package.** `NativeBinding.Build` 0.1.0 comes from nuget.org like any other package; there is nothing
+to build or add to your NuGet sources. On iOS it is a `PackageReference` (2a), on Android an MSBuild SDK line (2b).
+(Building the package from this repository instead: [Working on NativeBinding](docs/development.md#building-the-package-from-source).)
 
 **2a. iOS: declare a Swift package**
 
@@ -245,8 +235,8 @@ gets no binding is a warning (NB1011, NB2023). Details: [iOS reference](docs/ref
 | [`report.json` format](docs/report-format.md) | every field of the report |
 | [Working on NativeBinding](docs/development.md) | this repository's toolchain, `scripts/verify.sh`, layout |
 
-The pages under `docs/release-draft/` are drafts for the first public release and still carry a few placeholders
-(`<package-id>`, `<repository-url>`).
+The pages under `docs/release-draft/` were written for the first public release (package `NativeBinding.Build` 0.1.0);
+the few `[owner: ...]` notes left in `CONTRIBUTING.md` are decisions still open.
 
 ## Build and verify from source
 

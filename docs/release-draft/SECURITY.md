@@ -1,21 +1,21 @@
 # Security policy
 
-Draft (state of the code on 2026-11-28). Fill in the placeholders marked `[owner: ...]` before publishing.
+State of the code on 2026-12-04 (first public release, 0.1.0).
 
 ## Reporting a vulnerability
 
 Do not open a public issue for a security problem.
 
-Send a report to `<security-contact>` [owner: a monitored address, or a private vulnerability-reporting channel of the hosting service]. Include:
+Report it privately through GitHub: https://github.com/michalpobuta/NativeBinding/security/advisories/new (the repository's Security tab, "Report a vulnerability"). Include:
 
-- what you found and which version of the package (`<package-id>`) and of `nbtool` (the hash of `nbtool.dll`, which is also the first input of every cache key in `key.txt`);
+- what you found and which version of the package (`NativeBinding.Build`) and of `nbtool` (the hash of `nbtool.dll`, which is also the first input of every cache key in `key.txt`);
 - how to reproduce it, ideally with a declaration that triggers it;
 - the impact you expect;
 - whether you want to be credited.
 
 Do not send credentials. `nbtool.log` and `logs/` contain local paths; read them before attaching them.
 
-[owner: state how quickly reports are acknowledged and how a fix and its disclosure are coordinated. No timeline is promised in this draft.]
+No response time is promised. The fix and the time of its disclosure are agreed with the reporter in the private report.
 
 ## What counts as a vulnerability
 
@@ -48,9 +48,10 @@ From `TRUST.md`:
 - Microsoft's NuGet binding packages are trusted as NuGet delivers them; their versions are recorded in the lock file, their contents are not checked by this tool.
 - Consumer ProGuard/R8 rules inside bundled jars (`META-INF/proguard/`) are listed, not changed; whether the SDK feeds them to R8 was not measured.
 - A manifest of a Swift package is evaluated by SwiftPM as code; plugins and macros are refused, manifests are not.
-- Package signing, provenance attestation and an SBOM of the NuGet package are not in place at this draft; reproducibility of the published `nbtool.dll` was not verified.
-- Nothing was verified on Windows or Linux hosts, with Xcode 27.2, or on physical devices.
+- Package signing, provenance attestation and an SBOM of the NuGet package are not in place. The package is built by `.github/workflows/publish-nuget.yml` on a hosted runner from the version tag;
+  two builds of one commit on one Mac gave an identical `nbtool.dll` (2026-12-04), a comparison with the published file was not made.
+- Nothing was verified on Windows or Linux hosts, with an Xcode other than 27.2, or on physical devices.
 
 ## Supported versions
 
-[owner: state which releases receive security fixes. Until a policy exists, only the latest release is supported.]
+Only the latest release receives security fixes.

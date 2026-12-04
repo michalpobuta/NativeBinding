@@ -233,9 +233,10 @@ nint count = KeychainAccessAdditionsGlobals.KeychainItemCount(Keychain.CreateWit
   the reason).
 - `-v:n` shows one `NativeBinding: start <process>` line for every process nbtool starts.
 
-The package is packed into a local folder feed (`dotnet pack src/NativeBinding.Build` -> `.work/feed`); it is not
-published anywhere. `tests/declared/nuget.config` and `tests/declared/Directory.Build.props` are this Mac's test setup
-(feed, output under `.work/`, cache under `.work/nbcache`); an app needs neither.
+An app takes the package from nuget.org (`NativeBinding.Build` 0.1.0). This repository's own tests use the package packed
+from the tree into a local folder feed instead (`dotnet pack src/NativeBinding.Build` -> `.work/feed`; `docs/development.md`,
+"Building the package from source"). `tests/declared/nuget.config` and `tests/declared/Directory.Build.props` are this
+Mac's test setup (feed, output under `.work/`, cache under `.work/nbcache`); an app needs neither.
 
 ## The generator on its own (`nbtool generate`)
 

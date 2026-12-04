@@ -1,7 +1,7 @@
 # Trust: what this tool downloads and runs at build time
 
 Draft (state of the code on 2026-11-28). Every statement is from the code in `src/` or from a named report. Where something was not examined, it says so.
-Placeholders: `<repository-url>`, `<package-id>`. Audience: a reviewer deciding whether the tool may run in a company build.
+Package: `NativeBinding.Build` 0.1.0 on nuget.org; repository: https://github.com/michalpobuta/NativeBinding. Audience: a reviewer deciding whether the tool may run in a company build.
 
 The tool is a build-time code generator that compiles third-party code (iOS) or bundles and binds third-party archives (Android). You are asked to trust it, and the libraries you declare.
 This page lists what it does so that you can check it, and what it does not do.
@@ -10,7 +10,7 @@ This page lists what it does so that you can check it, and what it does not do.
 
 | Question | Answer |
 |---|---|
-| What is installed? | One NuGet package (`<package-id>`): MSBuild files plus a .NET program, `nbtool`. Not signed, no provenance attestation. |
+| What is installed? | One NuGet package (`NativeBinding.Build`): MSBuild files plus a .NET program, `nbtool`. Not signed, no provenance attestation. |
 | What executes during the build? | `nbtool` (yours to audit), Apple's toolchain on iOS (`xcodebuild`, Swift tools), the JDK's `javac` and `dotnet build` on Android. **Nothing that was downloaded** (no script, binary or annotation processor of a declared library) is executed by the tool. |
 | What is downloaded? | iOS: by SwiftPM, the declared package, its dependencies and binary targets. Android: by `nbtool`, POMs, Gradle module metadata and artifacts over HTTPS from Google Maven, Maven Central and repositories you name; plus the Microsoft binding packages through NuGet. |
 | What is verified, and when? | Android: every file against the checksum its repository publishes at download, against the lock file at restore and build, and against the SHA-256 recorded at download each time it is used. iOS: SwiftPM's own checks, and the package graph pinned by revision in the lock file. |
@@ -19,7 +19,7 @@ This page lists what it does so that you can check it, and what it does not do.
 
 ## What is installed
 
-One NuGet package, `<package-id>` (`PackageType` MSBuildSdk + Dependency, `DevelopmentDependency`, MIT). It holds MSBuild props and targets (`build/`, `Sdk/`), a notices file
+One NuGet package, `NativeBinding.Build` (`PackageType` MSBuildSdk + Dependency, `DevelopmentDependency`, MIT). It holds MSBuild props and targets (`build/`, `Sdk/`), a notices file
 (`THIRD-PARTY-NOTICES.txt`) and a .NET program, `nbtool` (`tools/net11.0/`), built in Release without a PDB and without source-control metadata. `nbtool` has no NuGet dependencies.
 On Android it loads Microsoft's class-file and Kotlin-metadata reader (`Xamarin.Android.Tools.Bytecode.dll` and `protobuf-net.dll`) at run time from the .NET for Android SDK pack installed on your machine; neither is part of the package.
 The package's targets run `dotnet nbtool.dll` through the MSBuild `Exec` task during your build. As for any build package, whoever controls the package controls code that runs in your build.

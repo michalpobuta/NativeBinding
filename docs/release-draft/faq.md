@@ -1,8 +1,8 @@
 # FAQ
 
 Draft (state of the code on 2026-11-28). Answers come from the repository's own evidence; each names its source. Research figures about other projects are from
-`docs/research/adoption.md` (looked up on 2026-11-27) and can be out of date by the time you read this. Placeholders:
-`<repository-url>`, `<package-id>`.
+`docs/research/adoption.md` (looked up on 2026-11-27) and can be out of date by the time you read this. Package:
+`NativeBinding.Build` 0.1.0 on nuget.org; repository: https://github.com/michalpobuta/NativeBinding.
 
 ## What is this, in two sentences?
 
@@ -12,7 +12,7 @@ Java binder over the library's closure plus generated facades for Kotlin shapes.
 
 ## Is it ready for production?
 
-No claim of that is made. The package is not published; everything was verified on one Mac (Xcode 27.2, .NET SDK 11.0.100), never on a physical device and never on Windows or Linux. The vendor SDKs (Google Maps, AppsFlyer, OneSignal, Firebase, Google Sign-In, Facebook, Mapbox, Intercom) were
+No claim of that is made. The package is a pre-release (0.1.0 on nuget.org); everything was verified on one Mac (Xcode 27.2, .NET SDK 11.0.100), never on a physical device and never on Windows or Linux. The vendor SDKs (Google Maps, AppsFlyer, OneSignal, Firebase, Google Sign-In, Facebook, Mapbox, Intercom) were
 generated and launched on the simulator with made-up keys, and a few Android libraries were launched on an emulator the same way; nothing that needs a real key or account
 was exercised (`supported-libraries.md`, `verification/vendor-summary.md`). Try it in a throwaway app first.
 
@@ -184,4 +184,4 @@ Each declared library keeps its own licence; the tool adds none to it. Users com
 
 ## Where do I report a bug or a security problem?
 
-Bugs: `<repository-url>/issues`, with the `NB` code, the log and the `report.json` lines. Security: `SECURITY.md`.
+Bugs: https://github.com/michalpobuta/NativeBinding/issues, with the `NB` code, the log and the `report.json` lines. Security: `SECURITY.md`.
