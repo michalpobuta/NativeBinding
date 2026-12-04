@@ -1,8 +1,7 @@
 # Getting started on Android: declare a Maven library, call it from C#
 
-Draft (state of the code on 2026-11-28). Placeholders: `<package-id>` and `<version>` stand for the NuGet package id and version once it is published
-(in this repository the package is `NativeBinding.Build` 0.1.0 in a local folder feed and is not on nuget.org);
-`<repository-url>` stands for the project's public repository.
+Draft (state of the code on 2026-11-28). The package is `NativeBinding.Build` 0.1.0 from nuget.org: no local feed and no
+`nuget.config` entry are needed. The project's public repository is https://github.com/michalpobuta/NativeBinding.
 
 The example is Mixpanel's Android SDK, `com.mixpanel.android:mixpanel-android` 8.13.0, declared in a .NET MAUI app.
 
@@ -50,7 +49,7 @@ restore. With a `PackageReference` alone the build stops with `NB2010`.
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
-  <Sdk Name="<package-id>" Version="<version>" />
+  <Sdk Name="NativeBinding.Build" Version="0.1.0" />
 
   <PropertyGroup>
     <TargetFramework>net11.0-android</TargetFramework>

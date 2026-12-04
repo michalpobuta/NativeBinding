@@ -1,8 +1,7 @@
 # Getting started on iOS: declare a Swift package, call it from C#
 
-Draft (state of the code on 2026-11-28). Placeholders: `<package-id>` and `<version>` stand for the NuGet package id and version once it is published
-(in this repository the package is `NativeBinding.Build` 0.1.0 in a local folder feed and is not on nuget.org);
-`<repository-url>` stands for the project's public repository.
+Draft (state of the code on 2026-11-28). The package is `NativeBinding.Build` 0.1.0 from nuget.org: no local feed and no
+`nuget.config` entry are needed. The project's public repository is https://github.com/michalpobuta/NativeBinding.
 
 This page takes an empty .NET MAUI app to a call into a Swift package. The example is Mantis 3.1.1 (an image-cropping
 screen). The same declaration was built and run on the iOS simulator in a .NET MAUI app in this repository's
@@ -68,7 +67,7 @@ Add to `MyApp.csproj`:
 </PropertyGroup>
 
 <ItemGroup>
-  <PackageReference Include="<package-id>" Version="<version>" PrivateAssets="all" />
+  <PackageReference Include="NativeBinding.Build" Version="0.1.0" PrivateAssets="all" />
   <NativeBindingSwiftPackage Include="https://github.com/guoyingtao/Mantis" Version="3.1.1" Products="Mantis" />
 </ItemGroup>
 ```
@@ -307,7 +306,7 @@ bound, and a library can have a high emitted share while the first calls an app 
    is not bound". Sample: `tests/declared/AdditionsApp`. (The other way is a local Swift package of your own that depends
    on the library, declared as its own item: `Include` is a directory, no `Version`; a local package that depends on a remote
    one is not covered by the verification, and its types are not the library binding's types.)
-5. If the member should be bound by the tool itself, open an issue with the `report.json` line (`<repository-url>/issues`):
+5. If the member should be bound by the tool itself, open an issue with the `report.json` line (https://github.com/michalpobuta/NativeBinding/issues):
    the tool skips what it has no rule for instead of guessing, so a missing member means a missing rule.
 
 ## 8. Run it

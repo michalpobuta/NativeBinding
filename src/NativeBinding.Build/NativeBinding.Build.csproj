@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Packs the MSBuild integration: build/NativeBinding.Build.props + .targets and nbtool under tools/net11.0/.
-       dotnet pack src/NativeBinding.Build  ->  .work/feed/NativeBinding.Build.<version>.nupkg (a local folder feed; never pushed). -->
+       dotnet pack src/NativeBinding.Build  ->  .work/feed/NativeBinding.Build.<version>.nupkg (the local folder feed the
+       repository's own tests use). Nothing here pushes: nuget.org gets the package from .github/workflows/publish-nuget.yml,
+       which runs when a version tag is pushed. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <PackageId>NativeBinding.Build</PackageId>
@@ -16,7 +18,15 @@
     <DevelopmentDependency>true</DevelopmentDependency>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
-    <!-- no repository URL, commit or local paths in the package -->
+    <!-- The repository's public address (nuspec <repository> and the project URL). Single source of the address the leak
+         checks of scripts/verify.py allow (toolchain.repository_url). -->
+    <RepositoryUrl>https://github.com/michalpobuta/NativeBinding</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/michalpobuta/NativeBinding</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <!-- no commit, branch or local paths in the package: the address above is the only repository information
+         (no source control queries, no source link, PublishRepositoryUrl off so nothing adds the commit) -->
     <EnableSourceLink>false</EnableSourceLink>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <PublishRepositoryUrl>false</PublishRepositoryUrl>
@@ -29,6 +39,8 @@
     <None Include="build/**" Pack="true" PackagePath="build/" />
     <None Include="Sdk/**" Pack="true" PackagePath="Sdk/" />
     <None Include="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
+    <None Include="../../docs/release-draft/nuget-readme.md" Pack="true" PackagePath="README.md" Visible="false" />
+    <None Include="../../assets/icon.png" Pack="true" PackagePath="icon.png" Visible="false" />
   </ItemGroup>
   <Target Name="NBPublishToolIntoPackage" BeforeTargets="_GetPackageFiles">
     <RemoveDir Directories="$(_NBToolPublishDir)" />

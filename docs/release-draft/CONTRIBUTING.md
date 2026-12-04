@@ -1,6 +1,6 @@
 # Contributing
 
-Draft (state of the code on 2026-11-28). Placeholders: `<repository-url>`, `<contact>`. Everything below is how the repository works today, from `README.md`,
+Draft (state of the code on 2026-11-28). Repository: https://github.com/michalpobuta/NativeBinding. Placeholder: `<contact>`. Everything below is how the repository works today, from `README.md`,
 `docs/design-notes.md` and the scripts.
 
 ## What the project is
@@ -65,7 +65,7 @@ Options (`scripts/verify.py --help`): `--only <ids>` (library ids from `referenc
 `--coreclr`, `--no-declared`, `--sdks`, `--no-android`, `--android-corpus`, `--android-runtime`. It writes `verification/summary.json` and `verification/summary.md`
 (`verify_vendor.py` writes `verification/vendor-summary.json` and `.md`); a partial run overwrites parts of them, so do not commit
 `verification/` from a partial run. A run without `--only` deletes `.work/` first. Run-time apps boot a simulator or an emulator: run them only on a machine where that is acceptable.
-The run exits non-zero when the unit tests, P0, P4, P5, P6 or A fail, when a generated library or SDK does not build, wrap or bind, when a runtime app fails, when files that are published contain the home-folder root or the user name,
+The run exits non-zero when the unit tests, P0, P4, P5, P6 or A fail, when a generated library or SDK does not build, wrap or bind, when a runtime app fails, when files that are published contain the home-folder root or the user name (outside the repository's public address),
 when an entry point that passed in `verification/entry-points-baseline.json` no longer passes, or when the Android gate fails (`verification/android-baseline.json`: a corpus app that is not listed under `knownBuildFailures` does not build, an entry point of the baseline no longer passes, a run-time app fails or the emulator did not run).
 After a run that produced new Android entry-point passes, `python3 -I scripts/update_android_baseline.py` adds them to `verification/android-baseline.json`; like the iOS baseline it only adds.
 
@@ -91,7 +91,7 @@ added, never removed or loosened. A pattern without `"full": true` also passes o
   and we make no calls to their back ends ourselves. A pull request that launches any other third-party code, or uses a real key, needs an explicit maintainer decision.
 - Treat everything downloaded as data. Never run scripts or binaries from it.
 - Never pass `-skipPackagePluginValidation` or `-skipMacroValidation`. A package that needs a plugin or macro is reported as needing the user's trust decision, not built.
-- Do not put personal data, absolute paths with a user name or credentials in code, tests, logs you attach or committed outputs (`release-checklist.md` lists the places that must be clean; `scripts/verify.py` fails the run when a published file contains the home-folder root or the user name).
+- Do not put personal data, absolute paths with a user name or credentials in code, tests, logs you attach or committed outputs (`release-checklist.md` lists the places that must be clean; `scripts/verify.py` fails the run when a published file contains the home-folder root, or the user name anywhere but in the repository's public address).
 
 ## Pull requests
 
@@ -103,4 +103,4 @@ added, never removed or loosened. A pattern without `"full": true` also passes o
 
 ## Questions
 
-`<repository-url>/discussions` or `<contact>` [owner: choose].
+https://github.com/michalpobuta/NativeBinding/discussions or `<contact>` [owner: choose; whether Discussions are enabled on the repository was not checked].

@@ -34,7 +34,7 @@ These were listed as stale or as "after merge"; the work is merged and the docum
 | Document, line | Statement | Why not fixed |
 |---|---|---|
 | `docs/development.md` (in `README.md` until 2026-11-30), "Requirements (this repository's Mac)" | the AVD `e2e_Pixel_Phone` and an SDK path | left as instructed; one machine's settings, for a public README |
-| `README.md` ("Try it"), local folder feed and `tests/declared/nuget.config` | true today | must change at release |
+| `README.md` ("Try it"), local folder feed and `tests/declared/nuget.config` | changed on 2026-12-04 for the publication on nuget.org: step 1 references the package from nuget.org; building it from the tree is in `docs/development.md` | done |
 | `docs/design-notes.md`, names section | colliding overloads get numeric suffixes | the statement is not in the document any more; the sections that exist (`Names.`) do not say it. Nothing to correct |
 | `docs/design-notes.md`, "Not done" | two declared packages with the same Swift dependency "not detected" | the statement is not in the document; the "Shared dependencies" entry already describes the grouping and NB1006 |
 | `docs/design-android.md`, lines 229-231 and 291 | "cannot be run under the current approval"; "today only apps of our own code are approved" | already corrected in the document ("At the time of this proposal ...", "Decided 2026-11-27") |

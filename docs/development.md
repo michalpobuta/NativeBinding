@@ -98,7 +98,14 @@ fixture is generated and run like a library but is not counted in the corpus tot
 tests, P0, P4, P5 or P6 fail (`--no-declared` skips P4 to P6), a library generated in the run does not build, wrap
 or bind, a wrapper framework carries the user name or this checkout's path, a runtime app fails, P3 fails when
 requested, an SDK of `--sdks` fails or is not run, or an entry point that passes in
-`verification/entry-points-baseline.json` no longer passes. The Android corpus and run-time results gate the exit code
+`verification/entry-points-baseline.json` no longer passes, or a file under `verification`, `scripts`, `src`, `tests`
+or `docs` contains the home-folder root or the user name (`publishable_leaks`). The user name may appear in those files and in
+the packed `NativeBinding.Build` only inside the repository's public address, read from `<RepositoryUrl>` of
+`src/NativeBinding.Build/NativeBinding.Build.csproj` (`toolchain.publishable_leak`; the address, with or without
+`https://`, optionally followed by `.git`, and only where it ends, so a longer repository or owner name still fails). The
+step `leak_gate_control` proves on every run that the gate still bites (`leakGateControl` in `summary.json`: the address
+alone passes; the user name elsewhere, a longer name and the home-folder root fail) and fails the run otherwise. The checks
+of generated output (wrapper frameworks, binding assemblies, Android binding files) allow nothing. The Android corpus and run-time results gate the exit code
 too (`android_gate` in `scripts/verify.py`): a corpus app that does not build unless `verification/android-baseline.json` names it
 with the reason, an Android entry point that passed in that baseline and does not now, a built run-time app that fails a check,
 an emulator that did not run. Entries are added to that baseline by `scripts/update_android_baseline.py`, never removed or
@@ -144,6 +151,25 @@ binary modules; `PipelineTests`), and a determinism test over the same fixtures.
 Fixtures are real `swift-api-digester` / symbol-graph dumps checked in under `Fixtures/`; to refresh them run the
 tool on `tests/fixtures/*Pkg` and `scripts/update_fixtures.py`; to accept intended changes of generated code run
 `UPDATE_GOLDEN=1 dotnet test tests/NativeBinding.Tool.Tests`.
+
+## Building the package from source
+
+Users take `NativeBinding.Build` 0.1.0 from nuget.org. To try the tree's own code in an app instead, pack it into a local
+folder feed and put that feed in front of nuget.org:
+
+```bash
+NUGET_PACKAGES="$PWD/.work/nuget-packages" dotnet pack src/NativeBinding.Build   # writes .work/feed/NativeBinding.Build.0.1.0.nupkg
+```
+
+```xml
+<!-- nuget.config next to the app -->
+<add key="nativebinding-local" value="/path/to/this/repository/.work/feed" />
+```
+
+The package from the tree has the same id and version as the published one, so NuGet takes whichever copy it finds first
+(packages folder, then fallback folders, then sources; see "The package under test" above): build such an app with its own
+`NUGET_PACKAGES` folder, or a copy in `~/.nuget/packages` wins. The samples in `tests/declared/` always use the feed packed
+from the tree (`tests/declared/nuget.config`); the scripts pack it before every phase.
 
 ## Layout
 
